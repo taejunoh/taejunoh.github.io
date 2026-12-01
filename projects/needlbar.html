@@ -37,7 +37,7 @@
         <time class="post-date" style="margin-bottom: 1.5rem; display: block;">2026</time>
 
         <p>
-          A native macOS menu bar monitor for Claude Code, Codex, and Cursor. It shows locally aggregated token usage and estimated cost next to each provider's quota window and reset time, with a home widget for the numbers you check most. It is local-first: no Needlbar account, no backend, no hosted sync, no telemetry. v0.3.9 is public, Developer ID-signed and notarized, for macOS 14 or later on Apple Silicon. v0.3 added a system monitor &mdash; CPU, memory, disk, network, battery &mdash; in the same popover, and a Module Studio in Settings to choose what the menu bar shows.
+          A native macOS menu bar monitor for Claude Code, Codex, and Cursor. It shows locally aggregated token usage and estimated cost next to each provider's quota window and reset time, with a home widget for the numbers you check most. It is local-first: no Needlbar account, no backend, no hosted sync, no telemetry. v0.3.15 is public, Developer ID-signed and notarized, for macOS 14 or later on Apple Silicon. It reads no Claude credentials, tokens, or browser cookies: Claude quota comes from the usage report of the Claude Code you installed, and automatic checks stay off until you turn them on. v0.3 added a system monitor &mdash; CPU, memory, disk, network, battery &mdash; in the same popover, and a Module Studio in Settings to choose what the menu bar shows.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
@@ -59,7 +59,8 @@
           <li>Codex signs in through its own browser login; Claude links to its usage page and Needlbar never starts a Claude login; Cursor links to its own spending dashboard, no credentials pass through Needlbar</li>
           <li>Estimated cost computed from local session files &mdash; nothing is sent to a server</li>
           <li>Quota windows and reset times per provider, including the Claude weekly quota</li>
-          <li>One medium home widget and opt-in quota notifications</li>
+          <li>Claude quota from your own Claude Code's <code>/usage</code> report; Needlbar runs it only when you click Check now, unless you turn on automatic checks</li>
+          <li>One medium home widget, which also shows Claude's remaining Fable weekly limit, and opt-in quota notifications</li>
           <li>Local JSON snapshot export that contains no credentials or file paths</li>
           <li>System monitor modules alongside the AI usage views</li>
           <li>Compact analytics cards with expandable diagnostics</li>
@@ -70,7 +71,7 @@
 
         <h2>Tech stack</h2>
         <p>
-          Swift 6 and SwiftUI, split into NeedlbarCore, NeedlbarApp, and a widget target, with a C bridge to a Rust static library. The Rust workspace holds the bridge, project-analytics, and quota crates (tokio, reqwest with rustls, security-framework, zeroize) and vendors tokscale-core for session parsing. Requires macOS 14 or later.
+          Swift 6 and SwiftUI, split into NeedlbarCore, NeedlbarApp, and a widget target, with a C bridge to a Rust static library. The Rust workspace holds the bridge, project-analytics, and quota crates (tokio, reqwest with rustls) and vendors tokscale-core for session parsing. Requires macOS 14 or later.
         </p>
       </article>
     </main>
