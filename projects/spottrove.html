@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SpotTrove - Street Parking + Garage Pricing on One Map | Taejun Oh</title>
-  <meta name="description" content="Street parking legality and garage pricing on one map, with an AI sign scanner. iOS app live for NYC, expanding across the US.">
+  <meta name="description" content="Street parking legality and garage pricing on one map, with an AI sign scanner. Live across NYC on iOS and Android. Boston and Cambridge are in data validation.">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
@@ -37,7 +37,7 @@
         <time class="post-date" style="margin-bottom: 1.5rem; display: block;">2026</time>
 
         <p>
-          Street parking legality and garage pricing, on one map. Available on iOS and Android. Live in NYC, expanding across the US. Phase 1 ships on 79,650 block faces with parsed signs, 561,642 legality rules, 10,955 metered block faces with posted DOT rates, 1,837 indexed garages, and 263 with real posted rates &mdash; per-zone legality live across all five boroughs. On top of the map: street meter prices on the block (with the ParkNYC zone number to pay from the car), an AI sign scanner that reads any pole you photograph, soon-illegal alerts, a real ringing alarm before your block turns illegal, and a nearest-garage fallback when a block says no. The same engine &mdash; parser, legality solver, scrapers, OCR validator &mdash; generalizes to every U.S. city with open sign data. Boston, Chicago, San Francisco, and LA are next.
+          Street parking legality and garage pricing, on one map. Available on iOS and Android. Live across all five NYC boroughs. Phase 1 ships on 79,650 block faces with parsed signs, 561,642 legality rules, 10,955 metered block faces with posted DOT rates, 1,837 indexed garages, and 263 with real posted rates &mdash; per-zone legality live across all five boroughs. On top of the map: street meter prices on the block (with the ParkNYC zone number to pay from the car), an AI sign scanner that reads any pole you photograph, soon-illegal alerts, a real ringing alarm before your block turns illegal, and a nearest-garage fallback when a block says no. The same engine &mdash; parser, legality solver, scrapers, OCR validator &mdash; generalizes to every U.S. city with open sign data.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0; gap: 0.75rem; flex-wrap: wrap;">
@@ -52,6 +52,11 @@
           </a>
         </div>
 
+        <h2>Coverage and expansion</h2>
+        <p>
+          SpotTrove is live in New York City. I’m validating Boston and Cambridge parking rules against official city data. The <a href="https://www.spottrove.com/#coverage">expansion map</a> tracks each city’s status. Try the <a href="https://www.spottrove.com/shared-block/325162">East 22nd Street demo</a> to see current curb rules, the next change, and the exact side of the street.
+        </p>
+
         <h2>What it does</h2>
         <ul>
           <li>No account needed to look &mdash; the map, legality, search, and the garage fallback all work as a guest, and signing in is asked for at the point of use rather than at the door</li>
@@ -65,7 +70,7 @@
           <li>Saved spots (3 free, uncapped on premium), and community reports surfaced as a trust signal</li>
           <li>Premium alerts before a block turns illegal, plus a real ringing alarm via Apple AlarmKit (iOS 26+) &mdash; an actual alarm, not just a notification</li>
           <li>Save a vehicle size class (sedan / SUV / oversized), captured in context rather than at onboarding</li>
-          <li>iOS 1.7 is live on the App Store; Android is in store-review preparation and not yet public</li>
+          <li>Available on the App Store and Google Play</li>
           <li>Posted meter rates on the map, with what a stay of any length costs</li>
           <li>Tap-to-copy ParkNYC pay code</li>
           <li>Map hierarchy that shows free parking first, then legal parking</li>
@@ -83,7 +88,7 @@
         <p>
           <strong>Backend:</strong> FastAPI, Pydantic, SQLAlchemy + GeoAlchemy2, APScheduler, Supabase (Postgres + PostGIS, Auth, Storage), Claude API for the sign scanner (<code>claude-haiku-4-5</code>, swappable by env var), Sentry.<br>
           <strong>Mobile:</strong> Expo SDK 55, React Native 0.83, RNMapbox, Sentry, Supabase auth, RevenueCat, expo-notifications, Apple AlarmKit via a local native module.<br>
-          <strong>Marketing:</strong> Next.js 14 App Router, Tailwind, Instrument Serif / DM Sans / Overpass / JetBrains Mono via <code>next/font/google</code>.<br>
+          <strong>Marketing:</strong> Next.js 14 App Router, Tailwind, Instrument Serif / DM Sans / Overpass / JetBrains Mono served locally via Fontsource.<br>
           <strong>Data:</strong> Tesseract OCR, custom NYC sign parser, NYC Open Data + DOT permits ingest, garage-rate scrapers (iPark, GMC, GGMC, ProPark, NYC DOT), Yelp.
         </p>
       </article>
