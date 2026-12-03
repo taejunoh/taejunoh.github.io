@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where each role stops | Taejun Oh</title>
+  <meta name="description" content="My most expensive model was writing code, and nothing in my rules said it shouldn't. They said what each agent does. They never said where it stops, or who picks the work up next.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
+  <style>
+    .flow { list-style: none; margin: 1.5rem 0 0.75rem; padding: 0; }
+    .flow li { margin: 0; padding: 0; }
+    .flow li:first-child::before { content: none; }
+    .flow li + li::before { position: static; content: "\2193"; display: block; margin: 0.15rem 0 0.15rem 1.2rem; color: var(--ink-faded); font-family: var(--font-mono); line-height: 1.3; }
+    .flow .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+    .flow .who { border: 1px solid var(--card-border); border-radius: 4px; padding: 0.6rem 0.9rem; line-height: 1.45; }
+    .flow .who b { display: block; font-weight: 600; }
+    .flow .who span { display: block; font-size: 0.9rem; color: var(--ink-light); }
+    .flow .who i { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-light); }
+    .flow .side { border: 1px dashed var(--ink-light); }
+    .m-opus { background: #f3d9c4; } .m-fable { background: #ddd5ea; } .m-sonnet { background: #d0e3d6; } .m-haiku { background: #e6e1d4; }
+    .flow-note { font-size: 0.9rem; color: var(--ink-light); }
+    @media (max-width: 480px) { .flow .step { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; } .flow .side { margin-left: 1.5rem; } }
+  </style>
+</head>
+<body>
+
+  <div class="notebook">
+
+    <header class="site-header">
+      <div class="site-header-left">
+        <a href="../" class="site-title">Taejun Oh</a>
+        <span class="site-subtitle">Software Engineer</span>
+      </div>
+      <nav class="site-nav">
+        <a href="../about.html">About</a>
+        <a href="../writing.html" class="active">Writing</a>
+        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <hr class="divider">
+
+    <main class="page-content">
+      <a href="../writing.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        All writing
+      </a>
+
+      <article class="prose">
+        <h1 class="page-title">Where each role stops</h1>
+        <time class="post-date" datetime="2026-12-03" style="margin-bottom: 1.5rem; display: block;">December 3, 2026</time>
+
+        <p>
+          Today I asked my assistant a simple question: when is Fable 5.2 actually being used? It's the most expensive model I have, and my rules save it for hard thinking, through a subagent called deep-reasoner. The weekly Fable limit had reset about seven hours earlier. 40% of it was already gone.
+        </p>
+        <p>
+          Some of today's calls had titles like "rules and implementation." That isn't thinking. So I asked whether deep-reasoner was writing code.
+        </p>
+
+        <h2>The count that almost missed it</h2>
+        <p>
+          The first count said no. It looked for calls to the file-editing tools and found one subagent out of 17 that had used them this week. But my sessions often write files through the shell instead, with a short script or a redirect, and that count couldn't see those. Reading what the sessions had asked for gave a different answer.
+        </p>
+        <p>
+          Six of the 17 calls were asked to design <em>and</em> implement. Those six made about 55% of the output tokens. That share includes the design work and the number-crunching behind it, so it isn't all code. But the subagent hadn't wandered off on its own. The main session had told it to: "Design, implement, tune, test."
+        </p>
+
+        <h2>What the rules left out</h2>
+        <p>
+          My rules said hard reasoning goes to deep-reasoner. They didn't say it should stop there. They said fast-worker, on Sonnet, does grunt work. Building a feature from a finished design isn't grunt work, so it belonged to nobody, and the model that had just designed it kept going.
+        </p>
+        <p>
+          I asked the assistant to look for the same kind of hole everywhere else. Over two weeks, deep-reasoner ran 122 times on Fable. Sorted by title, so roughly:
+        </p>
+        <div class="rule-block">
+          <div class="code-panel"><div class="code-tab">Fable output tokens · Nov 19 to Dec 3</div><pre style="white-space: pre;">writing plans     27%
+reviewing         19%
+implementing      12%</pre></div>
+          <p class="explain-p">Reviews were the most frequent, 49 of the 122 calls. Together these three are more than half of Fable's output, on work another model could mostly do.</p>
+        </div>
+        <p>
+          The plans were the surprise. Ten of the 17 plan requests asked for complete code inside the plan. The planning skill I use tells the model to put complete code in every step. A rule that only said "Fable doesn't implement" would have missed this, because the code was sitting in a document.
+        </p>
+        <p>
+          Other holes were smaller. Reviews had no line between risky and ordinary. A bug hunt didn't say who makes the fix. Two rules disagreed about where a failed attempt goes next. And deep-reasoner's own description, the text the main session reads when it picks an agent, said to send it <em>everything</em> that takes thinking.
+        </p>
+
+        <h2>The other end</h2>
+        <p>
+          Then I noticed I had never seen Haiku do anything. Sonnet was busy: 250 fast-worker runs in two weeks. Haiku, which is supposed to find code and run tests, had been called 23 times to run tests and 8 times to search. In the same two weeks the main session, on Opus, ran about 4,300 search commands and 356 test commands itself. Many of those were quick and belong there. But 45 of the test runs came back long, which is exactly what test-runner is for, and my rules never said when to call Explore at all.
+        </p>
+
+        <h2>Who does what now</h2>
+        <ol class="flow">
+          <li><div class="step"><div class="who m-opus"><b>Main session</b><i>Opus 5.5</i><span>splits the work, writes the plan</span></div><div class="who m-haiku side"><b>Explore</b><i>Haiku 5.5</i><span>finds code when its location isn't known</span></div></div></li>
+          <li><div class="step"><div class="who m-fable"><b>deep-reasoner</b><i>Fable 5.2</i><span>makes the hard decision, returns a spec</span></div></div></li>
+          <li><div class="step"><div class="who m-sonnet"><b>fast-worker</b><i>Sonnet 5.5</i><span>builds from the spec</span></div><div class="who m-opus side"><b>fast-worker on Opus</b><i>Opus 5.5</i><span>when the code itself is the hard part</span></div></div></li>
+          <li><div class="step"><div class="who m-haiku"><b>test-runner</b><i>Haiku 5.5</i><span>runs the full suite, reports failures</span></div></div></li>
+          <li><div class="step"><div class="who m-opus"><b>Review</b><i>Opus 5.5</i><span>most changes</span></div><div class="who m-fable side"><b>Risky review</b><i>Fable 5.2</i><span>money, sign-in, deleting or moving data, concurrency</span></div></div></li>
+          <li><div class="step"><div class="who m-opus"><b>Main session</b><i>Opus 5.5</i><span>checks the result and reports to me</span></div></div></li>
+        </ol>
+        <p class="flow-note">The color is the model. Solid boxes are the usual path; dashed ones are side trips. Small, clear changes skip the design step and go straight to fast-worker.</p>
+        <p>
+          Each role now has an end as well as a job. deep-reasoner returns a decision or the cause of a bug, never product code. The main session writes the plan, with interfaces and the few tricky parts instead of every line. The assistant had suggested letting Fable implement when Sonnet fails or the code is unusually hard. I said no. That goes to Opus, because Fable writing code is a waste even then.
+        </p>
+        <div class="rule-block">
+          <div class="code-panel"><div class="code-tab">added to claude.md</div><pre>Every delegation names one deliverable: a decision, a diff, a review, a search result, or a test report. Don't combine "design" and "implement" in one call.</pre></div>
+          <p class="explain-p">This line is aimed at all six calls. The rest of the changes are in <a href="../claude.md">claude.md</a>.</p>
+        </div>
+
+        <h2>Two hooks for Haiku</h2>
+        <p>
+          A hook already told the main session about test-runner after a long test run. By then the run was over. A new one stops the first full-suite run in each session and points to test-runner. If it really is a quick check, running the same command again goes through. Another hook speaks up when the main session runs eight searches in five minutes, and suggests Explore.
+        </p>
+        <p>
+          The first one caught its author. While testing it, the assistant ran a command that only mentioned <code style="font-family: var(--font-mono); font-size: 0.9em;">npm test</code> inside quotes, and the hook blocked it. Now both hooks ignore quoted text. After that, the stop, the search reminder and test-runner's own runs all worked in real sessions.
+        </p>
+
+        <h2>What I expect, and what I don't know</h2>
+        <p>
+          My guess is that Fable use drops by a third to a half, so it's still there late in the week for design and debugging. That's an estimate from the table above, not a measurement. I don't expect better code from this. Handing a spec to Sonnet adds a step, and a thin spec will come back wrong. If that happens often, the savings go away.
+        </p>
+        <p>
+          I'll run the same counts in a week. They'll show whether plans and implementation left Fable, how often Opus had to take over from Sonnet, and whether Haiku finally shows up.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <hr class="divider">
+      <div class="footer-inner">
+        <p class="footer-text">&copy; 2026 Taejun Oh</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
