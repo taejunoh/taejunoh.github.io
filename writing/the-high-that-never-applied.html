@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The high that never applied | Taejun Oh</title>
   <meta name="description" content="My rules file said Opus 5.5 ran at high. Outside the desktop app, it was running at medium, because Opus 5.5 ignores the settings key I had used. I found out while asking whether to switch to medium.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">The high that never applied</h1>
-        <time class="post-date" datetime="2026-11-02" style="margin-bottom: 1.5rem; display: block;">November 2, 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-11-02">November 2, 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">The high that never applied</h1>
 
         <p>
           In September I wrote <a href="three-charts-not-one.html">Three charts, not one</a>, which ended with my main session on Opus 5.5 at high. Today I asked whether that should change to medium. The answer started with a problem I hadn't asked about: outside the desktop app, the high setting wasn't being applied.
@@ -42,13 +41,13 @@
 
         <h2>The question</h2>
         <p>
-          Andrej Karpathy published <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener">a post about building HackerTube</a> in which he says, "I use Opus 5.5 on Medium effort as my default." I asked Grok why medium and not high, got a comparison table, and brought it to my assistant with the question: should I update my CLAUDE.md?
+          Andrej Karpathy published a post about building HackerTube (the original link is unavailable) in which he says, "I use Opus 5.5 on Medium effort as my default." I asked Grok why medium and not high, got a comparison table, and brought it to my assistant with the question: should I update my CLAUDE.md?
         </p>
         <p>
           Before getting to an answer, the assistant checked the current docs and then my settings file. That's where it found this line:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">~/.claude/settings.json</div><pre style="white-space: pre;">"model": "claude-opus-5-5",
+          <div class="code-panel"><div class="code-tab">~/.claude/settings.json</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">"model": "claude-opus-5-5",
 "effortLevel": "high"</pre></div>
           <p class="explain-p">It looks correct, and it's what my rules file described. But <a href="https://code.claude.com/docs/en/settings-reference.md" target="_blank" rel="noopener">the settings reference</a> says a top-level <code style="font-family: var(--font-mono); font-size: 0.9em;">effortLevel</code> in the user settings file is a legacy form. It still applies to Opus 5, Fable 5.1, and earlier models. Opus 5.5 and later models skip it and start at their own default, which for Opus 5.5 is medium.</p>
         </div>
@@ -56,7 +55,7 @@
           Reading the docs isn't the same as seeing what actually runs, so it asked Claude Code directly, in a fresh process:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">terminal</div><pre style="white-space: pre;">$ claude -p "/effort status"
+          <div class="code-panel"><div class="code-tab">terminal</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">$ claude -p "/effort status"
 Effort level: auto (currently medium)</pre></div>
         </div>
         <p>
@@ -98,7 +97,7 @@ Effort level: auto (currently medium)</pre></div>
           None of that was new evidence against September's table. Adding the two benchmarks from <a href="read-the-curve-not-the-headline.html">the Sonnet 5.5 charts</a>, it still favors high. These are read off charts, so treat them as approximate:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">Opus 5.5 · score / cost per task</div><pre style="white-space: pre;">                     medium        high          difference
+          <div class="code-panel"><div class="code-tab">Opus 5.5 · score / cost per task</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">                     medium        high          difference
 agentic coding       55 / $0.8     54 / $1.1     -1,    +38%
 terminal coding      57.5 / $3.0   64 / $3.9     +6.5,  +30%
 business automation  28.5 / $0.67  32 / $0.74    +3.5,  +10%
@@ -125,7 +124,7 @@ AA-Briefcase (Elo)   1640 / $4.3   1705 / $6.3   +65,   +47%</pre></div>
           Whichever level I picked, the old key couldn't set it. The per-model setting is the one Opus 5.5 reads:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">~/.claude/settings.json</div><pre style="white-space: pre;">"effortLevel": "high",
+          <div class="code-panel"><div class="code-tab">~/.claude/settings.json</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">"effortLevel": "high",
 "modelSettings": {
   "claude-opus-5-5": {
     "effortLevel": "medium"
@@ -137,7 +136,7 @@ AA-Briefcase (Elo)   1640 / $4.3   1705 / $6.3   +65,   +47%</pre></div>
           The same check, after the change:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">terminal</div><pre style="white-space: pre;">$ claude -p "/effort status"
+          <div class="code-panel"><div class="code-tab">terminal</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">$ claude -p "/effort status"
 Current effort level: medium</pre></div>
         </div>
         <p>
@@ -151,17 +150,25 @@ Current effort level: medium</pre></div>
         <p>
           The other thing is about upgrades. A key that worked on the previous model isn't guaranteed to work on the next one, and when it stops working it doesn't necessarily complain. A new default just takes over. So when I move models now, I'll check which settings the new one reads along with the benchmarks.
         </p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fthe-high-that-never-applied.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

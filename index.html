@@ -1,618 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taejun Oh | Software Engineer</title>
-  <meta name="description" content="Taejun Oh - Software Engineer. Building products that solve real problems.">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Taejun Oh builds software products and developer tools, and writes about the engineering decisions behind them.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/notebook.css">
 </head>
-<body>
-
-  <div class="page">
-
-    <!-- Nav -->
-    <nav class="topnav">
-      <a href="#about">About</a>
-      <a href="#projects">Released</a>
-      <a href="#development">In Development</a>
-      <a href="#wraps">Under Wraps</a>
-      <a href="#retired">Retired</a>
-      <a href="#tech">Tech Stack</a>
-      <a href="#contact">Contact</a>
-      <a href="writing.html">Writing</a>
+<body class="nb-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="signature" href="/">Taejun Oh</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/writing.html">Writing</a>
+      <a href="/about.html">About</a>
     </nav>
-
-    <!-- Hero -->
-    <section class="hero-banner">
-      <h1 class="hero-name">Taejun Oh</h1>
-      <p class="hero-role">Software Engineer</p>
-      <p class="hero-tagline">I build products that solve real problems &mdash; from mobile fitness apps to AI-powered tools. Focused on clean architecture and shipping things people want to use.</p>
-    </section>
-
-    <!-- About + Tech Stack row -->
-    <div class="two-col" id="about">
-
-      <section class="card about-card">
-        <div class="card-tape"></div>
-        <h2 class="card-heading">About Me</h2>
-        <p>Based in New York. I wake up at 4:20am on weekdays and hit the gym by 5 &mdash; at least four times a week. I like basketball, jazz, whiskey, and the occasional cigar.</p>
-        <p>I enjoy doing things alone &mdash; cafes, movies, museums, meals. Recently quit eggs after years of eating them for protein. Turns out they were causing all my skin problems.</p>
-      </section>
-
-      <section class="card tech-card" id="tech">
-        <div class="card-tape"></div>
-        <h2 class="card-heading">Tech Stack</h2>
-        <div class="tech-icons">
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/react.svg" alt="React">
-            <span>React / RN</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/nextdotjs.svg" alt="Next.js">
-            <span>Next.js</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/typescript.svg" alt="TypeScript">
-            <span>TypeScript</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/python.svg" alt="Python">
-            <span>Python</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/fastapi.svg" alt="FastAPI">
-            <span>FastAPI</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/supabase.svg" alt="Supabase">
-            <span>Supabase</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/postgresql.svg" alt="PostgreSQL">
-            <span>PostgreSQL</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/redis.svg" alt="Redis">
-            <span>Redis</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/docker.svg" alt="Docker">
-            <span>Docker</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/amazonwebservices.svg" alt="AWS">
-            <span>AWS</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/swift.svg" alt="Swift">
-            <span>Swift</span>
-          </div>
-          <div class="tech-item">
-            <img class="tech-img" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/rust.svg" alt="Rust">
-            <span>Rust</span>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Released projects -->
-    <section class="projects-section" id="projects">
-      <h2 class="section-heading">Released</h2>
-      <p class="wraps-note">Available as apps, live websites, or self-hosted projects.</p>
-      <div class="projects-grid">
-
-        <a href="projects/golightweight.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Dumbbell -->
-              <rect x="40" y="45" width="20" height="30" rx="3" fill="rgba(0,0,0,0.06)"/>
-              <rect x="140" y="45" width="20" height="30" rx="3" fill="rgba(0,0,0,0.06)"/>
-              <line x1="60" y1="60" x2="140" y2="60" stroke-width="2.5"/>
-              <rect x="30" y="50" width="10" height="20" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <rect x="160" y="50" width="10" height="20" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <!-- PR arrow -->
-              <path d="M100 35 L100 15" stroke-width="1.5"/>
-              <path d="M95 20 L100 12 L105 20" stroke-width="1.5"/>
-              <text x="88" y="10" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">PR!</text>
-              <!-- Rep count -->
-              <text x="80" y="100" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">5 x 225lb</text>
-            </svg>
-          </div>
-          <h3>GoLightWeight</h3>
-          <p>Offline-first workout tracker for lifters with PR detection, 26 training programs, a 469-exercise library, a community feed, and an Apple Watch companion. iOS and Android.</p>
-        </a>
-
-        <a href="projects/spottrove.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Map grid -->
-              <line x1="20" y1="35" x2="180" y2="35" stroke-dasharray="3,4" stroke-width="1"/>
-              <line x1="20" y1="75" x2="180" y2="75" stroke-dasharray="3,4" stroke-width="1"/>
-              <line x1="60" y1="15" x2="60" y2="110" stroke-dasharray="3,4" stroke-width="1"/>
-              <line x1="130" y1="15" x2="130" y2="110" stroke-dasharray="3,4" stroke-width="1"/>
-              <!-- Pin -->
-              <path d="M100 25 C88 25 80 33 80 45 C80 60 100 80 100 80 C100 80 120 60 120 45 C120 33 112 25 100 25 Z" fill="rgba(0,0,0,0.06)"/>
-              <circle cx="100" cy="45" r="6" fill="#fff"/>
-              <!-- P sign -->
-              <text x="96" y="50" font-family="Caveat" font-size="13" font-weight="700" fill="#8a7e6e" stroke="none">P</text>
-              <!-- Price tag -->
-              <text x="138" y="100" font-family="Caveat" font-size="13" fill="#8a7e6e" stroke="none">$12/hr</text>
-            </svg>
-          </div>
-          <h3>SpotTrove</h3>
-          <p>Street parking rules, meter rates, and garage pricing on one map. Live across all five NYC boroughs on iOS and Android. Boston and Cambridge are in data validation.</p>
-        </a>
-
-        <a href="projects/doeveryday.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Checklist -->
-              <rect x="35" y="18" width="14" height="14" rx="2"/>
-              <path d="M38 25 L42 29 L47 21" stroke-width="2"/>
-              <line x1="58" y1="25" x2="130" y2="25"/>
-
-              <rect x="35" y="42" width="14" height="14" rx="2"/>
-              <path d="M38 49 L42 53 L47 45" stroke-width="2"/>
-              <line x1="58" y1="49" x2="115" y2="49"/>
-
-              <rect x="35" y="66" width="14" height="14" rx="2"/>
-              <path d="M38 73 L42 77 L47 69" stroke-width="2"/>
-              <line x1="58" y1="73" x2="125" y2="73"/>
-
-              <rect x="35" y="90" width="14" height="14" rx="2"/>
-              <line x1="58" y1="97" x2="110" y2="97"/>
-
-              <!-- Streak text -->
-              <text x="135" y="60" font-family="Caveat" font-size="18" font-weight="700" fill="#8a7e6e" stroke="none">14</text>
-              <text x="135" y="76" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">day</text>
-              <text x="133" y="90" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">streak</text>
-            </svg>
-          </div>
-          <h3>DoEveryday</h3>
-          <p>Habit tracker across web, iOS, Android, and a browser extension on Chrome, Edge, Firefox, and Safari. Streaks, heatmaps, and a habit-strength score.</p>
-        </a>
-
-        <a href="projects/great-whiskey-narrative.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Bottle, standing in an opened presentation box -->
-              <rect x="97" y="10" width="14" height="8" rx="1" fill="rgba(0,0,0,0.08)"/>
-              <path d="M98 18 v16 c0 6 -12 7 -12 16 v50 h36 v-50 c0 -9 -12 -10 -12 -16 v-16 z" fill="rgba(0,0,0,0.05)"/>
-              <rect x="90" y="49" width="28" height="15" rx="1" fill="rgba(0,0,0,0.08)"/>
-              <!-- Box, with the ribbon stripe carried over from the wrapped version -->
-              <rect x="66" y="64" width="80" height="46" rx="2" fill="rgba(0,0,0,0.07)"/>
-              <line x1="104" y1="64" x2="104" y2="110"/>
-              <!-- Lid, off and leaning against the box -->
-              <g transform="translate(20,110) rotate(-50)">
-                <rect x="0" y="0" width="58" height="14" rx="2" fill="rgba(0,0,0,0.09)"/>
-                <line x1="29" y1="0" x2="29" y2="14"/>
-              </g>
-            </svg>
-          </div>
-          <h3>Great Whiskey Narrative</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Web live</span>
-          </div>
-          <p>Point a camera at a label and get the distillery, region, tasting notes, and typical price. 1,088-bottle library with food pairings. Web live, iOS on TestFlight.</p>
-        </a>
-
-        <a href="projects/seoul-rising.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Phone widget -->
-              <rect x="50" y="18" width="100" height="84" rx="10" fill="rgba(0,0,0,0.04)"/>
-              <!-- Three rising bars -->
-              <rect x="66" y="66" width="16" height="26" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="88" y="52" width="16" height="40" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <rect x="110" y="38" width="16" height="54" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <!-- Upward arrow -->
-              <path d="M134 44 L134 26" stroke-width="2"/>
-              <path d="M129 31 L134 24 L139 31" stroke-width="2"/>
-              <!-- Label -->
-              <text x="64" y="40" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">K-pop</text>
-            </svg>
-          </div>
-          <h3>Seoul Rising</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>On the App Store</span>
-          </div>
-          <p>K-pop trends for US fans in an iOS widget, scored from Korean sources before English coverage catches up. No account needed, with optional reminders for one artist's releases.</p>
-        </a>
-
-        <a href="projects/typeleague.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Podium: 2nd, 1st, 3rd -->
-              <rect x="54" y="56" width="28" height="42" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="86" y="40" width="28" height="58" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <rect x="118" y="68" width="28" height="30" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <!-- Rank numbers -->
-              <text x="64" y="76" font-family="Caveat" font-size="15" fill="#8a7e6e" stroke="none">2</text>
-              <text x="95" y="60" font-family="Caveat" font-size="17" font-weight="700" fill="#8a7e6e" stroke="none">1</text>
-              <text x="128" y="86" font-family="Caveat" font-size="15" fill="#8a7e6e" stroke="none">3</text>
-              <!-- Keyboard row -->
-              <rect x="56" y="106" width="13" height="11" rx="2"/>
-              <rect x="72" y="106" width="13" height="11" rx="2"/>
-              <rect x="88" y="106" width="24" height="11" rx="2"/>
-              <rect x="115" y="106" width="13" height="11" rx="2"/>
-              <rect x="131" y="106" width="13" height="11" rx="2"/>
-              <!-- WPM accent -->
-              <text x="150" y="38" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">wpm</text>
-            </svg>
-          </div>
-          <h3>TypeLeague</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Web live · Preseason</span>
-          </div>
-          <p>Competitive typing leaderboards &mdash; one test ranks you globally and by country, city, school, and company.</p>
-        </a>
-
-        <a href="projects/security-scan-hub.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Shield -->
-              <path d="M100 18 L132 30 L132 60 C132 82 118 96 100 104 C82 96 68 82 68 60 L68 30 Z" fill="rgba(0,0,0,0.04)"/>
-              <path d="M88 60 L97 69 L114 50" stroke-width="2"/>
-              <!-- Seven tool dots feeding in -->
-              <circle cx="30" cy="30" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="24" cy="50" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="30" cy="70" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="24" cy="90" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="170" cy="36" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="176" cy="58" r="3" fill="rgba(0,0,0,0.08)"/>
-              <circle cx="170" cy="80" r="3" fill="rgba(0,0,0,0.08)"/>
-              <path d="M34 30 L66 40 M28 50 L66 54 M34 70 L66 66 M28 90 L70 78" stroke-dasharray="3,3"/>
-              <path d="M166 36 L134 42 M172 58 L134 58 M166 80 L132 72" stroke-dasharray="3,3"/>
-              <text x="138" y="112" font-family="Caveat" font-size="12" fill="#8a7e6e" stroke="none">7 tools</text>
-            </svg>
-          </div>
-          <h3>Security Scan Hub</h3>
-          <p>Seven open-source security tools in one scan, from dependency checks to AI code review, merged into one Security Inbox. Desktop prerelease for Mac and Windows; code is public.</p>
-        </a>
-
-        <a href="projects/needlbar.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Menu bar -->
-              <rect x="20" y="15" width="160" height="16" rx="3" fill="rgba(0,0,0,0.06)"/>
-              <circle cx="165" cy="23" r="4" fill="rgba(0,0,0,0.1)"/>
-              <text x="132" y="26" font-family="monospace" font-size="7" fill="#8a7e6e" stroke="none">$4.20</text>
-              <!-- Popover -->
-              <rect x="40" y="40" width="120" height="65" rx="5" fill="rgba(0,0,0,0.04)" stroke-dasharray="3,3"/>
-              <!-- Three provider bars -->
-              <rect x="52" y="52" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
-              <rect x="52" y="52" width="70" height="6" rx="3" fill="#b0a48e" stroke="none"/>
-              <rect x="52" y="66" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
-              <rect x="52" y="66" width="44" height="6" rx="3" fill="#b0a48e" stroke="none"/>
-              <rect x="52" y="80" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
-              <rect x="52" y="80" width="22" height="6" rx="3" fill="#b0a48e" stroke="none"/>
-              <!-- Labels -->
-              <text x="52" y="99" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">Claude · Codex · Cursor</text>
-            </svg>
-          </div>
-          <h3>Needlbar</h3>
-          <p>macOS menu bar monitor for Claude Code, Codex, and Cursor: local token usage, cost, quota, and a system monitor. Notarized, on Homebrew, Rust core behind a Swift UI.</p>
-        </a>
-
-        <a href="projects/job-tracker.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Document -->
-              <rect x="55" y="15" width="60" height="75" rx="3" fill="rgba(0,0,0,0.04)"/>
-              <line x1="65" y1="30" x2="105" y2="30"/>
-              <line x1="65" y1="40" x2="100" y2="40"/>
-              <line x1="65" y1="50" x2="95" y2="50"/>
-              <line x1="65" y1="60" x2="105" y2="60"/>
-              <line x1="65" y1="70" x2="90" y2="70"/>
-              <!-- Magnifying glass -->
-              <circle cx="140" cy="50" r="18"/>
-              <line x1="153" y1="63" x2="165" y2="75" stroke-width="2.5"/>
-              <!-- AI sparkle -->
-              <text x="133" y="55" font-family="Caveat" font-size="16" fill="#8a7e6e" stroke="none">AI</text>
-              <!-- Chrome icon hint -->
-              <circle cx="40" cy="95" r="10" stroke-dasharray="3,3"/>
-              <text x="33" y="99" font-family="Caveat" font-size="10" fill="#8a7e6e" stroke="none">ext</text>
-            </svg>
-          </div>
-          <h3>JobTracker</h3>
-          <p>Self-hosted job application tracker with a Chrome extension and resume keyword matching.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Projects in development -->
-    <section class="projects-section" id="development">
-      <h2 class="section-heading">In Development</h2>
-      <p class="wraps-note">Named projects in pilot, prototype, or prerelease.</p>
-      <div class="projects-grid">
-
-        <a href="projects/crewon.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Calendar -->
-              <rect x="40" y="24" width="120" height="80" rx="4" fill="rgba(0,0,0,0.04)"/>
-              <line x1="40" y1="42" x2="160" y2="42"/>
-              <line x1="65" y1="16" x2="65" y2="30"/>
-              <line x1="135" y1="16" x2="135" y2="30"/>
-              <!-- 4x3 grid of cells -->
-              <rect x="50" y="50" width="20" height="14" rx="2"/>
-              <rect x="78" y="50" width="20" height="14" rx="2"/>
-              <rect x="106" y="50" width="20" height="14" rx="2"/>
-              <rect x="134" y="50" width="16" height="14" rx="2"/>
-              <rect x="50" y="70" width="20" height="14" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="78" y="70" width="20" height="14" rx="2"/>
-              <rect x="106" y="70" width="20" height="14" rx="2"/>
-              <rect x="134" y="70" width="16" height="14" rx="2"/>
-              <rect x="50" y="90" width="20" height="10" rx="2"/>
-              <rect x="78" y="90" width="20" height="10" rx="2"/>
-              <rect x="106" y="90" width="20" height="10" rx="2"/>
-              <!-- Check mark in one cell -->
-              <path d="M55 78 L59 82 L65 74" stroke-width="2"/>
-              <!-- "12 going" label -->
-              <text x="128" y="98" font-family="Caveat" font-size="13" fill="#8a7e6e" stroke="none">12 going</text>
-            </svg>
-          </div>
-          <h3>CrewOn</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Coming soon</span>
-          </div>
-          <p>Club management in one place: events with RSVP and QR check-in, dues through Stripe Connect, a club feed, and a sponsorship marketplace. Web app built, member app in TestFlight.</p>
-        </a>
-
-        <a href="projects/allinsimple-pulse.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Panel -->
-              <rect x="30" y="22" width="140" height="76" rx="6" fill="rgba(0,0,0,0.04)"/>
-              <!-- Heartbeat line -->
-              <path d="M38 62 L66 62 L74 44 L84 80 L94 52 L100 62 L130 62" stroke-width="2"/>
-              <!-- Bell -->
-              <path d="M146 40 C146 33 156 33 156 40 L157 50 L145 50 Z" fill="rgba(0,0,0,0.06)"/>
-              <line x1="144" y1="50" x2="158" y2="50"/>
-              <circle cx="151" cy="54" r="2" fill="rgba(0,0,0,0.1)"/>
-              <!-- Label -->
-              <text x="108" y="90" font-family="Caveat" font-size="13" fill="#8a7e6e" stroke="none">up 99.9%</text>
-            </svg>
-          </div>
-          <h3>AllinSimple Pulse</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Private pilot</span>
-          </div>
-          <p>Uptime and heartbeat monitoring for sites, APIs, and cron jobs, with Down and recovery alerts to Email, Telegram, Discord, and Slack.</p>
-        </a>
-
-        <a href="projects/allinsimple-check.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="48" y="16" width="104" height="88" rx="6" fill="rgba(0,0,0,0.04)"/>
-              <line x1="48" y1="34" x2="152" y2="34"/>
-              <circle cx="59" cy="25" r="2" fill="rgba(0,0,0,0.1)"/>
-              <circle cx="67" cy="25" r="2" fill="rgba(0,0,0,0.1)"/>
-              <rect x="62" y="47" width="76" height="12" rx="2" fill="rgba(0,0,0,0.04)"/>
-              <rect x="62" y="67" width="76" height="20" rx="3" fill="rgba(0,0,0,0.04)"/>
-              <path d="M69 77 L75 83 L86 71" stroke-width="2"/>
-              <line x1="93" y1="77" x2="128" y2="77"/>
-              <text x="63" y="100" font-family="Caveat" font-size="12" fill="#8a7e6e" stroke="none">local demo</text>
-            </svg>
-          </div>
-          <h3>AllinSimple Check</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Local prototype</span>
-          </div>
-          <p>A local prototype that manually checks one fixed browser flow against its bundled demo site.</p>
-        </a>
-
-        <a href="projects/allinsimple-desk.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="38" y="20" width="124" height="82" rx="5" fill="rgba(0,0,0,0.04)"/>
-              <line x1="38" y1="40" x2="162" y2="40"/>
-              <rect x="50" y="52" width="28" height="38" rx="3" fill="rgba(0,0,0,0.04)"/>
-              <rect x="86" y="52" width="28" height="38" rx="3" fill="rgba(0,0,0,0.04)"/>
-              <rect x="122" y="52" width="28" height="38" rx="3" fill="rgba(0,0,0,0.04)"/>
-              <path d="M56 67 H72 M56 74 H69 M92 63 H108 M92 70 H106 M128 66 H144 M128 73 H140"/>
-              <text x="88" y="34" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">ledger</text>
-            </svg>
-          </div>
-          <h3>AllinSimple Desk</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Public demo</span>
-          </div>
-          <p>A personal operations ledger for project links, recurring costs, renewals, and maintenance tasks.</p>
-        </a>
-
-
-        <a href="projects/mise.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Bar chart -->
-              <rect x="30" y="70" width="18" height="35" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="55" y="50" width="18" height="55" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <rect x="80" y="35" width="18" height="70" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="105" y="55" width="18" height="50" rx="2" fill="rgba(0,0,0,0.08)"/>
-              <rect x="130" y="25" width="18" height="80" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <!-- Axis -->
-              <line x1="22" y1="105" x2="160" y2="105"/>
-              <line x1="22" y1="105" x2="22" y2="20"/>
-              <!-- Dollar sign -->
-              <text x="170" y="40" font-family="Caveat" font-size="22" fill="#8a7e6e" stroke="none">$</text>
-            </svg>
-          </div>
-          <h3>Mise</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>Active pilot</span>
-          </div>
-          <p>Back-office automation for independent restaurants: daily P&amp;L, invoices, purchasing, inventory, and tax prep from live POS data. Active pilot in NYC.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Under Wraps — unreleased apps, names redacted until launch -->
-    <section class="projects-section" id="wraps">
-      <h2 class="section-heading">Under Wraps</h2>
-      <p class="wraps-note">Projects in progress whose names and full details are still under wraps.</p>
-            <div class="projects-grid">
-
-        <div class="project-thumb is-locked">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="56" y="46" width="88" height="16" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="62" y="62" width="76" height="40" rx="2" fill="rgba(0,0,0,0.04)"/>
-              <rect x="94" y="46" width="12" height="56" fill="rgba(0,0,0,0.06)"/>
-              <ellipse cx="88" cy="40" rx="9" ry="6" fill="rgba(0,0,0,0.05)"/>
-              <ellipse cx="112" cy="40" rx="9" ry="6" fill="rgba(0,0,0,0.05)"/>
-              <circle cx="100" cy="41" r="4" fill="rgba(0,0,0,0.07)"/>
-              <text x="150" y="94" font-family="Caveat" font-size="26" font-weight="700" fill="#8a7e6e" stroke="none">?</text>
-            </svg>
-          </div>
-          <h3><span class="redact" style="width:128px"></span></h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot"></span>In development</span>
-            <span class="wip-chip">iOS</span>
-          </div>
-          <p>A day out, planned in tabs. Each stop gets a tab; compare mode stacks every route on one map, with live subway guidance.</p>
-        </div>
-
-        <div class="project-thumb is-locked">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="56" y="46" width="88" height="16" rx="2" fill="rgba(0,0,0,0.06)"/>
-              <rect x="62" y="62" width="76" height="40" rx="2" fill="rgba(0,0,0,0.04)"/>
-              <rect x="94" y="46" width="12" height="56" fill="rgba(0,0,0,0.06)"/>
-              <ellipse cx="88" cy="40" rx="9" ry="6" fill="rgba(0,0,0,0.05)"/>
-              <ellipse cx="112" cy="40" rx="9" ry="6" fill="rgba(0,0,0,0.05)"/>
-              <circle cx="100" cy="41" r="4" fill="rgba(0,0,0,0.07)"/>
-              <text x="150" y="94" font-family="Caveat" font-size="26" font-weight="700" fill="#8a7e6e" stroke="none">?</text>
-            </svg>
-          </div>
-          <h3><span class="redact" style="width:112px"></span></h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot early"></span>Early build</span>
-            <span class="wip-chip">iOS</span>
-          </div>
-          <p>A quiet, offline prayer companion. Content and naming are still in review.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Retired — shipped, ran, and shut down on purpose -->
-    <section class="projects-section" id="retired">
-      <h2 class="section-heading">Retired</h2>
-      <p class="wraps-note">Projects that ran for real and were shut down on purpose. Kept here because the write-up is the useful part.</p>
-      <div class="projects-grid">
-
-        <a href="projects/claudebeat.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
-              <!-- Menu bar -->
-              <rect x="20" y="15" width="160" height="16" rx="3" fill="rgba(0,0,0,0.06)"/>
-              <circle cx="165" cy="23" r="4" fill="rgba(0,0,0,0.1)"/>
-              <text x="145" y="26" font-family="monospace" font-size="7" fill="#8a7e6e" stroke="none">72%</text>
-              <!-- Popover -->
-              <rect x="40" y="40" width="120" height="65" rx="5" fill="rgba(0,0,0,0.04)" stroke-dasharray="3,3"/>
-              <!-- Gauge -->
-              <path d="M75 85 A30 30 0 0 1 125 85" stroke-width="4" fill="none"/>
-              <path d="M78 85 A27 27 0 0 1 110 62" stroke-width="4" fill="none" stroke="#b0a48e"/>
-              <!-- Labels -->
-              <text x="85" y="98" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">5h / 7d</text>
-            </svg>
-          </div>
-          <h3>ClaudeBeat</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot retired"></span>Retired Nov 2026</span>
-            <span class="wip-chip">Swift</span>
-          </div>
-          <p>A macOS menu bar app for Claude usage that became the starting point for Needlbar.</p>
-        </a>
-
-        <a href="projects/mlb-walkforward-lab.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="100" cy="60" r="35" fill="rgba(0,0,0,0.025)"/>
-              <path d="M78 34c11 10 11 42 0 52M122 34c-11 10-11 42 0 52"/>
-              <path d="m75 40 7 2m-9 7 8 2m-8 8 8 1m-8 7 8-1m-7 8 8-2m-5 9 7-3M125 40l-7 2m9 7-8 2m8 8-8 1m8 7-8-1m7 8-8-2m5 9-7-3"/>
-            </svg>
-          </div>
-          <h3>MLB Walk-Forward Lab</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot retired"></span>Retired Sep 2026</span>
-            <span class="wip-chip">Python</span>
-          </div>
-          <p>A traceable pregame forecast record, with settlement rules and data-quality checks kept separate from the headline accuracy figure.</p>
-        </a>
-
-        <a href="projects/fieldnote.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="56" y="21" width="88" height="78" rx="5" fill="rgba(0,0,0,0.04)"/>
-              <path d="M69 21v78M52 38h10M52 57h10M52 76h10"/>
-              <path d="M82 39h43M82 55h30M82 71h43M82 84h24"/>
-              <path d="m117 55 4 4 8-9" stroke-width="2"/>
-            </svg>
-          </div>
-          <h3>Fieldnote</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot retired"></span>Retired Nov 2026</span>
-            <span class="wip-chip">Next.js</span>
-          </div>
-          <p>A personal sports research desk with persistent threads, background analysis, and a separate ledger for confirmed bets.</p>
-        </a>
-
-        <a href="projects/kalshi-arb.html" class="project-thumb">
-          <div class="thumb-sketch">
-            <svg viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Axes -->
-              <line x1="28" y1="100" x2="172" y2="100"/>
-              <line x1="28" y1="100" x2="28" y2="20"/>
-              <!-- Equity curve: brief rise, then a long slide -->
-              <path d="M32 78 L50 70 L64 62 L78 66 L94 74 L110 80 L126 88 L142 86 L158 94" stroke-width="2"/>
-              <circle cx="64" cy="62" r="3" fill="rgba(0,0,0,0.08)"/>
-              <!-- Fee band shading under the curve -->
-              <path d="M94 74 L110 80 L126 88 L142 86 L158 94 L158 100 L94 100 Z" fill="rgba(0,0,0,0.06)" stroke="none"/>
-              <!-- Handwritten labels -->
-              <text x="68" y="52" font-family="Caveat" font-size="12" fill="#8a7e6e" stroke="none">+$171</text>
-              <text x="132" y="112" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">fees</text>
-              <text x="148" y="34" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">n=1,983</text>
-            </svg>
-          </div>
-          <h3>kalshi-arb</h3>
-          <div class="wip-meta">
-            <span class="wip-chip"><span class="wip-dot retired"></span>Retired Sep 2026</span>
-            <span class="wip-chip">Python</span>
-          </div>
-          <p>Automated prediction-market and sportsbook +EV trading. 1,983 real-money trades, five months, a clear no &mdash; and the measurement tooling that proved it.</p>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-      <div class="sticker" aria-hidden="true">
-        <span class="sticker-text">Say hi!</span>
-      </div>
-      <div class="card contact-card">
-        <div class="card-tape"></div>
-        <h2 class="card-heading">Contact</h2>
-        <ul class="contact-list">
-          <li><a href="https://github.com/taejunoh" target="_blank" rel="noopener">github.com/taejunoh</a></li>
-          <li><a href="https://www.linkedin.com/in/taejunoh" target="_blank" rel="noopener">linkedin.com/in/taejunoh</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <p>&copy; 2026 Taejun Oh</p>
-    </footer>
-
+    <nav class="socials" aria-label="Social profiles">
+      <a href="https://github.com/taejunoh">GitHub</a>
+      <a href="https://x.com/taejunoh_">X</a>
+    </nav>
   </div>
-
+</header>
+<main id="main" tabindex="-1">
+  <section class="nb-hero" aria-labelledby="intro">
+    <div class="nb-wrap nb-hero-inner">
+      <div>
+        <p class="nb-role">Software engineer</p>
+        <h1 id="intro">I build things I actually want to exist.</h1>
+        <p class="nb-lede">I'm a software engineer based in New York. I build products and developer tools across the web, iOS, Android, and macOS, and share what I learn along the way.</p>
+      </div>
+      <aside class="nb-margin-note" aria-labelledby="current-heading">
+        <h2 id="current-heading">Currently exploring</h2>
+        <p>AI-assisted software engineering, multi-agent collaboration, and making quality and security part of everyday development.</p>
+      </aside>
+    </div>
+  </section>
+  <div class="nb-wrap">
+    <section class="nb-section" id="writing" aria-labelledby="writing-title">
+      <div class="nb-section-head">
+        <h2 id="writing-title">Selected writing</h2>
+        <a class="nb-section-link" href="/writing.html">All writing by date <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="nb-writing-list">
+        <!-- begin:home-writing -->
+        <li><time datetime="2026-12-03">Dec 3, 2026</time><div><h3><a href="/writing/where-each-role-stops.html">Where each role stops</a></h3><p>What changed when I wrote down where each coding agent hands off its work.</p></div></li>
+        <li><time datetime="2026-11-13">Nov 13, 2026</time><div><h3><a href="/writing/twenty-eight-simulators.html">Twenty-eight simulators</a></h3><p>Tracing a slow Mac back to how coding sessions were using iOS simulators.</p></div></li>
+        <li><time datetime="2026-11-09">Nov 9, 2026</time><div><h3><a href="/writing/what-claudebeat-taught-me.html">What ClaudeBeat Taught Me Before I Built Needlbar</a></h3><p>Lessons from shipping a menu bar app and keeping its usage data useful.</p></div></li>
+        <!-- end:home-writing -->
+      </ul>
+    </section>
+    <section class="nb-section" id="projects" aria-labelledby="projects-title">
+      <div class="nb-section-head">
+        <h2 id="projects-title">Selected projects</h2>
+        <a class="nb-section-link" href="/projects.html">All projects <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="nb-project-grid">
+        <li>
+          <a class="nb-project-card" href="/projects/needlbar.html">
+            <div class="nb-card-copy">
+              <p class="nb-card-status">Developer tool</p>
+              <h3 id="title-needlbar">Needlbar</h3>
+              <p class="nb-card-description">AI coding usage, estimated cost, and quotas in the macOS menu bar.</p>
+            </div>
+            <div class="nb-project-art" aria-hidden="true">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
+                            <!-- Menu bar -->
+                            <rect x="20" y="15" width="160" height="16" rx="3" fill="rgba(0,0,0,0.06)"/>
+                            <circle cx="165" cy="23" r="4" fill="rgba(0,0,0,0.1)"/>
+                            <text x="132" y="26" font-family="monospace" font-size="7" fill="#8a7e6e" stroke="none">$4.20</text>
+                            <!-- Popover -->
+                            <rect x="40" y="40" width="120" height="65" rx="5" fill="rgba(0,0,0,0.04)" stroke-dasharray="3,3"/>
+                            <!-- Three provider bars -->
+                            <rect x="52" y="52" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
+                            <rect x="52" y="52" width="70" height="6" rx="3" fill="#b0a48e" stroke="none"/>
+                            <rect x="52" y="66" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
+                            <rect x="52" y="66" width="44" height="6" rx="3" fill="#b0a48e" stroke="none"/>
+                            <rect x="52" y="80" width="96" height="6" rx="3" fill="rgba(0,0,0,0.05)"/>
+                            <rect x="52" y="80" width="22" height="6" rx="3" fill="#b0a48e" stroke="none"/>
+                            <!-- Labels -->
+                            <text x="52" y="99" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">Claude · Codex · Cursor</text>
+                          </svg>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="nb-project-card" href="/projects/security-scan-hub.html">
+            <div class="nb-card-copy">
+              <p class="nb-card-status">Developer tool</p>
+              <h3 id="title-security-scan-hub">Security Scan Hub</h3>
+              <p class="nb-card-description">A desktop workbench that brings findings from seven security tools into one inbox.</p>
+            </div>
+            <div class="nb-project-art" aria-hidden="true">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Shield -->
+                            <path d="M100 18 L132 30 L132 60 C132 82 118 96 100 104 C82 96 68 82 68 60 L68 30 Z" fill="rgba(0,0,0,0.04)"/>
+                            <path d="M88 60 L97 69 L114 50" stroke-width="2"/>
+                            <!-- Seven tool dots feeding in -->
+                            <circle cx="30" cy="30" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="24" cy="50" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="30" cy="70" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="24" cy="90" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="170" cy="36" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="176" cy="58" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <circle cx="170" cy="80" r="3" fill="rgba(0,0,0,0.08)"/>
+                            <path d="M34 30 L66 40 M28 50 L66 54 M34 70 L66 66 M28 90 L70 78" stroke-dasharray="3,3"/>
+                            <path d="M166 36 L134 42 M172 58 L134 58 M166 80 L132 72" stroke-dasharray="3,3"/>
+                            <text x="138" y="112" font-family="Caveat" font-size="12" fill="#8a7e6e" stroke="none">7 tools</text>
+                          </svg>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="nb-project-card" href="/projects/spottrove.html">
+            <div class="nb-card-copy">
+              <p class="nb-card-status">Mobile product</p>
+              <h3 id="title-spottrove">SpotTrove</h3>
+              <p class="nb-card-description">NYC street-parking rules for the time you plan to park, plus meter rates and garage prices.</p>
+            </div>
+            <div class="nb-project-art" aria-hidden="true">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
+                            <!-- Map grid -->
+                            <line x1="20" y1="35" x2="180" y2="35" stroke-dasharray="3,4" stroke-width="1"/>
+                            <line x1="20" y1="75" x2="180" y2="75" stroke-dasharray="3,4" stroke-width="1"/>
+                            <line x1="60" y1="15" x2="60" y2="110" stroke-dasharray="3,4" stroke-width="1"/>
+                            <line x1="130" y1="15" x2="130" y2="110" stroke-dasharray="3,4" stroke-width="1"/>
+                            <!-- Pin -->
+                            <path d="M100 25 C88 25 80 33 80 45 C80 60 100 80 100 80 C100 80 120 60 120 45 C120 33 112 25 100 25 Z" fill="rgba(0,0,0,0.06)"/>
+                            <circle cx="100" cy="45" r="6" fill="#fff"/>
+                            <!-- P sign -->
+                            <text x="96" y="50" font-family="Caveat" font-size="13" font-weight="700" fill="#8a7e6e" stroke="none">P</text>
+                            <!-- Price tag -->
+                            <text x="138" y="100" font-family="Caveat" font-size="13" fill="#8a7e6e" stroke="none">$12/hr</text>
+                          </svg>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="nb-project-card" href="/projects/golightweight.html">
+            <div class="nb-card-copy">
+              <p class="nb-card-status">Mobile product</p>
+              <h3 id="title-golightweight">GoLightWeight</h3>
+              <p class="nb-card-description">An offline-first workout tracker that syncs when you’re back online.</p>
+            </div>
+            <div class="nb-project-art" aria-hidden="true">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 200 120" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round">
+                            <!-- Dumbbell -->
+                            <rect x="40" y="45" width="20" height="30" rx="3" fill="rgba(0,0,0,0.06)"/>
+                            <rect x="140" y="45" width="20" height="30" rx="3" fill="rgba(0,0,0,0.06)"/>
+                            <line x1="60" y1="60" x2="140" y2="60" stroke-width="2.5"/>
+                            <rect x="30" y="50" width="10" height="20" rx="2" fill="rgba(0,0,0,0.08)"/>
+                            <rect x="160" y="50" width="10" height="20" rx="2" fill="rgba(0,0,0,0.08)"/>
+                            <!-- PR arrow -->
+                            <path d="M100 35 L100 15" stroke-width="1.5"/>
+                            <path d="M95 20 L100 12 L105 20" stroke-width="1.5"/>
+                            <text x="88" y="10" font-family="Caveat" font-size="11" fill="#8a7e6e" stroke="none">PR!</text>
+                            <!-- Rep count -->
+                            <text x="80" y="100" font-family="Caveat" font-size="14" fill="#8a7e6e" stroke="none">5 x 225lb</text>
+                          </svg>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <p id="development" class="nb-old-link"><a href="/projects.html#development">Browse projects in development</a></p>
+      <p id="wraps" class="nb-old-link"><a href="/projects.html">Browse the full project catalogue</a></p>
+      <p id="retired" class="nb-old-link"><a href="/projects.html#retired">Browse retired project case studies</a></p>
+    </section>
+    <section class="nb-about-blurb" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">A little about me</h2>
+      <p>I like building software that stays useful in ordinary situations, whether that’s checking a tool without leaving my work or logging a workout with no signal. Away from the keyboard, I like basketball, jazz, and museums.</p>
+      <a class="nb-section-link" href="/about.html">More about me <span aria-hidden="true">↗</span></a>
+      <p id="tech" class="nb-old-link"><a href="/about.html#tech">Tools I work with</a></p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap foot-inner">
+    <p>© 2026 Taejun Oh</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/taejunoh">GitHub</a>
+      <a href="https://x.com/taejunoh_">X</a>
+      <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

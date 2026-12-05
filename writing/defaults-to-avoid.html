@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Defaults to avoid | Taejun Oh</title>
   <meta name="description" content="A green bar down the left edge of a workout plan made me write down the habits of generated UI. The rule I added treats them as defaults to avoid, not bans, and my own site keeps three of them.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
   <style>
@@ -22,32 +23,30 @@
   </style>
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">Defaults to avoid</h1>
-        <time class="post-date" datetime="2026-11-12" style="margin-bottom: 1.5rem; display: block;">November 12, 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-11-12">November 12, 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">Defaults to avoid</h1>
 
         <p>
           One of my apps has a screen that lists the week's workouts: upper body A, lower body A, upper body B, lower body B, each with its exercises underneath. Down the left side of the list runs a thin green bar. Nobody asked for it. It doesn't mean anything. It's there because that is what generated UI tends to do when it wants something to look organized.
@@ -129,7 +128,7 @@
           <div class="tell">
             <div class="tell-name">9. Glass blur and glow</div>
             <div class="tell-pair">
-              <div class="demo" data-label="Habit"><div style="position:relative;overflow:hidden;background:#26215C;border-radius:6px;padding:0.8rem;margin:-0.3rem"><span style="position:absolute;width:70px;height:70px;border-radius:50%;background:#D4537E;top:-18px;left:8px"></span><span style="position:absolute;width:60px;height:60px;border-radius:50%;background:#378ADD;bottom:-22px;right:10px"></span><div style="position:relative;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 16px rgba(127,119,221,.85);border-radius:14px;padding:0.5rem 0.7rem;color:#fff"><div class="t">Today</div><div style="font-size:0.78rem;opacity:.85">Upper body A · 45 min</div></div></div></div>
+              <div class="demo" data-label="Habit"><div style="position:relative;overflow:hidden;background:#26215C;border-radius:6px;padding:0.8rem;margin:-0.3rem"><span style="position:absolute;width:70px;height:70px;border-radius:50%;background:#D4537E;top:-18px;left:8px"></span><span style="position:absolute;width:60px;height:60px;border-radius:50%;background:#378ADD;bottom:-22px;right:10px"></span><div style="position:relative;background:rgba(24,19,55,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 16px rgba(127,119,221,.85);border-radius:14px;padding:0.5rem 0.7rem;color:#fff"><div class="t">Today</div><div style="font-size:0.78rem;opacity:.85">Upper body A · 45 min</div></div></div></div>
               <div class="demo" data-label="Plainer"><div style="border:1px solid #e3ded6;border-radius:4px;padding:0.5rem 0.7rem"><div class="t">Today</div><div class="m">Upper body A · 45 min</div></div></div>
             </div>
           </div>
@@ -185,17 +184,25 @@
         <p>
           I haven't seen this rule work on a real screen yet. It reaches new UI work from the next session on, and the first one will tell me whether "say which one and why" actually stops the habit.
         </p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fdefaults-to-avoid.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

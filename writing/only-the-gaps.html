@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Only the gaps | Taejun Oh</title>
   <meta name="description" content="Matt Pocock's skills repo has 39 skills. I took twelve. The ones I left out weren't worse. They did jobs my setup already had covered, and a second skill for the same job would have quietly turned off my own rules.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">Only the gaps</h1>
-        <time class="post-date" datetime="2026-11-24" style="margin-bottom: 1.5rem; display: block;">November 24, 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-11-24">November 24, 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">Only the gaps</h1>
 
         <p>
           I asked my assistant whether <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Matt Pocock's skills</a> would work for me. It's a popular set of agent skills: interviews that sharpen a plan, a test-driven loop, a debugging loop, code review, hand-off notes, retrospectives. Installing all of it is one command. The answer was yes, but not all of it.
@@ -53,7 +52,7 @@
 
         <h2>What I took</h2>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">mattpocock/skills · 39 skills</div><pre style="white-space: pre;">taken, typed by me (8)
+          <div class="code-panel"><div class="code-tab">mattpocock/skills · 39 skills</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">taken, typed by me (8)
   grill-me, grill-with-docs     interview until every decision is settled
   handoff                       write the notes for the next session
   retro                         review a session for what to fix in the setup
@@ -99,17 +98,25 @@ left out, already covered (3)
         <p>
           All of this is from reading, not from use. I haven't run a grilling session or a retro yet. The case for them rests on gaps I've already seen, not on results. I'll try <code style="font-family: var(--font-mono); font-size: 0.9em;">/grill-me</code> on the next design and <code style="font-family: var(--font-mono); font-size: 0.9em;">/retro</code> after the next long session, and write down whether either one caught something I would have missed.
         </p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fonly-the-gaps.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

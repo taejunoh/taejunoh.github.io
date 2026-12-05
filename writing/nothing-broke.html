@@ -5,43 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nothing Broke | Taejun Oh</title>
   <meta name="description" content="Five and a half months, 1,983 real-money trades, and a $2,004 loss. The strategies never degraded. Fees made the expectation slightly negative, two weeks of noise hid it, and bet size did the rest.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">Nothing Broke</h1>
-        <time class="post-date" datetime="2026-10-17" style="margin-bottom: 1.5rem; display: block;">October 17, 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-10-17">October 17, 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">Nothing Broke</h1>
 
         <p><em>I made money for two weeks, lost $2,175 over the next four months, and the strategies never changed. This is what actually happened.</em></p>
 
         <hr class="divider">
 
         <p>
-          Over five and a half months I built an automated betting system: 1,983 real trades across 24 strategies on Kalshi, plus a detector watching eight New York sportsbooks for mispricings against the sharpest book in the world.
+          Over five and a half months I built an automated betting system: 1,983 real trades across 24 strategies on Kalshi, plus a detector watching eight sportsbooks for mispricings against the sharpest book in the world.
         </p>
 
         <p>
@@ -135,7 +134,7 @@
         </p>
 
         <p>
-          <strong>New York decides which game you play.</strong> Eight legal sportsbooks — that's the universe. The classic value bet is an arbitrage against a soft book: sharp books price accurately, recreational books price to attract customers, and the gap is real money. Pinnacle, the sharp reference, doesn't operate in New York. So the price I needed in order to know the truth and the prices I could actually transact on lived in different regulatory universes. I could see the truth and I could see the offer, and I could only touch one.
+          <strong>Market access decides which game you play.</strong> The study covered eight legal sportsbooks. The classic value bet is an arbitrage against a soft book: sharp books price accurately, recreational books price to attract customers, and the gap is real money. Pinnacle, the sharp reference, was unavailable for placing the trades in this study. So the price I needed in order to know the truth and the prices I could actually transact on lived in different regulatory universes. I could see the truth and I could see the offer, and I could only touch one.
         </p>
 
         <p>
@@ -222,7 +221,7 @@
         </p>
 
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">same trades, two bet sizes</div><pre style="white-space: pre;">Actual        −$2,004.37
+          <div class="code-panel"><div class="code-tab">same trades, two bet sizes</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">Actual        −$2,004.37
 Flat $2.75    −$254.23</pre></div>
         </div>
 
@@ -418,18 +417,26 @@ Flat $2.75    −$254.23</pre></div>
           <em>A note on the numbers. Every figure here is from the trade ledger. A June fee backfill missed 318 early rows that still carry an older flat-fee model, so the ledger overstates fees by $72.84 and the true result is closer to −$1,931.53. I've used the ledger figures throughout so they match the code.</em>
         </p>
 
-        <p>The code, the ledger tooling, and a technical write-up are on <a href="https://github.com/taejunoh/kalshi-arb" target="_blank" rel="noopener">GitHub</a>, and there is a short summary on the <a href="../projects/kalshi-arb.html">project page</a>.</p>
+        <p>The repository is private and archived. The <a href="../projects/kalshi-arb.html">project case study</a> summarizes the methodology and results.</p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fnothing-broke.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:">
+<title>Notebook social card renderer</title>
+<style>
+@font-face { font-family: Notebook; src: url(data:font/woff2;base64,__FONT_DATA__) format("woff2"); font-weight: 700; }
+</style>
+<body>
+<script type="application/json" id="cards">__CARD_INPUT__</script>
+<script>
+'use strict';
+const canvas = document.createElement('canvas');
+canvas.width = 1200;
+canvas.height = 630;
+const ctx = canvas.getContext('2d', {alpha: false});
+const center = canvas.width / 2;
+// Keep every essential glyph inside the 630px-wide center square and the 2:1 crop.
+const titleWidth = 566;
+const categories = {
+  article: 'Engineering notes', project: 'Project case study', home: 'Software engineer'
+};
+
+function rule(x1, y1, x2, y2, color, width = 1) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+}
+
+function drawPaper() {
+  ctx.fillStyle = '#f8f5ec';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // The site's ruled paper, with a margin and the holes of a loose notebook leaf.
+  for (let x = 0.5; x < canvas.width; x += 30) {
+    rule(x, 0, x, canvas.height, '#e9e6da');
+  }
+  for (let y = 0.5; y < canvas.height; y += 30) {
+    rule(0, y, canvas.width, y, '#e9e6da');
+  }
+  rule(78.5, 0, 78.5, 630, '#d3b1a4');
+  rule(83.5, 0, 83.5, 630, '#e5cec1');
+  ctx.fillStyle = '#ddd8c9';
+  for (const y of [108, 315, 522]) {
+    ctx.beginPath();
+    ctx.arc(38, y, 7, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+function inkWidth(text) {
+  const measure = ctx.measureText(text);
+  return Math.max(measure.width, measure.actualBoundingBoxLeft + measure.actualBoundingBoxRight);
+}
+
+// Pick line breaks that keep the handwriting balanced. Never omit words or ellipsize.
+function wrapTitle(title) {
+  const words = title.trim().split(/\s+/);
+  const best = [{cost: 0, lines: []}];
+  for (let end = 1; end <= words.length; end++) {
+    best[end] = {cost: Infinity, lines: []};
+    for (let start = end - 1; start >= 0; start--) {
+      const line = words.slice(start, end).join(' ');
+      const width = inkWidth(line);
+      if (width > titleWidth) break;
+      const cost = best[start].cost + (titleWidth - width) ** 2;
+      if (cost < best[end].cost) {
+        best[end] = {cost, lines: [...best[start].lines, line]};
+      }
+    }
+  }
+  return best[words.length].lines;
+}
+
+function drawTitle(title) {
+  let layout;
+  for (let size = 98; size >= 30; size -= 2) {
+    ctx.font = '700 ' + size + 'px Notebook';
+    const lines = wrapTitle(title);
+    if (!lines.length) continue;
+    const advance = Math.round(size * 1.02);
+    const measures = lines.map(line => ctx.measureText(line));
+    const top = -measures[0].actualBoundingBoxAscent;
+    const bottom = (lines.length - 1) * advance + measures.at(-1).actualBoundingBoxDescent;
+    if (bottom - top > 252) continue;
+    layout = {lines, measures, advance, baseline: 316 - (top + bottom) / 2};
+    break;
+  }
+  if (!layout) throw Error('Title does not fit the crop-safe area: ' + title);
+  ctx.fillStyle = '#272923';
+  for (const [i, line] of layout.lines.entries()) {
+    const metrics = layout.measures[i];
+    // Center the ink bounds, including the hand-drawn font's sloping letters.
+    const x = center + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+    ctx.fillText(line, x, layout.baseline + i * layout.advance);
+  }
+}
+
+function drawCard(card) {
+  drawPaper();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#345974';
+  ctx.font = '600 19px monospace';
+  ctx.letterSpacing = '2px';
+  ctx.fillText((categories[card.kind] || 'Engineering notebook').toUpperCase(), center, 122);
+  ctx.letterSpacing = '0px';
+  drawTitle(card.title);
+  // Two pen strokes pick up the underline used by the site's notebook headings.
+  rule(549, 475, 652, 472, '#a54831', 3);
+  rule(559, 479, 643, 476, '#b77862', 1);
+  ctx.fillStyle = '#3c413a';
+  ctx.font = '20px monospace';
+  ctx.fillText('Taejun Oh  /  taejunoh.com', center, 529);
+  return canvas.toDataURL('image/png').split(',')[1];
+}
+
+async function render() {
+  const fonts = await document.fonts.load('700 98px Notebook');
+  if (fonts.length !== 1 || fonts[0].status !== 'loaded') throw Error('Caveat font failed to load.');
+  const images = Object.create(null);
+  for (const card of JSON.parse(document.getElementById('cards').textContent)) {
+    images[card.key] = drawCard(card);
+  }
+  return {images};
+}
+
+function finish(result) {
+  const output = document.createElement('output');
+  output.id = 'result';
+  output.textContent = JSON.stringify(result);
+  document.body.replaceChildren(output);
+}
+render().then(finish, error => finish({error: error.message}));
+</script>
+</body>
+</html>

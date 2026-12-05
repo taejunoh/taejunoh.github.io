@@ -5,37 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Why I moved my Codex default to GPT-6.1 Terra | Taejun Oh</title>
   <meta name="description" content="Why I moved my Codex default to GPT-6.1 Terra at medium, what the benchmarks show, and how I updated my model routing rules.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">Why I moved my Codex default to GPT-6.1 Terra</h1>
-
-        <time class="post-date" datetime="2026-11-04" style="margin-bottom: 1.5rem; display: block;">November 4, 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-11-04">November 4, 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">Why I moved my Codex default to GPT-6.1 Terra</h1>
 
         <p>I moved my Codex main session from GPT-6.1 Sol at high to GPT-6.1 Terra at medium. Sol is still in the setup for complex development. Astra still gets the hard judgment calls, and Luna still handles bounded work.</p>
 
@@ -59,12 +57,13 @@
             <caption>Comparison by reasoning effort</caption>
             <thead><tr><th scope="col">Reasoning effort</th><th scope="col">Terra</th><th scope="col">Sol</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><a href="https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-medium-vs-gpt-6-1-sol-medium" target="_blank" rel="noopener">Medium</a></th><td>38</td><td>46</td></tr>
-              <tr><th scope="row"><a href="https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-high-vs-gpt-6-1-sol-high" target="_blank" rel="noopener">High</a></th><td>42</td><td>50</td></tr>
-              <tr><th scope="row"><a href="https://artificialanalysis.ai/models/comparisons/gpt-6-1-terra-vs-gpt-6-1-sol" target="_blank" rel="noopener">Max</a></th><td>51</td><td>55</td></tr>
+              <tr><th scope="row">Medium</th><td>38</td><td>46</td></tr>
+              <tr><th scope="row">High</th><td>42</td><td>50</td></tr>
+              <tr><th scope="row">Max</th><td>51</td><td>55</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="table-note">The original comparison pages are unavailable. These are the figures recorded at publication. Artificial Analysis maintains separate model pages for <a href="https://artificialanalysis.ai/models/gpt-6-1-terra">Terra</a> and <a href="https://artificialanalysis.ai/models/gpt-6-1-sol">Sol</a>.</p>
 
         <p>Sol leads at each matched effort, though that doesn&#x27;t mean it wins every coding task. I am accepting a trade when I lower both the model and the main session&#x27;s effort. My previous default was Sol at high; Terra at medium scores 38 against Sol high&#x27;s 50 on this index. That&#x27;s a cross-effort comparison between the two settings I actually chose, not a controlled test of model difference alone.</p>
 
@@ -106,17 +105,25 @@ model_reasoning_effort = &quot;medium&quot;</code></pre>
         <p>The case for Terra is strongest when I combine the kind of work my main session does with the computer-use results and its lower token price. The case for Sol is still strong for harder technical work, and the broader index is a reason to keep that escalation path visible.</p>
 
         <p>I haven&#x27;t measured a representative set of my own sessions yet. If Terra needs enough correction or review on real projects to offset the speed and usage savings, I can change the default again. For now, this is the setup I want to try, with the limits of the evidence written down next to it.</p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fgpt61-terra-default.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

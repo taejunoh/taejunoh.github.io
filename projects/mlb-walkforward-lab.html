@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MLB Walk-Forward Lab | Taejun Oh</title>
   <meta name="description" content="A retired MLB pregame forecasting experiment: 24 timestamped claims, 23 formal settlements, and the measurement limits behind a 43.5% record.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html" aria-current="location">Projects</a>
+        <a href="/writing.html">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../#retired" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Back to Retired
-      </a>
+    <main class="reader case-study" id="main" tabindex="-1">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All projects</a>
 
-      <article class="prose">
-        <h1 class="page-title">MLB Walk-Forward Lab</h1>
-        <time datetime="2026-09" class="post-date" style="margin-bottom: 1.5rem; display: block;">September 2026 &middot; Retired</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-09">September 2026</time> &middot; Retired</p>
+        <h1 class="page-title" id="page-title">MLB Walk-Forward Lab</h1>
 
         <p>
           I built a walk-forward MLB forecasting experiment that saved timestamped pregame claims and traced each one through its source inputs and final result. The archive contains 24 claims across three regular-season dates. Of those, 23 formally settled: 10 were correct, or 43.5% of the settled claims. One claim remains unresolved.
@@ -78,14 +77,16 @@
       </article>
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

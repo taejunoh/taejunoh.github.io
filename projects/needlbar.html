@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Needlbar - AI Coding Usage Monitor for macOS | Taejun Oh</title>
   <meta name="description" content="Native macOS menu bar monitor for Claude Code, Codex, and Cursor usage, cost, and quota. Local-first and notarized.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html" aria-current="location">Projects</a>
+        <a href="/writing.html">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All projects
-      </a>
+    <main class="reader case-study" id="main" tabindex="-1">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All projects</a>
 
-      <article class="prose">
-        <h1 class="page-title">Needlbar</h1>
-        <time class="post-date" style="margin-bottom: 1.5rem; display: block;">2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline">2026</p>
+        <h1 class="page-title" id="page-title">Needlbar</h1>
 
         <p>
           A native macOS menu bar monitor for Claude Code, Codex, and Cursor. It shows locally aggregated token usage and estimated cost next to each provider's quota window and reset time, with a home widget for the numbers you check most. It is local-first: no Needlbar account, no backend, no hosted sync, no telemetry. v0.3.15 is public, Developer ID-signed and notarized, for macOS 14 or later on Apple Silicon. It reads no Claude credentials, tokens, or browser cookies: Claude quota comes from the usage report of the Claude Code you installed, and automatic checks stay off until you turn them on. v0.3 added a system monitor &mdash; CPU, memory, disk, network, battery &mdash; in the same popover, and a Module Studio in Settings to choose what the menu bar shows.
@@ -76,14 +75,16 @@
       </article>
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

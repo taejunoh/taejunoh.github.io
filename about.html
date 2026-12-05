@@ -1,68 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - Taejun Oh</title>
-  <meta name="description" content="About Taejun Oh - Software Engineer.">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Taejun Oh</title>
+  <meta name="description" content="About Taejun Oh, a New York software engineer building products and developer tools for the web, mobile, and macOS.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/notebook.css">
 </head>
-<body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="/" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="/about.html" class="active">About</a>
-        <a href="/writing.html">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </header>
-
-    <hr class="divider">
-
-    <main class="page-content">
-      <h1 class="page-title">About</h1>
-
-      <div class="prose">
-        <p>
-          I'm Taejun Oh, a software engineer based in New York.
-        </p>
-        <p>
-          My alarm goes off at 4:20am on weekdays. By 5 I'm at the gym &mdash; at least four days a week. I like basketball, jazz, whiskey, and the occasional cigar.
-        </p>
-        <p>
-          I enjoy doing things alone. Cafes, movies, museums, eating out &mdash; I don't need company to have a good time.
-        </p>
-        <p>
-          I recently quit eggs after years of eating them for protein. Turns out they were the cause of all the breakouts on my face and scalp. Life-changing discovery.
-        </p>
-        <p>
-          On the engineering side, I build products across the stack &mdash; React Native mobile apps, full-stack web with Next.js and Supabase, and AI integrations. Currently working on <a href="projects/golightweight.html">GoLightWeight</a> (workout tracker) and <a href="projects/doeveryday.html">DoEveryday</a> (habit tracker).
-        </p>
-
-        <h2>Contact</h2>
-        <ul>
-          <li>GitHub: <a href="https://github.com/taejunoh" target="_blank" rel="noopener">github.com/taejunoh</a></li>
-          <li>LinkedIn: <a href="https://www.linkedin.com/in/taejunoh" target="_blank" rel="noopener">linkedin.com/in/taejunoh</a></li>
-        </ul>
-      </div>
-    </main>
-
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
+<body class="nb-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="signature" href="/">Taejun Oh</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/writing.html">Writing</a>
+      <a href="/about.html" aria-current="page">About</a>
+    </nav>
+    <nav class="socials" aria-label="Social profiles">
+      <a href="https://github.com/taejunoh">GitHub</a>
+      <a href="https://x.com/taejunoh_">X</a>
+    </nav>
   </div>
-
-  <script src="js/main.js"></script>
+</header>
+<main id="main" tabindex="-1">
+  <div class="nb-page-banner">
+    <div class="nb-wrap">
+      <h1>About</h1>
+      <p class="nb-lede">I’m Taejun Oh, a software engineer based in New York.</p>
+    </div>
+  </div>
+  <div class="nb-wrap nb-about-layout">
+    <div class="nb-about-prose">
+      <section aria-labelledby="how-i-work">
+        <h2 id="how-i-work">What I build</h2>
+        <p>I build things I actually want to exist. Sometimes that’s <a href="/projects/golightweight.html">a workout log that works without a signal</a>. Sometimes it’s <a href="/projects/needlbar.html">a menu bar app</a> that tells me what my coding tools are using.</p>
+        <p>I write about the decisions behind that work, including the ones I changed my mind about. <a href="/writing/what-claudebeat-taught-me.html">What ClaudeBeat Taught Me Before I Built Needlbar</a> tells the story of one of those changes.</p>
+      </section>
+      <section id="tech" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools I work with</h2>
+        <p>For products, I work with TypeScript, React, Next.js, React Native, and Swift. For data and services, I use Python, FastAPI, PostgreSQL, and Supabase.</p>
+      </section>
+      <section aria-labelledby="outside-title">
+        <h2 id="outside-title">Away from the keyboard</h2>
+        <p>I like basketball, jazz, and museums. I enjoy doing things alone, whether that means a café, a movie, or finding somewhere new to eat.</p>
+      </section>
+    </div>
+    <aside class="nb-margin-note nb-about-note" aria-labelledby="elsewhere-title">
+      <h2 id="elsewhere-title">Elsewhere</h2>
+      <ul><li><a href="https://github.com/taejunoh">GitHub</a></li><li><a href="https://x.com/taejunoh_">X</a></li><li><a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a></li></ul>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap foot-inner">
+    <p>© 2026 Taejun Oh</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/taejunoh">GitHub</a>
+      <a href="https://x.com/taejunoh_">X</a>
+      <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sonnet 5.5: read the curve, not the headline | Taejun Oh</title>
   <meta name="description" content="Sonnet 5.5 shipped with a headline that said it beats Opus 5.5. The effort curves said my main session should stay put, and that my grunt-work agent's reason for running at medium had quietly expired. Plus why I pinned a model ID, and a verification step that lies.">
+  <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
-
-  <div class="notebook">
-
-    <header class="site-header">
-      <div class="site-header-left">
-        <a href="../" class="site-title">Taejun Oh</a>
-        <span class="site-subtitle">Software Engineer</span>
-      </div>
-      <nav class="site-nav">
-        <a href="../about.html">About</a>
-        <a href="../writing.html" class="active">Writing</a>
-        <a href="https://github.com/taejunoh" target="_blank" rel="noopener">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="signature" href="/">Taejun Oh</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/writing.html" aria-current="location">Writing</a>
+        <a href="/about.html">About</a>
       </nav>
-    </header>
+      <nav class="socials" aria-label="Social profiles">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+      </nav>
+    </div>
+  </header>
 
-    <hr class="divider">
 
-    <main class="page-content">
-      <a href="../writing.html" class="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        All writing
-      </a>
+    <main class="reader essay" id="main" tabindex="-1">
+      <a href="/writing.html" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-      <article class="prose">
-        <h1 class="page-title">Sonnet 5.5: read the curve, not the headline</h1>
-        <time class="post-date" style="margin-bottom: 1.5rem; display: block;">September 2026</time>
+      <article class="prose" aria-labelledby="page-title">
+        <p class="byline"><time datetime="2026-09">September 2026</time><span aria-hidden="true"> · </span><span>By Taejun Oh</span></p>
+        <h1 class="page-title" id="page-title">Sonnet 5.5: read the curve, not the headline</h1>
 
         <p>
           Sonnet 5.5 shipped today, six days after I moved my main session to Opus 5.5. Same per-token price as Sonnet 5 ($2 in, $10 out, $0.20 for cache reads), and a launch headline that said it matches or beats Opus 5.5 on several benchmarks. By the end of the day I'd changed three things about my grunt-work agent and nothing about my main session. The headline pointed the other way on both.
@@ -51,7 +50,7 @@
           Then I checked it, and the check said I was wrong. I asked fast-worker to report the model ID in its own system prompt, and it answered <em>claude-sonnet-5</em>. The file was right. The session wasn't. Agent definitions are read when a session starts, so a subagent called from the session that edited its file still runs the old definition. The honest check is a fresh process:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">verify from a new session</div><pre style="white-space: pre;">echo "Call the fast-worker subagent once and have it report the exact
+          <div class="code-panel"><div class="code-tab">verify from a new session</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">echo "Call the fast-worker subagent once and have it report the exact
 model ID from its system prompt. Print that one line." \
   | claude -p --allowedTools Agent
 
@@ -75,7 +74,7 @@ claude-sonnet-5-5</pre></div>
           They showed up the same afternoon, in the official launch thread: four charts, score against cost per task, one line per effort level. Read off the gridlines, so approximate:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">Sonnet 5.5 by effort · score / cost per task</div><pre style="white-space: pre;">          FrontierCode   Terminal-Bench   CursorBench   AA-Briefcase (Elo)
+          <div class="code-panel"><div class="code-tab">Sonnet 5.5 by effort · score / cost per task</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">          FrontierCode   Terminal-Bench   CursorBench   AA-Briefcase (Elo)
 low       29.5 / $0.20   20 / $0.75       36 / $0.50    1265 / $1.1
 medium    36.5 / $0.27   29 / $0.80       39 / $0.70    1460 / $1.65
 high      49.5 / $0.42   43 / $1.90       48 / $1.65    1635 / $3.8
@@ -90,7 +89,7 @@ Sonnet 5, best point:
           What I actually need to know is whether Sonnet 5.5 beats my current default, Opus 5.5 at high, <em>at the same spend</em>. So line each Opus high point up against the Sonnet point that costs about the same:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">matched spend · score / cost per task</div><pre style="white-space: pre;">                 Opus 5.5 high    Sonnet 5.5 at similar cost
+          <div class="code-panel"><div class="code-tab">matched spend · score / cost per task</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">                 Opus 5.5 high    Sonnet 5.5 at similar cost
 FrontierCode     54 / $1.1        52 / $1.6     (xhigh)
 Terminal-Bench   64 / $3.9        61.5 / $5.3   (xhigh)
 CursorBench      56 / $4          53 / $3.9     (xhigh)
@@ -112,7 +111,7 @@ AA-Briefcase     1705 / $6.3      1745 / $10    (xhigh, same curve)</pre></div>
           It didn't fumble. The argument expired from the other side. Every one of the four Sonnet 5.5 curves has the same knee, and it sits between medium and high:
         </p>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">Sonnet 5.5, medium → high</div><pre style="white-space: pre;">FrontierCode     36.5 → 49.5   (+13)    $0.27 → $0.42
+          <div class="code-panel"><div class="code-tab">Sonnet 5.5, medium → high</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">FrontierCode     36.5 → 49.5   (+13)    $0.27 → $0.42
 Terminal-Bench   29 → 43       (+14)    $0.80 → $1.90
 CursorBench      39 → 48       (+9)     $0.70 → $1.65
 AA-Briefcase     1460 → 1635   (+175)   $1.65 → $3.80
@@ -134,7 +133,7 @@ for scale, Sonnet 5 at medium on FrontierCode:  ~35 / $3.70</pre></div>
 
         <h2>Where it landed</h2>
         <div class="rule-block">
-          <div class="code-panel"><div class="code-tab">roles after Sonnet 5.5</div><pre style="white-space: pre;">main session    Opus 5.5     high
+          <div class="code-panel"><div class="code-tab">roles after Sonnet 5.5</div><pre role="region" aria-label="Preformatted example" tabindex="0" style="white-space: pre;">main session    Opus 5.5     high
 deep-reasoner   Opus 5.5     xhigh   (pinned in frontmatter)
 fast-worker     Sonnet 5.5   high    (pinned by full model ID)
 Fable 5.1       /model only</pre></div>
@@ -142,17 +141,25 @@ Fable 5.1       /model only</pre></div>
         <p>
           The published <a href="../claude.md">claude.md</a> is updated to match. Same caveats as always: launch benchmarks, read off a chart, from the company selling the model. What changed my mind twice today wasn't a better number. It was putting the number next to what it cost.
         </p>
+        <div class="article-actions">
+          <button type="button" data-copy-link hidden>Copy link</button>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftaejunoh.com%2Fwriting%2Fread-the-curve-not-the-headline.html">Share on X</a>
+          <span class="copy-status" role="status"></span>
+        </div>
       </article>
+      <!-- article-related -->
     </main>
 
-    <footer class="site-footer">
-      <hr class="divider">
-      <div class="footer-inner">
-        <p class="footer-text">&copy; 2026 Taejun Oh</p>
-      </div>
-    </footer>
-
-  </div>
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Taejun Oh</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/taejunoh">GitHub</a>
+        <a href="https://x.com/taejunoh_">X</a>
+        <a href="https://www.linkedin.com/in/taejunoh">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="../js/main.js"></script>
 </body>

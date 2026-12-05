@@ -1,35 +1,48 @@
-// Scroll-based fade-in animation
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+(() => {
+  const clipboard = navigator.clipboard;
+  const copyLink = document.querySelector('[data-copy-link]');
+
+  if (copyLink && clipboard) {
+    copyLink.hidden = false;
+    const status = copyLink.parentElement.querySelector('[role="status"]');
+    copyLink.addEventListener('click', async () => {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const url = canonical?.href || new URL(location.pathname, 'https://taejunoh.com').href;
+      try {
+        await clipboard.writeText(url);
+        status.textContent = 'Link copied.';
+      } catch {
+        status.textContent = 'Copy unavailable. You can copy the address from your browser.';
+      }
+    });
+  }
+
+  for (const button of document.querySelectorAll('[data-copy-file]')) {
+    if (!clipboard) {
+      button.hidden = true;
+      continue;
     }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-// Card mouse glow effect
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  });
-});
-
-// Copy-to-clipboard for raw file buttons
-document.querySelectorAll('[data-copy-file]').forEach(btn => {
-  const original = btn.textContent;
-  btn.addEventListener('click', async () => {
-    try {
-      const res = await fetch(btn.getAttribute('data-copy-file'));
-      const text = await res.text();
-      await navigator.clipboard.writeText(text);
-      btn.textContent = 'Copied!';
-    } catch (e) {
-      btn.textContent = 'Copy failed';
-    }
-    setTimeout(() => { btn.textContent = original; }, 2000);
-  });
-});
+    const label = button.textContent;
+    let reset;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        const text = fetch(button.dataset.copyFile).then(async response => {
+          if (!response.ok) throw new Error('File unavailable');
+          return response.text();
+        });
+        if (window.ClipboardItem && clipboard.write) {
+          // WebKit requires the clipboard request during the user's click.
+          const content = text.then(value => new Blob([value], { type: 'text/plain' }));
+          await clipboard.write([new ClipboardItem({ 'text/plain': content })]);
+        } else {
+          await clipboard.writeText(await text);
+        }
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      reset = setTimeout(() => { button.textContent = label; }, 2200);
+    });
+  }
+})();
