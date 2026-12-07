@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SpotTrove - Street Parking + Garage Pricing on One Map | Taejun Oh</title>
-  <meta name="description" content="Street parking legality and garage pricing on one map, with an AI sign scanner. Live across NYC on iOS and Android. Boston and Cambridge are in data validation.">
+  <meta name="description" content="Street parking rules, meter prices, and nearby garages on one map for all five NYC boroughs. Available on iOS and Android.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
@@ -36,7 +36,7 @@
         <h1 class="page-title" id="page-title">SpotTrove</h1>
 
         <p>
-          Street parking legality and garage pricing, on one map. Available on iOS and Android. Live across all five NYC boroughs. Phase 1 ships on 79,650 block faces with parsed signs, 561,642 legality rules, 10,955 metered block faces with posted DOT rates, 1,837 indexed garages, and 263 with real posted rates &mdash; per-zone legality live across all five boroughs. On top of the map: street meter prices on the block (with the ParkNYC zone number to pay from the car), an AI sign scanner that reads any pole you photograph, soon-illegal alerts, a real ringing alarm before your block turns illegal, and a nearest-garage fallback when a block says no. The same engine &mdash; parser, legality solver, scrapers, OCR validator &mdash; generalizes to every U.S. city with open sign data.
+          Street parking rules and garage prices, on one map. SpotTrove helps you decide where to park in New York City and when you need to move. It covers all five boroughs and is available on iOS and Android.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0; gap: 0.75rem; flex-wrap: wrap;">
@@ -51,44 +51,23 @@
           </a>
         </div>
 
-        <h2>Coverage and expansion</h2>
+        <h2>Can I park here?</h2>
         <p>
-          SpotTrove is live in New York City. I’m validating Boston and Cambridge parking rules against official city data. The <a href="https://www.spottrove.com/#coverage">expansion map</a> tracks each city’s status. Try the <a href="https://www.spottrove.com/shared-block/325162">East 22nd Street demo</a> to see current curb rules, the next change, and the exact side of the street.
+          The answer can change from one side of the street to the other, or while the car is still parked. A <a href="https://www.spottrove.com/shared-block/325162">shared block</a> shows which curb you&rsquo;re looking at, the rule in effect, and when it changes. The <a href="https://www.spottrove.com/#coverage">coverage map</a> shows where SpotTrove works.
         </p>
-
-        <h2>What it does</h2>
         <ul>
-          <li>No account needed to look &mdash; the map, legality, search, and the garage fallback all work as a guest, and signing in is asked for at the point of use rather than at the door</li>
-          <li>Parses the signs on 79,650 block faces into 561,642 machine-readable legality rules, solved per sign zone in NYC-local time across all five boroughs</li>
-          <li>Tells you whether a given curb is legal to park on right now &mdash; and when it stops being legal</li>
-          <li>AI sign scanner &mdash; photograph any pole and Claude parses it server-side to answer "can I park here, and until when?"</li>
-          <li>Street meter prices on 10,955 metered block faces &mdash; the posted DOT rate appears while the meter is actually running, and tapping the block gives the full-stay ladder and the time limit</li>
-          <li>Indexes 1,837 garages, 263 with real posted rates; when a block says no, the sheet surfaces "from $X &middot; N nearby", price-sorted</li>
-          <li>Alternate-side suspension banner &mdash; when ASP is suspended today, the map says so; every other state renders nothing, so it can claim a suspension but never that rules are in effect</li>
-          <li>OCR validator cross-checks parsed rules against the source sign image</li>
-          <li>Saved spots (3 free, uncapped on premium), and community reports surfaced as a trust signal</li>
-          <li>Premium alerts before a block turns illegal, plus a real ringing alarm via Apple AlarmKit (iOS 26+) &mdash; an actual alarm, not just a notification</li>
-          <li>Save a vehicle size class (sedan / SUV / oversized), captured in context rather than at onboarding</li>
-          <li>Available on the App Store and Google Play</li>
-          <li>Posted meter rates on the map, with what a stay of any length costs</li>
-          <li>Tap-to-copy ParkNYC pay code</li>
-          <li>Map hierarchy that shows free parking first, then legal parking</li>
-          <li>Garage rate card and Google Sign-In</li>
-          <li>Block reminders without an account, and a profile screen with subscription management</li>
-          <li>Security pass: closed a public-read gap on profiles, reports, and votes; rate-limited the scanner; turned off map telemetry</li>
+          <li>Browse without an account. See whether street parking is allowed, what a metered stay costs, and the ParkNYC zone number.</li>
+          <li>Photograph a parking sign for help reading it. The map also shows alternate-side parking suspensions.</li>
+          <li>If the street doesn&rsquo;t work, compare nearby garages and their posted prices where available.</li>
+          <li>Save a spot or set a reminder to move before a parking rule changes.</li>
         </ul>
 
-        <h2>Architecture</h2>
+        <h2>Building the map</h2>
         <p>
-          Monorepo with three apps and one service: a Next.js 14 marketing site on Vercel, a React Native + Expo mobile app shipping via EAS to the App Store, a single-file Mapbox GL web demo, and a FastAPI service on Railway backed by Supabase (Postgres + PostGIS) for the API. A shared TypeScript types package keeps mobile and web in sync, and the AlarmKit alarm lives in a local Expo native module. CI runs API tests and mobile typechecks on GitHub Actions, with EAS build and submit on tag push.
+          A pin in the middle of a street can make two different curbs look interchangeable. I kept the side of the street and the next rule change together so someone standing beside their car can check both before walking away.
         </p>
-
-        <h2>Tech stack</h2>
         <p>
-          <strong>Backend:</strong> FastAPI, Pydantic, SQLAlchemy + GeoAlchemy2, APScheduler, Supabase (Postgres + PostGIS, Auth, Storage), Claude API for the sign scanner (<code>claude-haiku-4-5</code>, swappable by env var), Sentry.<br>
-          <strong>Mobile:</strong> Expo SDK 55, React Native 0.83, RNMapbox, Sentry, Supabase auth, RevenueCat, expo-notifications, Apple AlarmKit via a local native module.<br>
-          <strong>Marketing:</strong> Next.js 14 App Router, Tailwind, Instrument Serif / DM Sans / Overpass / JetBrains Mono served locally via Fontsource.<br>
-          <strong>Data:</strong> Tesseract OCR, custom NYC sign parser, NYC Open Data + DOT permits ingest, garage-rate scrapers (iPark, GMC, GGMC, ProPark, NYC DOT), Yelp.
+          The mobile app uses React Native and Expo, with PostGIS for geographic data and a Python backend.
         </p>
       </article>
     </main>

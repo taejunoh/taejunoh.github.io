@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fieldnote - Personal Sports Research | Taejun Oh</title>
-  <meta name="description" content="A retired sports research desk for eight sports, with persistent conversations, background research, and a separate ledger for confirmed bets.">
+  <meta name="description" content="A retired sports research app and a lesson in measuring whether a completed analysis actually reaches the reader.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
@@ -36,44 +36,27 @@
         <h1 class="page-title" id="page-title">Fieldnote</h1>
 
         <p>
-          I built Fieldnote after getting tired of writing a Markdown handoff every time a sports research chat grew too long. The app gave eight sports a permanent thread, brought forward the rules and past decisions for each one, and ran web research in the background. A shared table was supposed to make the latest recommendations and price conditions easy to find.
+          I built Fieldnote because I kept writing handoffs whenever a sports research chat grew too long. It kept the conversation around and gave me a table where I could find earlier recommendations.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
           <a href="https://github.com/taejunoh/fieldnote" target="_blank" rel="noopener" class="btn btn-primary">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
+            Archived source on GitHub
           </a>
         </div>
 
-        <h2>What it did</h2>
-        <ul>
-          <li><strong>Persistent context.</strong> Each sport kept its full conversation. Imported handoffs became drafts I could review, and the worker combined recent messages with relevant rules, history, and game state for each new request.</li>
-          <li><strong>Background research.</strong> Requests went into Postgres and a separate worker handled the model call. I could leave the page and come back to check the result. The app saved the original response and validated the game, market, price, and sources before publishing structured rows.</li>
-          <li><strong>A separate ledger.</strong> A recommendation or a quoted price could stay in the analysis. A confirmed entry required an explicit action, and settlement used the recorded terms and verified result. Missing terms stayed unknown.</li>
-        </ul>
-
-        <h2>What the operating record showed</h2>
+        <h2>What the table showed</h2>
         <p>
-          Of 423 recorded requests, 18 ended in failure or interruption. That figure reflects final job states. It leaves out earlier attempts that recovered and completed requests that still had missing rows. A seven-sport audit made the distinction clear. All seven raw responses were saved, but each initially failed to produce a validated table. Two lacked an evaluation block, four failed schema validation, and one failed to match a cited URL to its source record.
-        </p>
-        <p>
-          Because the raw responses were available, I could reprocess them offline and recover the rows with adequate evidence. The experience made publication a separate milestone from model completion. A usable result needs to reach the table with its source, decision, and price condition intact.
+          In one review across seven sports, the app had saved all seven responses. None had produced a usable table on the first pass. I could recover some of the missing results, but that still meant going back to the original analysis.
         </p>
 
-        <h2>Why it stopped</h2>
+        <h2>Why I retired it</h2>
         <p>
-          Fieldnote reduced the work of moving context between chats, but I still spent time retrying runs and reconciling the chat with the table. When a row was missing, I went back to the original analysis to see what the table had missed. The performance review also had a limit. The available Fieldnote and ChatGPT bet records covered different dates, markets, and accepted prices, so they could not establish which workflow performed better under the same conditions. I retired the app in November 2026.
+          Fieldnote saved me from rewriting context. It still took too much work to check whether the table reflected the research. The comparison I had with my previous workflow covered different events and prices, so it couldn’t tell me which had performed better. I retired the app in November 2026.
         </p>
-
-        <h2>What I would measure next time</h2>
         <p>
-          I would track how often the first request produces a usable published result, how often rows are missing, and how long recovery takes. For a comparison of the analyses themselves, I would hold the pregame inputs and price snapshot fixed and keep recommended bets separate from confirmed entries and settlements.
-        </p>
-
-        <h2>Tech stack and closeout</h2>
-        <p>
-          Next.js and TypeScript for the app, Supabase Postgres for the queue and ledger, and a separate worker and gateway for model calls. I tested a database restore and verified the gateway backup before shutting down the Railway services and pausing Supabase.
+          Next time I’d measure how often a reader gets a usable result on the first try. Counting completed research requests missed the failure I kept running into.
         </p>
       </article>
     </main>

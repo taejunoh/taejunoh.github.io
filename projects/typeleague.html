@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TypeLeague - Competitive Typing Leaderboards | Taejun Oh</title>
-  <meta name="description" content="One typing test feeds many leaderboards — global, country, city, school, and company. Built with Next.js, FastAPI, and Redis.">
+  <meta name="description" content="A typing test with personal, local, and verified team standings, multilingual practice, and accessible progress charts. The web league is in preseason.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
@@ -36,7 +36,7 @@
         <h1 class="page-title" id="page-title">TypeLeague</h1>
 
         <p>
-          TypeLeague turns a single typing test into many competitions at once. Instead of only answering "how fast can I type?", every run also answers "how fast is my school, my company, my city, my country?" &mdash; one result ranks you globally and against each of those, so every test is a race on multiple fronts. Affiliations are verified by email, team standings are protected by server-side scoring and anti-cheat signals, and the web app is publicly available. The league is currently in preseason. It runs on a FastAPI service with Redis-powered leaderboards.
+          TypeLeague turns one typing test into several competitions. A run shows how fast you typed and where that result stands globally and within your city, country, school, or company. The web app is publicly available, and the league is in preseason.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
@@ -45,32 +45,20 @@
           </a>
         </div>
 
-        <h2>What it does</h2>
+        <h2>Practice on your own, compete together</h2>
         <ul>
-          <li>One typing test simultaneously feeds global, country, city, school, and company leaderboards</li>
-          <li>Multiple race formats: Sprint (15s), Standard (30/60s), and Marathon (120s) with real-time WPM and accuracy</li>
-          <li>Verified affiliations &mdash; school and company email OTP with MX-record checks, so official team rankings only count real members</li>
-          <li>Team scoring by the average WPM of an organization's top verified members, rather than gameable single-user averages</li>
-          <li>Weekly season support with ranking resets and preserved historical results. The live league is currently in preseason</li>
-          <li>Anti-cheat &mdash; server-side scoring plus copy/paste, autofill, and burst-speed signals that flag suspicious sessions for review</li>
-          <li>Punctuation mode serves unmodified literary passages (classics and Wikipedia excerpts) instead of normalized word lists</li>
-          <li>Multi-language practice across several Latin-script languages plus Korean (IME-aware)</li>
-          <li>Auto-generated share cards for X, LinkedIn, Reddit, and Discord</li>
-          <li>Admin dashboard for affiliation verification, session-flag review, organization de-duplication, and reversible bans, with an audit log &mdash; plus distinct-human detection that clusters suspected duplicate accounts for review only, never auto-penalizing</li>
-          <li>Accounts, profiles, and privacy controls (hide or remove a verified affiliation) with Clerk auth</li>
-          <li>Per-key heatmap on your profile with a weak-key drill</li>
-          <li>Progress and streak charts, team-impact chips, consistency and rhythm metrics</li>
-          <li>Keyboard shortcuts for restart and mode switching</li>
-          <li>Guest mode that shows the rank you would hold before you sign in</li>
-          <li>Landing page with a live demo and a leaderboard peek</li>
-          <li>Ties use competition ranking (1-2-2-4) on every board</li>
-          <li>Chart summaries for screen readers</li>
-          <li>Rate limits with a clear wait-time notice</li>
+          <li>Choose a short sprint or a longer race and see words per minute and accuracy as you type.</li>
+          <li>Try a guest run to see where your result would place. Verified school and company affiliations let members compete for their teams.</li>
+          <li>Practice in several languages, including Korean, or use literary passages to work on punctuation.</li>
+          <li>Review progress and streaks, see which keys give you trouble, and start a drill for those keys.</li>
         </ul>
 
-        <h2>Tech stack</h2>
+        <h2>More than one way to read a result</h2>
         <p>
-          Next.js 14 (App Router) with React 18, TypeScript, Tailwind CSS, and shadcn/ui on the frontend. FastAPI (Python) backend with SQLAlchemy 2.0 and Alembic, PostgreSQL 17 for persistence, and Redis for real-time leaderboard ranking. Clerk handles authentication, Amazon SES sends affiliation OTP email, and APScheduler runs the weekly season rollover and team-score recompute in-process. The frontend deploys on Vercel; the backend and managed Postgres/Redis run on Railway.
+          A team wants to know where it stands; someone practicing alone wants to know what to work on next. TypeLeague pairs standings with a personal key heatmap and gives charts text summaries for screen readers. Keyboard shortcuts let people start another run without reaching for a mouse.
+        </p>
+        <p>
+          The web app uses Next.js and TypeScript with a Python backend, PostgreSQL, and Redis.
         </p>
       </article>
     </main>

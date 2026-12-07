@@ -61,7 +61,7 @@
       "path": "projects/allinsimple-pulse.html",
       "title": "AllinSimple Pulse",
       "kind": "project",
-      "description": "Uptime and heartbeat monitoring for websites, APIs, cron jobs, and workers, with Down and recovery alerts to Email, Telegram, Discord, and Slack. Private pilot.",
+      "description": "A private pilot for monitoring website and API uptime and missed scheduled jobs. Signup is closed.",
       "social": "project-allinsimple-pulse"
     },
     {
@@ -70,13 +70,6 @@
       "kind": "project",
       "description": "A retired macOS menu bar app for Claude usage and the starting point for Needlbar.",
       "social": "project-claudebeat"
-    },
-    {
-      "path": "projects/crewon.html",
-      "title": "CrewOn",
-      "kind": "project",
-      "description": "All-in-one management for clubs and local communities: events, members, dues, attendance, and announcements. Web app for organizers, Expo member app in TestFlight.",
-      "social": "project-crewon"
     },
     {
       "path": "projects/doeveryday.html",
@@ -89,7 +82,7 @@
       "path": "projects/fieldnote.html",
       "title": "Fieldnote",
       "kind": "project",
-      "description": "A retired sports research desk for eight sports, with persistent conversations, background research, and a separate ledger for confirmed bets.",
+      "description": "A retired sports research app and a lesson in measuring whether a completed analysis actually reaches the reader.",
       "social": "project-fieldnote"
     },
     {
@@ -103,7 +96,7 @@
       "path": "projects/great-whiskey-narrative.html",
       "title": "Great Whiskey Narrative",
       "kind": "project",
-      "description": "Scan a whisky label and get the distillery, region, tasting notes, and typical price. A 1,088-bottle library with food pairings, a Whisky 101 guide, and collection tracking. Built with Astro and Expo.",
+      "description": "A whisky library for identifying bottles, exploring tasting notes, and keeping a personal collection. The web library is live; the iOS app is on TestFlight.",
       "social": "project-great-whiskey-narrative"
     },
     {
@@ -119,13 +112,6 @@
       "kind": "project",
       "description": "A retired research project on evaluating automated market decisions using settled results, execution costs, and reproducible measurement. Repository private and archived.",
       "social": "project-kalshi-arb"
-    },
-    {
-      "path": "projects/mise.html",
-      "title": "Mise",
-      "kind": "project",
-      "description": "Back-office automation for independent restaurants: daily P&L, invoices and vendor payments, recipes, inventory, purchasing, and tax prep from live POS data. Active pilot in NYC.",
-      "social": "project-mise"
     },
     {
       "path": "projects/mlb-walkforward-lab.html",
@@ -152,21 +138,21 @@
       "path": "projects/seoul-rising.html",
       "title": "Seoul Rising",
       "kind": "project",
-      "description": "K-pop trends for US fans in an iOS widget, scored from Korean sources before English coverage catches up. No account needed, with optional reminders for one artist's releases.",
+      "description": "A Korea-first K-pop chart for iPhone and its home-screen widget. Follow rising artists and set release reminders.",
       "social": "project-seoul-rising"
     },
     {
       "path": "projects/spottrove.html",
       "title": "SpotTrove",
       "kind": "project",
-      "description": "Street parking legality and garage pricing on one map, with an AI sign scanner. Live across NYC on iOS and Android. Boston and Cambridge are in data validation.",
+      "description": "Street parking rules, meter prices, and nearby garages on one map for all five NYC boroughs. Available on iOS and Android.",
       "social": "project-spottrove"
     },
     {
       "path": "projects/typeleague.html",
       "title": "TypeLeague",
       "kind": "project",
-      "description": "One typing test feeds many leaderboards — global, country, city, school, and company. Built with Next.js, FastAPI, and Redis.",
+      "description": "A typing test with personal, local, and verified team standings, multilingual practice, and accessible progress charts. The web league is in preseason.",
       "social": "project-typeleague"
     },
     {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seoul Rising - K-pop Trends Widget | Taejun Oh</title>
-  <meta name="description" content="K-pop trends for US fans in an iOS widget, scored from Korean sources before English coverage catches up. No account needed, with optional reminders for one artist's releases.">
+  <meta name="description" content="A Korea-first K-pop chart for iPhone and its home-screen widget. Follow rising artists and set release reminders.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
@@ -36,7 +36,7 @@
         <h1 class="page-title" id="page-title">Seoul Rising</h1>
 
         <p>
-          K-pop news often reaches US fans after Korea has already moved on. Seoul Rising is an iOS widget and a small app that shows what is rising in Korea first. A Python pipeline watches YouTube channel feeds, Wikipedia pageviews, and Yonhap, Soompi, and Koreaboo headlines, scores artist momentum, and flags when Korea moves before English-language coverage. Every 30 minutes a GitHub Actions job writes one static trends.json to GitHub Pages. The rankings need no account and no API keys. Optional release reminders run through a small Cloudflare service. Seoul Rising is available on the App Store.
+          K-pop news often reaches US fans after Korea has already moved on. Seoul Rising is an iPhone app and home-screen widget for seeing which artists are picking up momentum in Korea. It&rsquo;s available on the App Store.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
@@ -48,20 +48,17 @@
           </a>
         </div>
 
-        <h2>What it does</h2>
-        <ul>
-          <li>Reads YouTube channel feeds, Wikipedia pageviews, and headlines from Yonhap, Soompi, and Koreaboo, all without API keys</li>
-          <li>Scores each artist's momentum from those sources</li>
-          <li>Flags an artist when Korea moves before English-language coverage does</li>
-          <li>Writes one static trends.json every 30 minutes through GitHub Actions and serves it from GitHub Pages</li>
-          <li>Shows the results in an iOS 18 app and a WidgetKit home-screen widget that read the file</li>
-          <li>Optional reminders for one artist's scheduled releases and music videos, including changes and cancellations when available</li>
-          <li>Falls back to the cached copy, then to bundled sample data, when the file cannot be fetched</li>
-        </ul>
-
-        <h2>Tech stack</h2>
+        <h2>Beyond the rank</h2>
         <p>
-          Python 3.12 with httpx and uv, SQLite, and GitHub Actions on a 30-minute schedule that publishes to GitHub Pages. The release schedule and reminders run on Cloudflare Workers. The iOS 18 app is SwiftUI with a WidgetKit extension sharing data through an App Group, and the project is generated with xcodegen.
+          The chart shows who is rising and gives a reason for the movement. Fans can check the widget at a glance, open the app for more context, or set a reminder for an artist&rsquo;s scheduled release. Browsing the rankings doesn&rsquo;t require an account.
+        </p>
+
+        <h2>Reading offline</h2>
+        <p>
+          A widget can stay on the home screen long after its last update. Seoul Rising shows when the chart was refreshed and keeps the last available results readable if the connection drops. That distinction matters for a chart about what&rsquo;s happening now.
+        </p>
+        <p>
+          I built the app with SwiftUI and WidgetKit, with Python preparing the published chart.
         </p>
       </article>
     </main>
