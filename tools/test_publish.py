@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from xml.etree import ElementTree
 
@@ -27,6 +30,38 @@ class PublishingRules(unittest.TestCase):
             self.assertFalse(publish.allowed_page_path(path))
         self.assertTrue(publish.allowed_page_path("writing/example.html"))
         self.assertNotIn("WORKLOG.md", publish.PUBLIC_ASSETS)
+
+    def test_paused_manifest_rejects_a_writing_page(self):
+        common = {"kind": "listing", "title": "Page", "description": "Page description"}
+        manifest = {
+            "origin": "https://example.test",
+            "writing_paused": True,
+            "home_writing": [],
+            "pages": [
+                {**common, "path": path, "social": path.removesuffix(".html")}
+                for path in sorted(publish.TOP_PAGES)
+            ],
+        }
+        with TemporaryDirectory() as root:
+            path = Path(root) / "publishing.json"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            _, entries = publish.load_manifest(path)
+            self.assertNotIn("writing.html", entries)
+            manifest["pages"].append({**common, "path": "writing.html", "social": "writing"})
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Writing is paused"):
+                publish.load_manifest(path)
+
+    def test_paused_metadata_does_not_advertise_feed(self):
+        manifest = {
+            "origin": "https://example.test",
+            "author": {"name": "Example", "role": "Engineer", "same_as": []},
+        }
+        page = {"path": "projects.html", "kind": "listing", "title": "Projects",
+                "description": "Projects", "social": "projects"}
+        source = "<head><title>Projects</title></head>"
+        self.assertIn("/rss.xml", publish.add_metadata(source, manifest, page))
+        self.assertNotIn("/rss.xml", publish.add_metadata(source, {**manifest, "writing_paused": True}, page))
 
     def test_marker_rejects_missing_or_duplicate_tokens(self):
         with self.assertRaises(ValueError):

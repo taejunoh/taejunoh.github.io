@@ -17,18 +17,23 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_PAGES = {"index.html", "projects.html", "about.html", "writing.html"}
+TOP_PAGES = {"index.html", "projects.html", "about.html"}
+WRITING_INDEX = "writing.html"
 PUBLIC_ASSETS = (
-    "CNAME", "claude.md", "css/style.css", "css/notebook.css", "js/main.js", "js/writing.js",
-    "writing/codex-agents.md", "writing/deep-reasoner.toml", "writing/fast-worker.toml",
-    "writing/codex-config.toml", "assets/fonts/caveat.woff2", "assets/fonts/Caveat-OFL.txt",
+    "CNAME", "claude.md", "css/style.css", "css/notebook.css", "js/main.js",
+    "assets/fonts/caveat.woff2", "assets/fonts/Caveat-OFL.txt",
+)
+WRITING_ASSETS = ("js/writing.js",)
+CODEX_MODEL_TEAM_DOWNLOADS = (
+    "writing/codex-agents.md", "writing/deep-reasoner.toml",
+    "writing/fast-worker.toml", "writing/codex-config.toml",
 )
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 LEGACY_ANCHORS = {"about", "tech", "projects", "development", "wraps", "retired", "contact"}
 
 
 def allowed_page_path(path):
-    return path in TOP_PAGES or bool(re.fullmatch(r"(?:projects|writing)/[a-z0-9-]+\.html", path))
+    return path in TOP_PAGES or path == WRITING_INDEX or bool(re.fullmatch(r"(?:projects|writing)/[a-z0-9-]+\.html", path))
 
 
 def public_path(path):
@@ -68,8 +73,17 @@ def load_manifest(path):
         raise ValueError("Manifest origin must be an HTTPS origin without a trailing slash")
     pages = manifest["pages"]
     entries = {p["path"]: p for p in pages}
-    if len(entries) != len(pages) or not TOP_PAGES <= entries.keys():
+    writing_paused = manifest.get("writing_paused", False)
+    if type(writing_paused) is not bool:
+        raise ValueError("writing_paused must be a boolean")
+    required = TOP_PAGES if writing_paused else TOP_PAGES | {WRITING_INDEX}
+    if len(entries) != len(pages) or not required <= entries.keys():
         raise ValueError("Duplicate pages or missing top-level page")
+    if writing_paused and any(
+        p["path"] == WRITING_INDEX or p["path"].startswith("writing/") or p.get("kind") == "article"
+        for p in pages
+    ):
+        raise ValueError("Writing is paused; the manifest cannot contain writing pages")
     keys = {p["social"] for p in pages}
     if len(keys) != len(pages) or not all(re.fullmatch(r"[a-z0-9-]+", key) for key in keys):
         raise ValueError("Social filenames must be unique slugs")
@@ -190,8 +204,9 @@ def add_metadata(text, manifest, page):
     extra = [
         f'<meta name="description" content="{escape(description, quote=True)}">',
         f'<link rel="canonical" href="{href}">',
-        '<link rel="alternate" type="application/rss+xml" title="Taejun Oh · Writing" href="/rss.xml">',
     ]
+    if not manifest.get("writing_paused", False):
+        extra.append('<link rel="alternate" type="application/rss+xml" title="Taejun Oh · Writing" href="/rss.xml">')
     for key, value in values.items():
         attr = "property" if key.startswith("og:") else "name"
         extra.append(f'<meta {attr}="{key}" content="{escape(value, quote=True)}">')
@@ -263,10 +278,18 @@ def validate(output, manifest, entries):
     canonical_urls = {origin + public_path(path) for path in pages}
     if {node.text for node in site.findall(f".//{{{SITEMAP}}}loc")} != canonical_urls:
         errors.append("Sitemap differs from the canonical page set")
-    rss_urls = [node.text for node in ET.parse(output / "rss.xml").findall("./channel/item/link")]
-    expected_rss = [origin + public_path(page["path"]) for page in sorted_articles(entries)]
-    if rss_urls != expected_rss:
-        errors.append("Feed differs from the chronological published article set")
+    rss_urls = []
+    if manifest.get("writing_paused", False):
+        for path in (WRITING_INDEX, "writing", "rss.xml", *WRITING_ASSETS, "assets/social/writing.png"):
+            if (output / path).exists():
+                errors.append(f"Writing is paused; unexpected output at {path}")
+        for card in (output / "assets/social").glob("article-*.png"):
+            errors.append(f"Writing is paused; unexpected social card {card.name}")
+    else:
+        rss_urls = [node.text for node in ET.parse(output / "rss.xml").findall("./channel/item/link")]
+        expected_rss = [origin + public_path(page["path"]) for page in sorted_articles(entries)]
+        if rss_urls != expected_rss:
+            errors.append("Feed differs from the chronological published article set")
     if errors:
         raise ValueError("\n".join(dict.fromkeys(errors)))
     print(f"Validated {len(pages)} pages, {len(rss_urls)} RSS entries, all local links and {len(pages)} PNG cards")
@@ -282,7 +305,11 @@ def build(output, manifest, entries, chrome):
     if output.exists() and any(output.iterdir()):
         raise ValueError("Choose an empty output directory")
     output.mkdir(parents=True, exist_ok=True)
-    for path in PUBLIC_ASSETS:
+    writing_paused = manifest.get("writing_paused", False)
+    public_assets = PUBLIC_ASSETS if writing_paused else PUBLIC_ASSETS + WRITING_ASSETS
+    if "writing/codex-model-team.html" in entries:
+        public_assets += CODEX_MODEL_TEAM_DOWNLOADS
+    for path in public_assets:
         dest = output / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, dest)
@@ -290,9 +317,9 @@ def build(output, manifest, entries, chrome):
     articles = sorted_articles(entries)
     for path, page in entries.items():
         text = (ROOT / path).read_text(encoding="utf-8")
-        if path == "index.html":
+        if path == "index.html" and not writing_paused:
             text = replace_region(text, "home-writing", "\n".join(home_card(entries[p]) for p in manifest["home_writing"]))
-        if path == "writing.html":
+        if path == WRITING_INDEX:
             text = replace_region(text, "writing-index", "\n".join(index_card(p) for p in articles))
         if page["kind"] == "article":
             text = render_article_footer(text, page, entries)
@@ -304,7 +331,8 @@ def build(output, manifest, entries, chrome):
     for path in entries:
         ET.SubElement(ET.SubElement(site, f"{{{SITEMAP}}}url"), f"{{{SITEMAP}}}loc").text = manifest["origin"] + public_path(path)
     (output / "sitemap.xml").write_bytes(xml_text(site))
-    (output / "rss.xml").write_bytes(feed(manifest, articles))
+    if not writing_paused:
+        (output / "rss.xml").write_bytes(feed(manifest, articles))
     (output / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {manifest["origin"]}/sitemap.xml\n', encoding="utf-8")
     cmd = [
         sys.executable, str(ROOT / "tools/social_cards.py"), "--manifest", str(ROOT / "publishing.json"),
