@@ -35,7 +35,7 @@
         <h1 class="page-title" id="page-title">Needlbar</h1>
 
         <p>
-          A native macOS menu bar monitor for Claude Code, Codex, and Cursor. It shows locally aggregated token usage and estimated cost next to each provider's quota window and reset time, with a home widget for the numbers you check most. It is local-first: no Needlbar account, no backend, no hosted sync, no telemetry. v0.3.15 is public, Developer ID-signed and notarized, for macOS 14 or later on Apple Silicon. It reads no Claude credentials, tokens, or browser cookies: Claude quota comes from the usage report of the Claude Code you installed, and automatic checks stay off until you turn them on. v0.3 added a system monitor &mdash; CPU, memory, disk, network, battery &mdash; in the same popover, and a Module Studio in Settings to choose what the menu bar shows.
+          A native macOS menu bar monitor for Claude Code, Codex, and Cursor. It shows locally aggregated token usage and estimated cost next to each provider's quota window and reset time, with a home widget for the numbers you check most. It is local-first: no Needlbar account, no backend, no hosted sync, no telemetry. v0.3.16 is public, Developer ID-signed and notarized, for macOS 14 or later on Apple Silicon. It reads no Claude credentials, tokens, or browser cookies: Claude quota comes from the usage report of the Claude Code you installed, and automatic checks stay off until you turn them on. Needlbar runs no timed Claude checks. v0.3 added a system monitor &mdash; CPU, memory, disk, network, battery &mdash; in the same popover, and a Module Studio in Settings to choose what the menu bar shows.
         </p>
 
         <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
@@ -57,13 +57,15 @@
           <li>Codex signs in through its own browser login; Claude links to its usage page and Needlbar never starts a Claude login; Cursor links to its own spending dashboard, no credentials pass through Needlbar</li>
           <li>Estimated cost computed from local session files &mdash; nothing is sent to a server</li>
           <li>Quota windows and reset times per provider, including the Claude weekly quota</li>
-          <li>Claude quota from your own Claude Code's <code>/usage</code> report; Needlbar runs it only when you click Check now, unless you turn on automatic checks</li>
+          <li>Claude quota from your own Claude Code's <code>/usage</code> report; Needlbar runs it when you click Check now or, if you turn on automatic checks, only on an event such as launch or opening the dashboard, never on a timer</li>
           <li>One medium home widget, which also shows Claude's remaining Fable weekly limit, and opt-in quota notifications</li>
           <li>Local JSON snapshot export that contains no credentials or file paths</li>
           <li>System monitor modules alongside the AI usage views</li>
           <li>Compact analytics cards with expandable diagnostics</li>
           <li>Opt-in Claude Code status-line quota source, labeled "Reported by Claude Code"</li>
-          <li>Last-known quota values when a refresh fails</li>
+          <li>Last-known Claude and Codex quota readings, kept across relaunches and labelled with the time they were checked</li>
+          <li>A Gemini row, from Antigravity's local conversation databases (read-only; today's tokens, no quota); Cursor is shown as Grok</li>
+          <li>A one-time notice asking you to move Needlbar into the Applications folder if it runs from elsewhere</li>
           <li>Refresh recovers after sleep and network loss</li>
         </ul>
 
