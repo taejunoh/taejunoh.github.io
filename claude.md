@@ -35,6 +35,12 @@ Terminology (easy to mix up):
 
 The reasoning, numbers, and dates behind these rules live in the assistant's memory under `effort-policy-history`.
 
+## Scope and next steps
+
+- When I ask for the next step, give one decision with its reason and move the work forward. Suggest more research or testing only when a named open question blocks the decision.
+- Deliver what I named. Put any extra artifact (outreach posts, extra docs) in one line as an option.
+- Picking a direction approves the direction, not the build. Hand me the design as a file first; create cloud resources (projects, deployments) after I say to build.
+
 ## Design
 
 - Treat these as defaults to avoid, not bans. They're the usual marks of generated UI: a colored accent border on one side of a card or callout; purple-to-blue gradients; gradient text; emoji in headings or labels; wrapping everything in cards; three-column grids of icon tiles; many pill badges; small all-caps eyebrow labels above headings; glass blur and glow; a centered hero with a vague headline and two buttons; large corner radii with heavy shadows.
