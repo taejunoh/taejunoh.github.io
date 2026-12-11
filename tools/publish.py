@@ -320,7 +320,8 @@ def build(output, manifest, entries, chrome):
         if path == "index.html" and not writing_paused:
             text = replace_region(text, "home-writing", "\n".join(home_card(entries[p]) for p in manifest["home_writing"]))
         if path == WRITING_INDEX:
-            text = replace_region(text, "writing-index", "\n".join(index_card(p) for p in articles))
+            index_articles = [p for p in articles if p["path"] != "writing/ci-comparison-fixture.html"]
+            text = replace_region(text, "writing-index", "\n".join(index_card(p) for p in index_articles))
         if page["kind"] == "article":
             text = render_article_footer(text, page, entries)
         dest = output / path
