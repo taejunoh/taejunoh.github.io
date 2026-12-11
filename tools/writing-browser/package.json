@@ -1,0 +1,8 @@
+{
+  "name": "writing-browser-check",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
