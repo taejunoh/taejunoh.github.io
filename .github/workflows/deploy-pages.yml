@@ -38,7 +38,7 @@ jobs:
             echo "Static validator unexpectedly passed"
             exit 1
           fi
-          grep -F 'FileNotFoundError' "$validator_log" | grep -F 'dist/writing/ci-comparison-fixture.html'
+          grep -F 'Publishing check failed: [Errno 2]' "$validator_log" | grep -F 'dist/writing/ci-comparison-fixture.html'
           echo "Static validation rejected the missing article as expected. Continuing to exercise the browser check."
       - name: Set up Node for Writing checks
         if: github.event_name == 'pull_request'
