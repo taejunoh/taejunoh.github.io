@@ -9,7 +9,7 @@
       "https://www.linkedin.com/in/taejunoh"
     ]
   },
-  "writing_paused": true,
+  "writing_paused": false,
   "home_writing": [],
   "pages": [
     {
@@ -144,6 +144,23 @@
       "kind": "project",
       "description": "A typing test with personal, local, and verified team standings, multilingual practice, and accessible progress charts. The web league is in preseason.",
       "social": "project-typeleague"
+    },
+    {
+      "path": "writing.html",
+      "title": "Writing CI fixture",
+      "kind": "listing",
+      "description": "Synthetic test index.",
+      "social": "writing"
+    },
+    {
+      "path": "writing/ci-comparison-fixture.html",
+      "title": "Comparison table CI fixture",
+      "kind": "article",
+      "description": "Synthetic test article.",
+      "social": "article-ci-comparison-fixture",
+      "date": "2026-12-11",
+      "date_label": "December 11, 2026",
+      "summary": "Synthetic test values."
     }
   ]
 }
