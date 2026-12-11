@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOP_PAGES = {"index.html", "projects.html", "about.html"}
 WRITING_INDEX = "writing.html"
 PUBLIC_ASSETS = (
-    "CNAME", "claude.md", "css/style.css", "css/notebook.css", "js/main.js",
+    "CNAME", "claude.md", "design-defaults.md", "css/style.css", "css/notebook.css", "js/main.js",
     "assets/fonts/caveat.woff2", "assets/fonts/Caveat-OFL.txt",
 )
 WRITING_ASSETS = ("js/writing.js",)
