@@ -25,6 +25,21 @@ jobs:
         run: python3 -B -m unittest discover -s tools -p 'test_*.py'
       - name: Build and validate the allowlisted site
         run: python3 -B tools/publish.py
+      - name: Remove only the built test article and probe static validation
+        if: github.event_name == 'pull_request'
+        run: |
+          target=dist/writing/ci-comparison-fixture.html
+          test -f "$target"
+          grep -Fq 'href="writing/ci-comparison-fixture.html"' dist/writing.html
+          rm "$target"
+          test ! -e "$target"
+          validator_log=$(mktemp)
+          if python3 -B tools/publish.py --output dist --validate-only > "$validator_log" 2>&1; then
+            echo "Static validator unexpectedly passed"
+            exit 1
+          fi
+          grep -F 'FileNotFoundError' "$validator_log" | grep -F 'dist/writing/ci-comparison-fixture.html'
+          echo "Static validation rejected the missing article as expected. Continuing to exercise the browser check."
       - name: Set up Node for Writing checks
         if: github.event_name == 'pull_request'
         uses: actions/setup-node@v4
