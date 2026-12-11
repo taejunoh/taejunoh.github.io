@@ -15,3 +15,6 @@
 5. Check the new page, its card crop, RSS entry, and internal links. Drafts and notes belong outside the manifest and deployment allowlist. To publish an intended download, explicitly add it to `PUBLIC_ASSETS` and link to it from published content. Preserve existing URLs unless a migration plan has been approved.
 
 Pull requests validate a disposable artifact. The workflow deploys only from `main` on a push or a manual run. The source working tree still has readable static fallbacks for the homepage and archive. Review the built artifact for any publishing decision.
+
+
+On pull requests, Chrome opens each published article from its Writing teaser in the built artifact. At 390 CSS pixels wide, each `table.comparison-table` must show every column without horizontal scrolling. Locally, run the same check after building with `npm ci --prefix tools/writing-browser` and `node tools/writing-browser/check.mjs dist publishing.json`. Set `CHROME_BIN` if the executable is outside the standard Chrome location. The artifact check follows `writing_paused` in the manifest. Browser regression tests also run while Writing is paused.
