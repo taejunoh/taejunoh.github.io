@@ -6,15 +6,16 @@ Read this before changing or explaining a model, an effort level, or an agent fi
 
 | Role | Model | Effort | Set in |
 |---|---|---|---|
-| Main session | Opus 5.5 | medium (2026-11-02) | `modelSettings` in `~/.claude/settings.json` |
-| deep-reasoner | Fable 5.2 (2026-11-09) | high (2026-11-10) | `~/.claude/agents/deep-reasoner.md` |
-| fast-worker | Sonnet 5.5 | high (2026-09-28) | `~/.claude/agents/fast-worker.md` |
+| Main session | Opus 5.6 (2026-12-21) | medium (2026-11-02) | `modelSettings` in `~/.claude/settings.json` |
+| deep-reasoner | Opus 5.6 (2026-12-21) | high (2026-11-10) | `~/.claude/agents/deep-reasoner.md` |
+| fast-worker | Sonnet 5.6 (2026-12-21) | medium (2026-12-21) | `~/.claude/agents/fast-worker.md` |
 | Explore | Haiku 5.5 | medium (2026-11-10) | `~/.claude/agents/Explore.md` |
 | test-runner | Haiku 5.5 | medium | `~/.claude/agents/test-runner.md` |
 
-- Every role uses the latest version of its model. Agent files pin exact IDs (`claude-fable-5-2`, `claude-sonnet-5-5`), so update them by hand when a new version ships. How an alias resolves depends on the Claude Code version.
+- Fable 5.2 runs only as deep-reasoner's escalation, through the Agent tool's `model: fable`. The pinned effort (high) stays.
+- Every role uses the latest version of its model. Agent files pin exact IDs (`claude-opus-5-6`, `claude-sonnet-5-6`), so update them by hand when a new version ships. How an alias resolves depends on the Claude Code version.
 - The main session stays on Opus. Fable runs there only when the user switches with `/model` for a hard one-off task.
-- A top-level `effortLevel` in user settings doesn't apply to Opus 5.5, so leave it alone.
+- A top-level `effortLevel` in user settings doesn't apply to Opus 5.5 or later, so leave it alone.
 
 ## How a level is chosen
 
@@ -24,7 +25,7 @@ Read this before changing or explaining a model, an effort level, or an agent fi
 
 ## Terms
 
-- The effort levels are `low`, `medium`, `high`, `xhigh`, and `max`. Opus, Sonnet, and Haiku 5.5 and Fable 5.2 default to medium in Claude Code; most other models default to high. The scale is set per model, so the same name isn't the same depth everywhere. Models without xhigh fall back to high.
+- The effort levels are `low`, `medium`, `high`, `xhigh`, and `max`. Opus and Sonnet 5.6, Haiku 5.5, and Fable 5.2 default to medium in Claude Code; most other models default to high. The scale is set per model, so the same name isn't the same depth everywhere. Models without xhigh fall back to high.
 - **ultracode** is a setting, not a level: it sends xhigh and adds a multi-agent workflow to every task. Turn it on with `/effort ultracode`, `--effort ultracode`, or `"ultracode": true` in a settings file. `effortLevel` and `CLAUDE_CODE_EFFORT_LEVEL` don't accept it.
 - **ultrathink** is a word typed in a prompt, not a setting.
 - There is no bare `/codex` command. Leave the Codex model unset so it follows the Codex default.

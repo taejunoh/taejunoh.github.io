@@ -6,7 +6,7 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 
 | Work | Goes to |
 |---|---|
-| Hard judgment: architecture, bugs with an unclear cause, algorithms, trade-offs | **deep-reasoner** (Fable) |
+| Hard judgment: architecture, bugs with an unclear cause, algorithms, trade-offs | **deep-reasoner** (Opus, high) |
 | Implementation from a finished spec; boilerplate, tests, lint, small clear changes | **fast-worker** (Sonnet) |
 | Finding code when you don't know where it is, or the answer spans several files | **Explore** (Haiku), before you search yourself. It returns facts, not judgments. Read a known file yourself |
 | Full test suites, slow runs, output longer than a screen, logs | **test-runner** (Haiku). It reports, never fixes. Run a quick single check yourself |
@@ -20,15 +20,14 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 - **Plans:** you write the document, with interfaces and the few tricky snippets instead of complete code, even when a skill asks for complete code.
 - **Reviews:** only changes that touch money, sign-in or permissions, deleting or migrating data, or concurrency.
 - **Bugs:** hand off when the cause is still unclear after your first investigation pass, or one fix failed and you can't say why. It returns the cause and the fix; fast-worker makes the fix.
-- **Still unsolved:** send the same problem once more with the Agent tool's `effort: xhigh` (never `max`). Only if the cause is still unknown, or two fixes have failed, call `/codex:rescue` (agent type `codex:codex-rescue`) with `--effort high` and no model.
+- **Still unsolved:** send the same problem once more with the Agent tool's `model: fable`. This is Fable's only job, so use it however little of its limit is left; if the call fails on that limit, pass `effort: xhigh` instead and tell the user in one line. Only if the cause is still unknown, or two fixes have failed, call `/codex:rescue` (agent type `codex:codex-rescue`) with `--effort high` and no model.
 - **Second opinion on a design or approach:** `/codex:adversarial-review`, only when the user asks.
-- **Hard code:** when the cause and spec are clear and the code itself is the hard part (a tricky algorithm, or fast-worker got it wrong), call fast-worker with `model: opus`. Fable never implements.
-- **Fable limit:** keep using Fable until a call fails on its usage limit, however little is left; no usage reserve applies to it. Then pass `model: opus` until the reset, keep every delegation and checkpoint, and tell the user in one line.
+- **Hard code:** when the cause and spec are clear and the code itself is the hard part (a tricky algorithm, or fast-worker got it wrong), call fast-worker with `model: opus`. deep-reasoner never implements, on any model.
 
 ## Model and effort
 
 - You can't change your own model or effort. When verification matters or edge cases are likely, such as fixing a bug in an existing codebase, send the hard judgment to deep-reasoner and tell the user in one line that raising effort to high would help.
-- Workflow `agent()` calls set both model (Opus or below) and effort: `high` by default, `low` or `medium` for mechanical stages, `xhigh` for hard judgment, `max` only for the hardest, like adversarial verification or hard synthesis.
+- Workflow `agent()` calls set both model (Opus or below) and effort: `high` by default, `low` or `medium` for mechanical stages, `xhigh` for hard judgment, never `max`.
 - Keep Ultracode off. It's only for work one conversation can't coordinate: full-codebase audits, large migrations, research that cross-checks sources, plans that need several angles.
 - Before you change or explain a model, an effort level, or an agent file, read `~/.claude/docs/model-effort.md`.
 
