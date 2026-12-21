@@ -37,7 +37,8 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 - When I ask for the next step, give one decision with its reason and move the work forward. Suggest more research or testing only when a named open question blocks the decision.
 - Deliver what I named. Put any extra artifact (outreach posts, extra docs) in one line as an option.
 - Picking a direction approves the direction, not the build. Hand me the design as a file first; create cloud resources (projects, deployments) after I say to build.
-- Once your work is committed and pushed, delete the build artifacts your task created in its worktree or scratchpad (`node_modules`, `.next`, `Pods`, `build`, DerivedData). Keep source, branches, and results you report (logs, screenshots, IPA/APK).
+- Open PRs with auto-merge on; don't ask before merging. Ask first only for changes to money, sign-in or permissions, deleting or migrating data, public posts, and store releases.
+- Once your work is committed and pushed, delete what your task created: build artifacts in its worktree or scratchpad (`node_modules`, `.next`, `Pods`, `build`, DerivedData), worktrees and copies you no longer need, emulators and VMs you created with their install media (IPSW, disk images, Xcode copies), and Docker containers and images you started. Delete with `rm -rf` or the tool's own delete command; the Trash frees no space. Keep source, branches, and results you report (logs, screenshots, IPA/APK).
 
 ## Design
 
