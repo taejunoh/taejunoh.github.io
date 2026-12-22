@@ -7,6 +7,7 @@
   <meta name="description" content="Run seven open-source security tools in one scan and review the findings in one Security Inbox. Desktop prerelease for Mac and Windows; public code.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,37 +32,59 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline">2026</p>
+        <p class="byline">macOS and Windows, prerelease · Node.js, Electron</p>
         <h1 class="page-title" id="page-title">Security Scan Hub</h1>
 
         <p>
-          Seven good open-source security tools come with seven setups and seven report formats. Security Scan Hub runs the ones you pick in a single scan and merges the results into one Security Inbox, with the highest-severity findings first and a clear record of which tools completed, were skipped, or failed. Reports export as HTML, JSON, and SARIF. It runs locally as a command-line tool and as a desktop app; the desktop prerelease is available for Apple silicon and Intel Macs as signed, notarized downloads (and through Homebrew), and for Windows through the Microsoft Store or an unsigned portable build.
+          Seven good open-source security tools come with seven setups and seven kinds of report. Security Scan Hub runs the ones you pick and puts what they find in one inbox, worst first.
         </p>
 
-        <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
-          <a href="https://github.com/taejunoh/security-scan-hub" target="_blank" rel="noopener" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://github.com/taejunoh/security-scan-hub/releases" target="_blank" rel="noopener" class="btn btn-primary">
-            Download
-          </a>
+        <div class="project-cta project-links">
+          <a href="https://github.com/taejunoh/security-scan-hub/releases" class="btn btn-primary">Download</a>
+          <a href="https://github.com/taejunoh/security-scan-hub" class="btn btn-primary">GitHub</a>
         </div>
 
+        <figure class="sketch sk-still">
+          <div class="nb-project-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 200 128" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#cfc3af" d="M10 78C15 68 23 58 31 50L166 48C174 57 184 67 190 77Z"/>
+<path fill="#f1e8d7" d="M24 88C24 84 25 80 27 77L174 74 177 90Z"/>
+<path fill="#fbf7ee" d="M26 82C31 68 38 56 43 45 82 43 121 46 158 43 164 55 170 67 176 79 126 83 76 80 26 82Z"/>
+<path fill="#f8f2e6" d="M22 76C29 63 35 51 42 38 80 41 118 36 156 39 161 51 168 62 172 74 122 73 72 78 22 76Z"/>
+<path fill="#fbf7ee" d="M29 69C34 54 41 40 46 25 83 27 120 23 157 25 162 39 168 53 173 67 125 71 77 67 29 69Z"/>
+<path stroke-width="2.4" d="M54 34C62 32 69 35 77 33"/>
+<path d="M51 42C59 40 66 43 74 41M48 50C56 48 62 51 70 49M44 59C54 57 63 60 74 58M147 34l5 0M150 43l6 0M150 53C154 51 157 53 160 52"/>
+<path fill="#e4d9c6" d="M8 78C25 80 40 77 53 78 57 88 66 91 78 90 95 89 111 92 124 90 136 90 141 86 145 77 160 78 176 75 192 76 192 91 188 105 187 118 129 122 71 118 14 121 13 107 8 92 8 78Z"/>
+<path d="M15 85C16 94 18 104 19 114M24 115C70 113 110 116 150 114"/>
+<path fill="#cfc3af" d="M131 63L138 57C149 66 161 76 171 87 174 92 168 98 163 95 152 85 141 74 131 63Z"/>
+<path fill="#ddd2bf" d="M108 5C128 4 143 18 143 37 143 57 128 70 109 70 89 70 76 56 76 37 76 18 90 6 108 5Z"/>
+<path fill="#fbf7ee" d="M109 11C125 11 137 22 137 37 137 53 125 64 109 64 93 64 82 52 82 37 82 23 94 11 109 11Z"/>
+<path stroke="#914a34" stroke-width="2.2" d="M109 27C117 27 121 34 120 42 119 50 115 54 109 54 103 54 99 49 99 42 98 34 102 27 109 27ZM103 28C102 20 116 19 116 28M100 35C106 38 113 37 119 35M109 37C110 42 109 48 109 53M99 36l-7-4M98 43l-8 1M100 49l-6 5M120 36l6-4M120 43l8 0M118 49l6 5M105 21l-4-4M113 21l4-4"/>
+</svg></div>
+        </figure>
+
+        <h2>“Nothing found” isn’t always good news</h2>
+
+        <p>
+          If a scanner didn’t run, it didn’t find anything either. So every scan lists which tools finished, which were skipped and which failed, next to the results.
+        </p>
+        <p>
+          Some of the tools use AI and may send your code to another company. Those stay off until you turn them on.
+        </p>
+
         <h2>What it does</h2>
+
         <ul>
-          <li>Seven integrations: Google OSV Scanner, NVIDIA SkillSpector, OpenAI Codex Security, Alibaba Open Code Review, OpenAI PHP2Shell Checker, the Cloudflare Security Audit Skill, and Anthropic's Defending Code reference harness</li>
-          <li>Checks dependencies for known vulnerabilities, scans AI agent skills for suspicious patterns, reviews source code, and checks a URL's response headers</li>
-          <li>Security Inbox: search by package, title, or advisory ID, filter by severity, and read each finding's impact, affected version, and listed fix</li>
-          <li>Saved scans and comparisons, with the original evidence and metadata one click away</li>
-          <li>AI-backed tools run only with explicit opt-in, since they may send code or context to the configured provider</li>
-          <li>Desktop app bundles OSV Scanner, so a first scan needs no terminal, no Node.js, and no account; all seven tools run on a supported Mac after setup, and the Cloudflare and Anthropic workflows are off on Windows</li>
-          <li>English and Korean interface, with a narrow layout that keeps search, filters, and scroll position when you go back to results</li>
+          <li>Checks your dependencies for known holes, your code for risky patterns, and a website’s response headers.</li>
+          <li>Checks agent skills for anything suspicious.</li>
+          <li>Shows what each problem affects and which version fixes it.</li>
+          <li>Saves scans so you can compare them, and exports HTML, JSON and SARIF.</li>
+          <li>Works in English and Korean.</li>
         </ul>
 
-        <h2>Tech stack</h2>
+        <h2>How it’s built</h2>
+
         <p>
-          A Node.js 22 command-line orchestrator (ES modules, tested with the built-in Node test runner) that launches each upstream tool, normalizes its output, and records coverage and provenance per tool. The desktop app wraps it in Electron and ships the bundled OSV Scanner. Mac releases are Developer ID-signed and notarized, with SHA-256 checksums for every download.
+          A Node.js command-line tool runs each scanner and puts the results in one format. The desktop app wraps it in Electron and comes with Google’s OSV Scanner, so the first scan needs no terminal. The other six are listed <a href="https://github.com/taejunoh/security-scan-hub#readme">in the README</a>.
         </p>
       </article>
     </main>

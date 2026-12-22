@@ -7,6 +7,8 @@
   <meta name="description" content="Offline-first workout tracker for lifters with PR detection, 26 built-in training programs, a 469-exercise library, and an Apple Watch companion. Built with React Native and Supabase.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
+  <script src="../js/sketches.js" defer></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,63 +33,85 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline">April 2026</p>
-        <h1 class="page-title" id="page-title">GoLightWeight &mdash; Offline-First Workout Tracker</h1>
+        <p class="byline">iOS, Android and Apple Watch · React Native, TypeScript, SQLite, Supabase · On the App Store since July 2026</p>
+        <h1 class="page-title" id="page-title">GoLightWeight</h1>
 
         <p>
-          GoLightWeight is a mobile workout tracker built for intermediate to advanced lifters who want something fast, reliable, and works without internet. The core idea: your workout data should live on your phone first, and sync when it can. Every set, routine, and personal record is written to local SQLite, so the app stays fully usable in a basement gym with no signal.
+          GoLightWeight is a workout tracker for people who already know their way around a gym. I train at 5 a.m. and none of the apps I tried felt like mine, so I built one with feedback from friends who lift.
         </p>
 
-        <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
-          <a href="https://golightweight.app/" target="_blank" rel="noopener" class="btn btn-primary">
-            Visit golightweight.app
-          </a>
-          <a href="https://apps.apple.com/app/id6781628893" target="_blank" rel="noopener" class="btn btn-primary">
-            App Store
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.golightweight.app" target="_blank" rel="noopener" class="btn btn-primary">
-            Google Play
-          </a>
+        <div class="project-cta project-links">
+          <a href="https://apps.apple.com/app/id6781628893" class="btn btn-primary">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.golightweight.app" class="btn btn-primary">Google Play</a>
+          <a href="https://golightweight.app/" class="btn btn-primary">golightweight.app</a>
         </div>
+
+        <figure class="sketch" data-sketch="sync" id="replay">
+  <div class="nb-project-art sk-crop">
+<svg class="sk-pair" aria-hidden="true" focusable="false" viewBox="0 0 920 396" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="sy-tick"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M-9-1C-6 1-4 5-2 9 2-3 9-13 18-20"/></g>
+<g id="sy-page"><path d="M27 77c30-3 62 1 92-1 28-1 58-2 88 1"/><path d="M28 134c40 2 110-2 178 0M27 184c52-2 120 2 180-1" opacity=".45"/><g stroke="none" fill="#575047"><text x="27" y="67">Bench press</text><text x="28" y="121">1</text><text x="58" y="121">135 × 5</text><text x="28" y="171">2</text><text x="58" y="171">185 × 5</text><text x="28" y="222">3</text><text x="58" y="222">225 × 5</text></g></g>
+<g id="sy-back" stroke="#914a34"><path stroke-width="2" vector-effect="non-scaling-stroke" d="M209 189C190 178 163 188 162 211 161 233 185 243 204 237 224 231 229 205 213 191 206 185 196 183 187 185"/><path stroke-width="2" vector-effect="non-scaling-stroke" d="M137 275C152 273 165 263 171 247M161 250 172 245 175 257"/><text x="56" y="286" stroke="none" fill="#914a34">back?</text></g>
+</defs>
+<g class="sk-idle" opacity=".7"><path d="M301 203c9-3 17-4 25-2M343 206c9 3 17 3 25 0M385 200c8-3 15-3 22-1M512 204c8 3 16 3 24 1M553 200c9-3 17-3 26 0M596 206c8 2 15 2 23 0"/></g>
+<g class="sk-live sk-off"><path d="M290 203C303 189 314 190 325 203S348 218 360 204 383 189 396 203 409 211 418 206M500 205C511 190 523 189 534 203S557 217 569 204 592 190 604 203 620 214 634 202"/><text x="460" y="264" text-anchor="middle" stroke="none" fill="#2d2923">syncing</text></g>
+<path fill="#ece3d1" d="M429 221C411 222 407 201 422 196 418 177 437 168 447 175 456 155 485 160 485 179 501 176 510 192 502 204 505 217 493 222 483 220 466 223 446 219 429 221Z"/>
+<path d="M423 197c6-3 13 0 14 6M448 176c5 1 9 5 9 10M502 204c-5-4-12-3-15 2"/>
+<text x="460" y="144" text-anchor="middle" stroke="none" fill="#575047">server</text>
+<g class="sk-left" transform="translate(66 48)">
+<text x="118" y="-17" text-anchor="middle" stroke="none" fill="#575047">your phone</text>
+<g transform="rotate(-.8 118 170)"><path fill="#e4d9c6" d="M22 3C82 0 158 2 213 4 228 5 234 12 234 27 237 122 232 221 235 313 235 330 227 338 211 338 149 341 81 336 24 339 8 339 2 331 2 315-1 221 4 121 1 26 1 11 8 4 22 3Z"/><path fill="#fbf7ee" d="M13 28C80 25 152 29 223 27 221 118 225 214 222 311 154 314 82 309 14 312 11 218 16 121 13 28Z"/><path d="M99 15c12-1 25 1 37-1M91 325c18-2 36 1 55-1M238 82c2 11 1 23 1 34"/><use href="#sy-page"/>
+<path fill="#f8f2e6" d="M178 99C187 97 197 99 207 98 206 107 208 116 206 125 197 126 188 124 178 126 179 117 177 108 178 99ZM179 149C188 150 198 148 206 149 208 158 205 167 207 176 197 175 187 177 178 175 179 166 178 158 179 149ZM178 199C188 198 197 200 207 199 205 208 208 217 206 226 197 227 187 225 179 226 177 217 180 208 178 199Z"/>
+<use href="#sy-tick" x="190" y="112"/><use href="#sy-tick" x="191" y="163"/><use href="#sy-tick" class="sk-bit" data-set3="yours" x="190" y="213"/><use href="#sy-back" class="sk-back sk-bit"/></g></g>
+<g class="sk-right" transform="translate(618 48)">
+<text x="118" y="-17" text-anchor="middle" stroke="none" fill="#575047">your other phone</text>
+<g transform="rotate(1 118 170)"><path fill="#cfc3af" d="M25 2C84 4 154 0 210 2 226 3 235 10 235 25 232 119 237 218 234 316 233 331 225 339 209 339 151 336 83 341 23 338 9 337 1 329 1 313 4 219 0 124 2 24 3 10 11 2 25 2Z"/><path fill="#fbf7ee" d="M14 27C84 29 154 25 222 28 225 121 220 216 223 312 151 309 84 313 13 311 16 215 11 120 14 27Z"/><path d="M104 15c4-4 9-3 9 1-1 4-8 4-9-1M121 15l14 0M92 326c17 1 35-2 53 0M-3 74c-1 9 0 17-1 25M-3 110c0 8-1 16 0 24"/><use href="#sy-page"/>
+<path fill="#f8f2e6" d="M179 98C188 99 198 97 206 99 208 108 205 116 207 126 197 124 188 126 178 125 177 116 180 107 179 98ZM178 150C187 148 197 150 207 148 205 158 208 167 206 176 196 177 188 175 179 176 180 167 177 159 178 150ZM179 199C189 200 197 198 206 200 208 208 205 218 207 226 198 225 187 227 178 225 180 217 177 208 179 199Z"/>
+<use href="#sy-tick" x="191" y="112"/><use href="#sy-tick" x="190" y="163"/><use href="#sy-tick" class="sk-bit" data-set3="other" x="191" y="213"/><use href="#sy-back" class="sk-back sk-bit"/></g></g>
+</svg>
+  </div>
+  <div class="sk-control" hidden>
+    <fieldset class="sk-pick">
+      <legend>Which version?</legend>
+      <label><input type="radio" name="sync-fix" value="before" checked autocomplete="off"> Before the fix</label>
+      <label><input type="radio" name="sync-fix" value="after" autocomplete="off"> After the fix</label>
+    </fieldset>
+    <button class="sk-step" type="button">Start a sync</button>
+    <p class="sk-status" role="status"></p>
+  </div>
+  <figcaption>A bug I fixed in October. Un-ticking a set deletes its record. If you’d ticked it mid-sync, it used to come back.</figcaption>
+</figure>
+
+        <h2>When there’s no signal</h2>
+        <p>
+          Every set is saved to a SQLite database on the phone first. Syncing comes later, when there’s a connection. Nothing you do between sets waits for a server, so the app works the same in a basement.
+        </p>
+
+        <h2>The set that came back</h2>
+        <p>
+          Saving to the phone first is the easy part. Deleting is harder. If you ticked a set while a sync was running and then un-ticked it, the next sync could bring it back, on that phone and then on every other device.
+        </p>
+        <p>
+          The server was describing that set as new, so the sync library threw away the deletion and created the set again. Now a set you delete on the phone stays deleted, whatever the server calls it. The tests run the app’s real sync code with a second device to make sure of it.
+        </p>
+        <p>
+          The opposite case mattered too. If one device deletes something another device has just changed, the change is kept. Losing a deletion is annoying. Losing a workout is worse.
+        </p>
 
         <h2>What it does</h2>
         <ul>
-          <li>Log sets with weight, reps, and tempo across barbell, dumbbell, machine, bodyweight, and cardio exercises, plus an optional effort column (RPE or RIR)</li>
-          <li>Workout planner &mdash; schedule a session on a future date, edit it with the same controls used mid-workout, and start it when the day comes</li>
-          <li>Set types (warmup, working, top, drop, failure) and supersets that rename themselves as they grow &mdash; superset, tri-set, giant set</li>
-          <li>26 built-in training programs (StrongLifts 5&times;5, 5/3/1 variants, Texas Method, PHUL/PHAT) with a per-program progression engine, free for everyone</li>
-          <li>Exercise library of 469 exercises, every exercise illustrated and 465 animated with two-frame demos</li>
-          <li>Automatic PR detection across max weight, max volume, estimated 1RM, and max reps on bodyweight &mdash; the celebration fires only for numbers actually lifted</li>
-          <li>Routines with smart set templates (pyramid, drop, top+backoff), a plate calculator, and a custom numeric keypad built for between-set entry</li>
-          <li>Rest and interval timers that survive backgrounding and lock, counting the last three seconds down out loud &mdash; the app renders the audio itself, so it is heard through the ring switch and while the phone is locked</li>
-          <li>Apple Watch companion that taps your wrist the moment rest ends, kept alive for the whole session by a HealthKit workout session</li>
-          <li>Screen stays awake while a workout screen is open, and releases when you leave it</li>
-          <li>Analytics dashboard with custom SVG charts &mdash; volume trends, strength progress, muscle balance, calendar heatmap, and body composition</li>
-          <li>Works fully offline on local SQLite, syncing to the cloud when a connection returns</li>
-          <li>Apple Health sync (bodyweight in, workouts out), English and Korean localization, and a share-card carousel &mdash; a Story card shading the muscles worked, a transparent Instagram-sticker variant, and a PR card on days that earned one, with a share row straight to Stories, Messages, and Photos</li>
-          <li>Free tier with a daily workout limit and ads; Pro unlocks unlimited workouts, auto-sync, and the full analytics set</li>
-          <li>iOS is on the <a href="https://apps.apple.com/app/id6781628893" target="_blank" rel="noopener">App Store</a>; Android is on <a href="https://play.google.com/store/apps/details?id=com.golightweight.app" target="_blank" rel="noopener">Google Play</a></li>
-          <li>Make a program for me &mdash; a generator that builds a program for home and dumbbell training on the device</li>
-          <li>Monthly report you scroll through like a story, shareable as one image or in full</li>
-          <li>Share links for routines, which keep their built-in exercises when someone imports them</li>
-          <li>Community feed with posts, moderation, and blocking (1.6.0)</li>
-          <li>In-app notifications with a bell, tab badge, and list (1.6.2)</li>
-          <li>Illustrations extended to all 1,124 web-library exercises</li>
-          <li>Korean exercise library in the app and on the web, with about 1,380 Korean pages added in October, and a Korean Science Library</li>
-          <li>Home, Analytics, Settings, and exercise-library redesign in 1.5</li>
-          <li>Instagram Story sharing of finished workouts</li>
-          <li>Apple Health workout location and an in-app rating prompt</li>
-          <li>2026 evidence refresh of the Science Library (creatine, ashwagandha, three new topics)</li>
-          <li>Heart rate on the wrist and in workout detail (Pro)</li>
-          <li>Edit a saved workout's numbers, with personal records staying correct</li>
-          <li>Per-exercise kg/lb, carried through the watch, share cards, and planner</li>
-          <li>Planner shows the previous working sets for each exercise</li>
-          <li>Multi-account safety on a shared phone</li>
+          <li>Runs 26 built-in programs, including 5×5, 5/3/1 and PHUL, and adjusts the weights as you go.</li>
+          <li>Fills in your numbers, starts the rest timer and catches new records as you lift.</li>
+          <li>Taps your wrist through the Apple Watch app when rest is over.</li>
+          <li>Shows estimated 1RM, volume and the muscles you’ve worked.</li>
+          <li>Speaks English and Korean, in pounds or kilograms.</li>
         </ul>
+        <p>Logging and programs are free, with ads and a daily workout limit. Pro removes the limit and adds automatic sync.</p>
 
-        <h2>Tech stack</h2>
+        <h2>How it’s built</h2>
         <p>
-          React Native 0.83 on Expo SDK 55 (bare workflow, bridgeless) with TypeScript. WatermelonDB (SQLite, 12 models) handles local-first storage and syncs to Supabase (PostgreSQL, Auth, Edge Functions) with last-write-wins conflict resolution. Auth is Apple and Google OAuth plus a guest mode that migrates data on sign-up. RevenueCat powers Pro subscriptions, AdMob serves the free tier, Sentry catches crashes, HealthKit connects to Apple Health, and the analytics charts are custom-built on react-native-svg. The Apple Watch target ships via <code>@bacons/apple-targets</code>. Backed by 4,800+ tests across 386 suites. The marketing site at golightweight.app is a separate Next.js 16 app hosting a 1,504-page exercise library and an evidence-graded supplement reference.
+          The app uses React Native, Expo and TypeScript, with WatermelonDB over SQLite on the phone and Supabase on the server. The Apple Watch app is native. More than 1,100 test files cover it.
         </p>
       </article>
     </main>

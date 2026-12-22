@@ -1,0 +1,147 @@
+/* Pen sketches with a control. The drawing works without JS; js/sketches.js reveals .sk-control. */
+.sketch { margin: 0; min-width: 0; }
+.sketch .nb-project-art svg { display: block; width: 100%; max-width: none; height: auto; overflow: visible; }
+.sketch [stroke="#8a7e6e"] { stroke: #6a5d4e; }
+/* One pen for every size of drawing. */
+.sketch path { vector-effect: non-scaling-stroke; }
+.sketch text { font: 700 26px var(--hand); }
+.sketch .sk-state { fill: var(--ink); }
+.sketch .sk-state.is-closed { fill: var(--rust); }
+
+.sk-hatch, .sk-sweeper { opacity: 0; }
+.is-closed .sk-hatch, .is-closed .sk-sweeper { opacity: 1; }
+.is-closed .sk-cars { opacity: 0; }
+.sk-hatch, .sk-cars { transition: opacity .16s ease-out; }
+.sk-sweeper { transition: opacity .16s ease-out, transform .16s ease-out; }
+
+.sk-control {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.sk-control label, .sk-time { font: 700 1.4rem/1.2 var(--hand); }
+.sk-control label { color: var(--muted); }
+.sk-control input {
+  -webkit-appearance: none;
+  appearance: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  /* A pulled pen line with a tick at each hour, inset by half the handle. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none' fill='none' stroke='%236a5d4e' stroke-width='1.5' stroke-linecap='round'%3E%3Cg%3E%3Cpath vector-effect='non-scaling-stroke' d='M1 12C70 9 130 14 210 12S350 10 420 13 540 11 599 12M1 5 2 19M100 7 99 18M201 6 200 18M300 7 301 18M399 6 400 18M501 7 500 17M598 5 599 19'/%3E%3C/g%3E%3C/svg%3E") center / calc(100% - 24px) 24px no-repeat;
+}
+.sk-control input::-webkit-slider-runnable-track { height: 44px; background: none; }
+.sk-control input::-moz-range-track { height: 44px; background: none; }
+.sk-control input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 10px;
+  border: 1.5px solid #6a5d4e;
+  border-radius: 52% 48% 50% 50% / 48% 53% 47% 52%;
+  background: var(--surface);
+}
+.sk-control input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #6a5d4e;
+  border-radius: 52% 48% 50% 50% / 48% 53% 47% 52%;
+  background: var(--surface);
+}
+.sketch figcaption { color: var(--muted); font-size: .94rem; line-height: 1.5; }
+
+/* App pages: the drawing is wider than the text. */
+.sketch { scroll-margin-top: 20px; }
+.prose .sk-still { width: auto; max-width: 400px; margin-inline: 0; }
+.sk-chart text { font-size: 27px; }
+.sk-table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.prose .sketch { margin-block: 1.6rem 1.4rem; }
+.prose .sketch-after { margin-top: -.6rem; }
+@media (min-width: 1000px) {
+  .prose .sketch:not(.sk-still) { width: 920px; margin-inline: -130px; }
+}
+
+@media (max-width: 740px) {
+  /* The drawing shrinks to about half here, so its lettering grows and its pen thins. */
+  .sketch text { font-size: 29px; }
+  .sketch path { stroke-width: 1.15px; }
+  .sketch figcaption { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-hatch, .sk-cars, .sk-sweeper { transition: none; }
+}
+@media (max-width: 360px) {
+  .sketch text { font-size: 33px; }
+}
+
+/* GoLightWeight: the set that came back. */
+.sk-crop { overflow: hidden; }
+.sk-pair, .sk-pair text { font: 700 34px var(--hand); }
+.sk-off { opacity: 0; }
+.sk-step {
+  width: 168px;
+  height: 48px;
+  margin: 8px 8px 0 0;
+  border: 0;
+  color: inherit;
+  font: 700 1.5rem var(--hand);
+  cursor: pointer;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%23fbf7ee' stroke='%236a5d4e' stroke-width='1.5'><path d='M7 4C58 1 112 5 163 3 165 17 162 31 165 44 111 46 57 42 4 45 6 31 2 17 5 2'/></svg>");
+}
+.sketch .sk-status { min-height: 2lh; margin: 0; }
+.sk-pick legend { padding: 0; color: var(--muted); font-size: .94rem; }
+.sk-pick ~ * { margin-top: 0; }
+.sk-pick { grid-column: 1/-1; margin: 0; padding: 0; border: 0; }
+.sk-pick label { display: inline-flex; gap: 8px; align-items: center; height: 44px; margin-right: 20px; }
+.sk-pick input { width: 20px; height: 20px; border: 1.5px solid #6a5d4e; border-radius: 50%; background: 0; }
+.sk-pick :checked { border-width: 10px; }
+@media (max-width: 740px) {
+  .sketch .nb-project-art .sk-pair { width: 140%; margin-left: -20%; }
+  .sk-left { translate: 78px; }
+  .sk-right { translate: -78px; }
+  .sketch .sk-status { grid-column: 1/-1; min-height: 2lh; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) { .sk-bit { transition: opacity .16s; } }
+
+/* DoEveryday: a week you can change. */
+[data-sketch="week"] {
+  display: grid;
+  grid-template-columns: 620fr 290fr;
+  gap: 6px 2%;
+  align-items: center;
+}
+[data-sketch="week"] :is(.sk-status, figcaption) { grid-column: 1 / -1; }
+/* The numbers are already drawn; only the rest-day limit needs words. */
+[data-sketch="week"] .sk-status { min-height: 0; font-size: .94rem; }
+[data-sketch="week"] .sk-status:not(.is-note) { clip-path: inset(50%); height: 1.6em; overflow: hidden; }
+.sketch .sk-head { font-size: 38px; }
+.sketch .sk-num { font-size: 56px; fill: var(--ink); }
+.sketch .sk-fill { vector-effect: none; stroke-dasharray: 100; stroke-dashoffset: 29; }
+.sk-day use { opacity: 0; }
+.is-kept .sk-kept, .is-missed .sk-missed, .is-rest .sk-rest { opacity: 1; }
+.sk-week { position: relative; }
+/* Seven buttons over the seven ruled boxes. */
+.sk-days {
+  position: absolute;
+  inset: 44% 2.58% 16%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.sk-days button { border: 0; background: none; cursor: pointer; }
+.sk-days button:hover { background: var(--grid); }
+@media (max-width: 740px) {
+  [data-sketch="week"] { display: block; }
+  .sketch .nb-project-art .sk-read { width: 240px; margin: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk-day use, .sk-fill { transition: .16s ease-out; }
+}
+@media (max-width: 740px) {
+  .sketch.sk-chart text { font-size: 37px; }
+  .sk-axis { display: none; }
+}

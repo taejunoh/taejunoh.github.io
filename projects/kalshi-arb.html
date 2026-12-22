@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>kalshi-arb - Prediction Market Trading System | Taejun Oh</title>
-  <meta name="description" content="A retired prediction-market experiment examined fees, position sizing, and the cost of proving an edge. Its most useful results were in how the research was measured.">
+  <meta name="description" content="A prediction-market bot that made 1,983 trades and lost money, and what the numbers said about why.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,53 +32,67 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline">April &ndash; September 2026 &middot; Retired</p>
+        <p class="byline">April to September 2026 · Retired · Python, SQLite, FastAPI, React Native</p>
         <h1 class="page-title" id="page-title">kalshi-arb</h1>
 
         <p>
-          An automated trading system for prediction markets and sports betting. Over five and a half months, 24 strategies produced 1,983 trades and a net loss. I archived it because the system worked and the answer it gave was no.
-        </p>
-        <p>
-          Two numbers explain almost all of the loss. Removing exchange fees still leaves a loss. Replaying the same trades at the original fixed size reduces the loss by 87%.
+          kalshi-arb was a bot that traded on prediction markets. In five and a half months it ran 24 strategies, made 1,983 trades and lost money. The software worked. The answer was no.
         </p>
 
-        <h2>What it did</h2>
+        <figure class="sketch sk-chart">
+          <div class="nb-project-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 920 342" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 263C240 260 460 265 640 262 740 261 850 264 904 262"/><path fill="#f1e8d7" d="M95 261C96 252 95 248 95 243 117 244 139 244 159 242 158 249 157 257 157 261"/><path fill="#cfc3af" d="M213 263C215 236 215 223 215 209 235 210 257 211 277 212 277 228 275 249 276 263"/><path fill="#f1e8d7" d="M332 261C332 205 331 177 333 150 353 148 375 148 395 149 395 186 395 234 394 262"/><path fill="#f1e8d7" d="M450 262C449 172 449 127 451 80 471 80 493 82 511 82 512 142 511 217 514 261"/><path fill="#cfc3af" d="M568 261C568 169 567 123 568 77 589 76 611 76 631 75 629 138 629 216 631 262"/><path fill="#f1e8d7" d="M685 261C685 183 686 144 685 105 707 105 729 106 749 106 746 157 747 223 749 263"/><path fill="#f1e8d7" d="M804 263C804 168 805 121 803 74 825 74 847 73 866 76 865 137 864 215 865 261"/><path stroke="#914a34" d="M236 156C250 128 282 112 318 118M308 110 319 118 309 127"/><g stroke="none" fill="#575047" text-anchor="middle"><text x="127" y="231">×1</text><text x="127" y="294">Apr 15</text><text x="127" y="331" fill="#914a34">−1.5%</text><text x="245" y="198">×2.7</text><text x="245" y="294">Apr 20</text><text x="245" y="331" fill="#2d2923">+10.9%</text><text x="363" y="136">×6.0</text><text x="363" y="294">Apr 27</text><text x="363" y="331" fill="#914a34">−15.8%</text><text x="481" y="70">×9.5</text><text x="481" y="294">May 4</text><text x="481" y="331" fill="#914a34">−5.4%</text><text x="599" y="64">×9.8</text><text x="599" y="294">May 11</text><text x="599" y="331" fill="#2d2923">+10.0%</text><text x="717" y="92">×8.3</text><text x="717" y="294">May 18</text><text x="717" y="331" fill="#914a34">−7.6%</text><text x="835" y="63">×9.9</text><text x="835" y="294">May 25</text><text x="835" y="331" fill="#914a34">−24.7%</text><text x="196" y="112" fill="#914a34">one good week</text><text class="sk-axis" x="66" y="331" text-anchor="end">return</text><text class="sk-axis" x="66" y="294" text-anchor="end">week</text></g></svg></div>
+          <figcaption>Average bet by week, compared with the first week, and what that week returned.</figcaption>
+          <table class="sk-table"><caption>Average bet and return by week</caption><thead><tr><th scope="col">Week of</th><th scope="col">Average bet</th><th scope="col">Return</th></tr></thead><tbody><tr><th scope="row">Apr 15</th><td>×1.0</td><td>−1.5%</td></tr><tr><th scope="row">Apr 20</th><td>×2.7</td><td>+10.9%</td></tr><tr><th scope="row">Apr 27</th><td>×6.0</td><td>−15.8%</td></tr><tr><th scope="row">May 4</th><td>×9.5</td><td>−5.4%</td></tr><tr><th scope="row">May 11</th><td>×9.8</td><td>+10.0%</td></tr><tr><th scope="row">May 18</th><td>×8.3</td><td>−7.6%</td></tr><tr><th scope="row">May 25</th><td>×9.9</td><td>−24.7%</td></tr></tbody></table>
+        </figure>
+
+        <h2>One good week</h2>
+
+        <p>
+          The first two weeks made money overall, all of it in the second one. I assumed I’d found something. Then I bet more. In six weeks my average bet grew almost ten times, and the first big losing week came right after the best one.
+        </p>
+        <p>
+          Later I checked whether the strategies had stopped working. They hadn’t. The same ones ran in both periods and none got clearly worse. I’d been a little lucky, and I’d read it as skill.
+        </p>
+        <p>
+          Replay the same trades at the size I started with and 87% of the loss disappears.
+        </p>
+
+        <h2>Right by 5%, charged 5%</h2>
+
+        <p>
+          Then there were the fees. In one price range my picks really were better than the market’s, by 5.2%. The fee there was between 4.6% and 5.3% of what I’d bet.
+        </p>
+        <p>
+          Kalshi’s fee looks tiny per contract. As a share of your bet it’s biggest on long shots, and long shots were where I traded.
+        </p>
+
+        <h2>The result that fooled every test</h2>
+
+        <p>
+          Near the end I found a beautiful pattern: the better a bet looked when I made it, the worse its price held up by game time. It showed up in both halves of the data. I tried 2,000 random versions and none of them matched it.
+        </p>
+        <p>
+          It was arithmetic. Both numbers were worked out from the same estimate, so when the estimate was off, they moved together. With that removed, the pattern was gone.
+        </p>
+        <p>
+          Every check I had was looking for luck. This wasn’t luck, it was a mistake, and a mistake repeats perfectly.
+        </p>
+
+        <h2>What I’d keep</h2>
+
         <ul>
-          <li><strong>Kalshi trading</strong> &mdash; automated orders against Kalshi's event contracts (sports winners, crypto price ranges, economic releases) through the v2 API, with position management, fill tracking, and settlement reconciliation</li>
-          <li><strong>Soft-book +EV alerts</strong> &mdash; compared sportsbook prices against Pinnacle and flagged discrepancies for review</li>
-          <li>Published its own track record publicly, scored under whichever rule was live on each pick's date</li>
+          <li>Old results stay scored under the rules of their day. One rule change would have turned a 2.1% return into 13.9% without a single new bet.</li>
+          <li>Every report has to say what it counts as a bet. Five of them once disagreed.</li>
+          <li>The test for “this works” gets written down before the data comes in.</li>
         </ul>
 
-        <h2>Results</h2>
-        <ul>
-          <li>The ledger recorded a net loss across 1,983 Kalshi trades. Exchange fees accounted for roughly half of it.</li>
-          <li>No strategy decayed. The first two weeks were profitable and the following period lost money, but the same strategies ran in both periods with no significant change. What changed was position size: it rose almost tenfold in six weeks, with the sharpest jump coming straight after the one big winning week</li>
-          <li>Kalshi's taker fee is steepest exactly where underdog strategies live. At 25&ndash;35&cent; the gross edge was +5.2% against a 4.6&ndash;5.3% fee: right about direction, wrong by less than the cost of transacting</li>
-          <li>Soft-book record at retirement: 677 picks, 309&ndash;368, +$19.15. Closing-line value of +0.30% with a 95% CI of [&minus;0.45, +1.04] &mdash; entry prices sat at the closing line, not ahead of it</li>
-        </ul>
+        <h2>Why I stopped</h2>
 
-        <h2>The part worth keeping</h2>
         <p>
-          Most of the code that survived contact with reality is not strategy logic. It is the apparatus that stops you from believing a strategy that isn't there.
-        </p>
-        <ul>
-          <li><strong>Era-scored history.</strong> A published track record that re-derives itself from source will rewrite the past every time a rule changes, and the rewrite always flatters. One tier change would have moved the record from +2.1% to +13.9% overnight with no bet settling. The fix was a dated tuple of rules, with history scored under whatever was true at the time, and a CI test that fails on a new era without a disclosure</li>
-          <li><strong>One definition of "a bet."</strong> Five reporting surfaces once disagreed about what counted. A single function with a required, un-defaulted policy argument turned silent divergence into an import error</li>
-          <li><strong>Closing-line value, and the confound that ruined it.</strong> Per-bet standard deviation was ~120%, so confirming a +5% edge on P&amp;L needs about 4,500 bets. CLV resolves far faster, and it produced a beautiful monotone result that reproduced in both halves of the data and beat 2,000 placebo cuts. It was an artifact: entry EV and CLV shared a term. Measured cleanly, the correlation vanished. Reproducibility and placebo survival are not evidence of causation</li>
-          <li><strong>Pre-registration in code.</strong> Thresholds for a hypothesis test committed before the data existed, with a test that duplicates the constants so moving one takes two files in a single diff</li>
-        </ul>
-
-        <h2>Why it stopped</h2>
-        <p>
-          The economics stopped closing. At the observed turnover, covering the cost of odds data required a 1.25% edge. The measured edge was +0.30% with the entire confidence interval below break-even. The project's own rule was no size increase until forward CLV confirmed an edge, but the edge only pays for itself at much larger size. You cannot afford the proof without the size, and you cannot justify the size without the proof.
+          The odds data I was paying for needed a 1.25% edge to cover its cost. I measured 0.30%, and even the hopeful end of that estimate fell short.
         </p>
         <p>
-          Kalshi trading stopped for a simpler reason: seven distinct edge vectors were tested and closed, and the exchange priced sports better than Pinnacle did.
-        </p>
-
-        <h2>Tech stack</h2>
-        <p>
-          Python and SQLite supported the research, with FastAPI and a React Native companion app for reviewing results. The repository is private and archived.
+          I’d already made a rule not to bet more until the numbers proved it. At my size, proving it would have taken years.
         </p>
       </article>
     </main>

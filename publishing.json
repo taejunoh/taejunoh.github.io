@@ -86,12 +86,12 @@
       "path": "projects/great-whiskey-narrative.html",
       "title": "Great Whiskey Narrative",
       "kind": "project",
-      "description": "A whisky library for identifying bottles, exploring tasting notes, and keeping a personal collection. The web library is live; the iOS app is on TestFlight.",
+      "description": "A whiskey library for identifying bottles, exploring tasting notes, and keeping a personal collection. The web library is live; the iOS app is on TestFlight.",
       "social": "project-great-whiskey-narrative"
     },
     {
       "path": "projects/job-tracker.html",
-      "title": "Easy Job Application Tracker",
+      "title": "JobTracker",
       "kind": "project",
       "description": "Self-hosted job application tracker with an optional Chrome extension, resume keyword matching, and optional AI-assisted extraction.",
       "social": "project-job-tracker"
