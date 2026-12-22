@@ -7,6 +7,7 @@
   <meta name="description" content="A retired MLB pregame forecasting experiment: 24 timestamped claims, 23 formal settlements, and the measurement limits behind a 43.5% record.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,47 +32,54 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline"><time datetime="2026-09">September 2026</time> &middot; Retired</p>
+        <p class="byline">Retired September 2026 · Python</p>
         <h1 class="page-title" id="page-title">MLB Walk-Forward Lab</h1>
 
         <p>
-          I built a walk-forward MLB forecasting experiment that saved timestamped pregame claims and traced each one through its source inputs and final result. The archive contains 24 claims across three regular-season dates. Of those, 23 formally settled: 10 were correct, or 43.5% of the settled claims. One claim remains unresolved.
+          An experiment in predicting baseball games honestly. Every pick was saved with a timestamp before the first pitch, so I couldn’t quietly change it later.
         </p>
 
-        <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
-          <a href="https://github.com/taejunoh/mlb-walkforward-lab" target="_blank" rel="noopener" class="btn btn-primary">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            Public archive
-          </a>
+        <div class="project-cta project-links">
+          <a href="https://github.com/taejunoh/mlb-walkforward-lab" class="btn btn-primary">Archive on GitHub</a>
         </div>
 
-        <h2>How I counted</h2>
+        <figure class="sketch sk-still">
+          <div class="nb-project-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 200 128" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#ddd2bf" d="M70 11L193 9C195 46 192 84 194 121L74 124Z"/>
+<path fill="#fbf7ee" d="M66 6C107 8 148 3 189 5 191 42 188 80 190 117 149 120 107 116 67 119 69 81 64 44 66 6Z"/>
+<path d="M92 28C93 55 91 84 92 112M111 28C112 55 110 84 112 112M130 28C131 55 129 84 131 112M148 28C150 55 148 84 149 112M169 28C169 55 167 84 168 112M74 29C105 27 150 29 187 27M74 49C105 48 150 50 187 49M74 70C105 69 150 71 187 70M74 90C105 90 150 92 187 91M74 112C105 111 150 113 187 113"/>
+<path stroke-width="2.4" d="M75 17C82 15 88 18 95 16M103 16C110 15 117 18 125 16M168 16l13-1"/>
+<path stroke="#575047" d="M121 33L127.3 38.5 121.5 45 114.6 39.2ZM159 54L164.6 59.2 159.6 66 152.7 59.5ZM140 75L146.5 81.6 139.7 87 134.5 81.1ZM159 96L165.2 101.5 159.7 108 153.2 102.7ZM136 34l8 10M144 34l-8 10M155 34l0 10M159 34l0 10M117 56C119 53 124 55 122 58L117 65 124 65M174 76l8 10M183 76l-9 10"/>
+<path fill="#cfc3af" d="M178 33L184.4 38.7 177.8 45 171.7 38.4ZM121 96L126.6 101.7 121.2 108 114.5 102.3Z"/>
+<path fill="#fbf7ee" d="M46 48C68 46 86 62 87 84 88 106 71 124 49 124 26 125 8 108 8 86 7 65 24 49 46 48Z"/>
+<path fill="#e4d9c6" stroke="none" d="M84 77C89 101 72 123 49 123 34 124 22 117 15 106 45 122 76 110 84 77Z"/>
+<path d="M21 56C35 70 36 100 24 116M71 55C58 71 59 101 74 114"/>
+<path stroke="#914a34" stroke-width="2" d="M24 67l8-4M27 75l8-3M29 84l8-1M29 92l8 1M27 101l8 3M24 108l7 4M69 66l-8-4M66 74l-8-3M64 83l-8-1M64 91l-8 2M67 100l-8 3M71 108l-7 4"/>
+</svg></div>
+        </figure>
+
+        <h2>10 out of 23</h2>
+
         <p>
-          Forecast coverage and formal settlement are different counts. The 24 timestamped pregame claims describe what the experiment recorded; the accuracy figure uses only the 23 claims with a formal settlement. The first eligible claim for each game was preserved as the immutable forecast record, then matched to the official final result. The source trace keeps the recorded forecast and its inputs inspectable rather than replacing them with a later version.
+          I saved 24 picks over three dates. 23 were settled, and 10 were right. That’s 43.5%, which is worse than a coin and far too few games to mean anything either way.
         </p>
         <p>
-          The 43.5% figure is a small descriptive result, not evidence of a betting edge or profit. It covers three regular-season dates only and does not support a broad claim about MLB forecasting performance.
+          So the archive isn’t a way to beat baseball. It’s a record you can check: each pick, what it was based on, and how the game ended.
         </p>
 
-        <h2>What the data checks established</h2>
+        <h2>One game, listed twice</h2>
+
         <p>
-          An isolated reconciliation of official data accounted for 2,469 played games and 728,343 pitches. Separately, the archived offline fixture run passed 33 tests and 9 subtests. These checks support the integrity of the saved inputs and processing path; they are not a live evaluation of postseason forecasts. No live postseason test was performed, and I make no postseason performance claim.
+          On September 30 a postponed game and its makeup date came through with the same ID. The input check stopped everything, which is what it was for.
+        </p>
+        <p>
+          I fixed the parser later. A separate check of the official data accounted for 2,469 games and 728,343 pitches. But I didn’t start the forecasts again, and it never ran in the postseason.
         </p>
 
-        <h2>Why it stopped</h2>
-        <p>
-          On September 30, 2026, I chose to pause after input validation was blocked by a duplicate game ID associated with a postponed game and its rescheduled entry. A later parser fix and offline verification addressed the input issue, but that repair did not restart the experiment. I did not resume live forecasting or extend the record into the postseason.
-        </p>
+        <h2>If you want to check it</h2>
 
-        <h2>Closeout</h2>
         <p>
-          The <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/operations-closeout-2026-09.en.md" target="_blank" rel="noopener">English operations closeout</a> documents the pause and verification. The public archive preserves the code and evidence.
-        </p>
-        <p>
-          The November archive preserves 380 original, self-generated evidence files—including results, receipts, manifests, acquisition metadata, and test logs—with SHA-256 checks. See the <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/november-verification/README.md" target="_blank" rel="noopener">English evidence index</a> and <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/november-verification/SHA256SUMS" target="_blank" rel="noopener">checksum manifest</a>. This archive adds no new model validation: external MLB/Statcast raw responses were not included, so the full raw-data reconciliation cannot be rerun from the metadata archive alone.
-        </p>
-        <p>
-          The <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/LICENSE" target="_blank" rel="noopener">MIT license</a> applies to original project code and documentation, not external data or third-party materials; see <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">third-party notices</a>. The repository remains archived and operations have not resumed.
+          The repository has the <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/operations-closeout-2026-09.en.md">closing report</a>, an <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/november-verification/README.md">index of 380 evidence files</a> and <a href="https://github.com/taejunoh/mlb-walkforward-lab/blob/master/reports/daily_review/2026-09-30/november-verification/SHA256SUMS">their checksums</a>. The raw MLB data isn’t mine to share, so you can’t rerun the full check from the archive alone.
         </p>
       </article>
     </main>

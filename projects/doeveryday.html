@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DoEveryday - Habit Tracker | Taejun Oh</title>
-  <meta name="description" content="A calm, clutter-free habit tracker across web, iOS, Android, and a browser extension, sharing one Supabase backend. One tap a day to build streaks.">
+  <meta name="description" content="A habit tracker you tap once a day. On the web, iPhone and Android, and in your browser’s new tab.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
+  <script src="../js/sketches.js" defer></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,75 +33,94 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline">March 2026</p>
-        <h1 class="page-title" id="page-title">DoEveryday &mdash; Habit Tracker</h1>
+        <p class="byline">Web, iOS, Android and browser extension · React, React Native, TypeScript, Supabase · On the App Store since July 2026</p>
+        <h1 class="page-title" id="page-title">DoEveryday</h1>
 
         <p>
-          DoEveryday is a calm, clutter-free habit tracker &mdash; one tap a day to build streaks and make habits actually stick. It runs as a web app, iOS and Android apps, and a browser extension, all sharing a single Supabase backend, so a check-in on your phone shows up everywhere else. iOS is on the App Store, Android is on Google Play, and the browser extension is on Chrome, Edge, Firefox, and Safari as a notarized download. Available in English and Korean.
+          DoEveryday is a habit tracker you tap once a day. I like having a routine and wanted a calm place to log it.
         </p>
 
-        <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0; gap: 0.75rem; flex-wrap: wrap;">
-          <a href="https://www.doeveryday.app/" target="_blank" rel="noopener" class="btn btn-primary">
-            Website
-          </a>
-          <a href="https://apps.apple.com/app/id6762887548" target="_blank" rel="noopener" class="btn btn-primary">
-            App Store
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=app.doeveryday" target="_blank" rel="noopener" class="btn btn-primary">Google Play</a>
-          <a href="https://chromewebstore.google.com/detail/doeveryday-%E2%80%94-build-habits/lfnjhojafagecmadibalpecnfhlobkkp" target="_blank" rel="noopener" class="btn btn-primary">
-            Chrome Web Store
-          </a>
+        <div class="project-cta project-links">
+          <a href="https://apps.apple.com/app/id6762887548" class="btn btn-primary">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=app.doeveryday" class="btn btn-primary">Google Play</a>
+          <a href="https://www.doeveryday.app/" class="btn btn-primary">doeveryday.app</a>
         </div>
 
-        <h2>What it does</h2>
+        <figure class="sketch" data-sketch="week" id="week">
+            <div class="nb-project-art sk-week">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 620 300" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<path id="wk-r" vector-effect="non-scaling-stroke" d="M-4 27C-9 25-9 19-4 18 2 17 5 23 1 27-1 28-3 28-4 27M-3 22C-12 14-9 2-1 2 7 3 7 14 1 21"/>
+<path id="wk-a" style="stroke:var(--ink);stroke-width:2.4px" vector-effect="non-scaling-stroke" d="M-22 3C-17 7-12 14-8 22-1 4 10-14 27-27"/>
+<path id="wk-b" style="stroke:var(--ink);stroke-width:2.4px" vector-effect="non-scaling-stroke" d="M-20-1C-16 5-11 11-9 19-4 6 6-9 23-24"/>
+<path id="wk-d" vector-effect="non-scaling-stroke" d="M-13 1C-5-2 3 2 14-1"/>
+<g id="wk-m"><path vector-effect="non-scaling-stroke" fill="#ddd2bf" d="M7-25C-10-27-24-14-23 2-22 18-7 27 8 23 15 21 20 17 23 11 8 15-5 7-6-6-6-14-1-21 7-25Z"/><path vector-effect="non-scaling-stroke" d="M-15 4C-13 10-10 14-5 16M20-15l1 6M17-12l7 0"/></g>
+</defs>
+<path fill="#e4d9c6" d="M13 280C10 289 13 293 16 294 210 291 420 296 598 293 606 288 616 276 619 262L617 26Z"/>
+<path fill="#fbf7ee" d="M6 18C120 15 210 19 320 16S520 18 613 15C616 90 612 170 614 258L592 285C420 288 200 283 8 287 4 200 9 110 6 18Z"/><path fill="#f1e8d7" d="M614 258C605 262 598 262 590 260 593 268 594 276 592 285Z"/>
+<use href="#wk-r" x="46" y="0.8"/><use href="#wk-r" x="111.4" y="-0.2"/><use href="#wk-r" x="177.9" y="0.2"/><use href="#wk-r" x="243.3" y="0.7"/><use href="#wk-r" x="308.3" y="0.5"/><use href="#wk-r" x="374.6" y="0.2"/><use href="#wk-r" x="442.9" y="-0.5"/><use href="#wk-r" x="510.3" y="0"/><use href="#wk-r" x="576.5" y="0.8"/>
+<path d="M11 133c33.6 0.3 65.8-0.1 98.8-0.3c32.9-0.5 67.3 0 100.5 0.3c32.9-0.3 64.7-1.3 98.3-1.4c33.1 0.2 66.3 1 99.5 0.8c33.2 0 67.6-2.1 100.8-2c33.6 0.3 66.2 1 99.1 0.7M13 251c32.7-0.1 66.3-0.4 99.1-0.3c33.6 0 65.9 0 99.4 0c33.4-0.1 67 0.8 100.5 1.1c33.6 0.3 66.2 0 99.7 0.3c32.8-0.3 66.8 1 99.7 1.3c33.2 0.1 65.1-0.3 98.5-0.4M14.9 128.9c0.4 21.4-0.8 42.1-0.7 62.8c-0.3 21 0.9 42.9 0.6 63.8M98.6 130.9c-0.1 20.2 0.4 40.9 0.8 61.4c-0.2 20.7-0.6 41.5-0.4 62.2M185.6 127.9c0.2 22-1.3 42.4-1.3 64.4c0 22.1 0 44.6 0.1 65.9M270.5 128.6c-0.5 21-1.7 43-1.7 63.5c-0.1 20.7 0.3 40.8 0.3 61.5M350.6 126.4c0.6 21.7 0.3 43.2 1 65.4c0.2 21.6 0 44.3 0.5 66.4M436.2 125.8c0.1 22.2 0.5 44.1 0.7 66.6c-0.5 22.5-1.1 44.2-1.4 65.9M518.8 128.8c-0.1 21.5 0.3 44.3 0.3 65.4c0.4 21.6 1.1 42.1 1.1 63.2M603.6 129.1c0.6 21.6 0.5 43.6 0.6 65.2c0.3 21.6 0.4 42.5 1 63.9"/>
+<path d="M26 82c20-0.9 40.3 0.4 60.7-0.4c19.6-0.3 39.3-2.2 59.3-2.6" opacity=".6"/>
+<g class="sk-day is-kept" transform="translate(59.5 195.3) rotate(4.6)"><use class="sk-kept" href="#wk-a"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-kept" transform="translate(141.4 192.7) rotate(-2.2)"><use class="sk-kept" href="#wk-b"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-kept" transform="translate(224.2 192) rotate(4)"><use class="sk-kept" href="#wk-a"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-missed" transform="translate(311.7 193.7) rotate(5.4)"><use class="sk-kept" href="#wk-b"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-kept" transform="translate(392.9 189.4) rotate(-0.6)"><use class="sk-kept" href="#wk-a"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-kept" transform="translate(476.9 189.7) rotate(-1)"><use class="sk-kept" href="#wk-b"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g class="sk-day is-kept" transform="translate(562.6 192) rotate(-2.2)"><use class="sk-kept" href="#wk-a"/><use class="sk-missed" href="#wk-d"/><use class="sk-rest" href="#wk-m"/></g>
+<g stroke="none" fill="#575047"><text class="sk-head" x="26" y="72">Last week</text><text class="sk-hint" x="594" y="72" text-anchor="end" hidden>press a day to change it</text><g text-anchor="middle"><text x="57" y="120.5">Mon</text><text x="141.2" y="122.5">Tue</text><text x="224.8" y="121">Wed</text><text x="311.6" y="122.5">Thu</text><text x="393.8" y="123.2">Fri</text><text x="477.3" y="122.5">Sat</text><text x="560.8" y="121.8">Sun</text></g></g>
+</svg>
+              <div class="sk-days" role="group" aria-label="Last week, press a day to change it" hidden>
+                <button type="button" aria-label="Monday, kept"></button>
+                <button type="button" aria-label="Tuesday, kept"></button>
+                <button type="button" aria-label="Wednesday, kept"></button>
+                <button type="button" aria-label="Thursday, missed"></button>
+                <button type="button" aria-label="Friday, kept"></button>
+                <button type="button" aria-label="Saturday, kept"></button>
+                <button type="button" aria-label="Sunday, kept"></button>
+              </div>
+            </div>
+            <div class="nb-project-art">
+<svg class="sk-read" aria-hidden="true" focusable="false" viewBox="0 0 290 176" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#fbf7ee" d="M7 130C70 127 190 131 282 128 285 140 283 151 284 163 200 166 90 161 6 164 4 152 8 141 7 130Z"/>
+<path class="sk-fill" pathLength="100" d="M12 158L18.1 131.3 23 158.8 28.6 134.2 34.6 157.7 40.1 133.5 46.4 159.5 52.4 134.1 58.6 159.7 63.2 132.9 68.9 157.2 75.1 133.8 80.4 158.2 86.4 133.7 92.4 159.4 98.4 132.6 104.2 160.5 109 134.6 115.6 157.7 121 133.5 127.4 158.6 132.6 134.4 138.7 160.6 143.9 133.5 149.3 159.8 155.9 133.5 161.5 158 167.5 134.7 173.4 159.1 178.8 132.4 184.7 160.3 189.7 131.5 195.6 159.2 201.8 133 206.5 160.1 212.3 134.1 218.2 158.4 224.8 131.7 229.6 159.1 236.1 134.2 241.8 160.6 247.3 134.6 252.5 158 258.8 132.2 264.8 159.5 270.3 134.2 276.1 158.3"/>
+<path d="M145 164c-0.2 2.1-0.2 3.9-0.5 6M7 164l-1 7M284 163l1 7"/>
+<g stroke="none" fill="#575047"><text x="8" y="44">streak</text><text class="sk-num" data-out="streak" x="118" y="48">3</text><text x="8" y="112">strength</text><text class="sk-num" data-out="strength" x="118" y="116">71</text></g>
+</svg>
+            </div>
+            <div class="sk-status" role="status">Streak 3, strength 71.</div>
+            <figcaption>You’d kept 23 days before this week. Miss Thursday and the streak restarts, but strength only dips. Make it a rest day and the streak holds.</figcaption>
+          </figure>
 
-        <h3>Habit tracking</h3>
-        <ul>
-          <li>Habit grid with one-tap check-ins and a progress banner that nudges you when a streak is at risk</li>
-          <li>Frequencies: daily, weekdays, weekends, or 1&times;&ndash;6&times; per week, plus bonus check-ins on off-schedule days</li>
-          <li>Stats: current and best streak, totals, completion rate, best day, and a per-habit breakdown</li>
-          <li>Explore: trending habits, templates, and 30-day challenges (Pro)</li>
-          <li>Free tier of 3 habits; Pro unlocks unlimited habits and archiving without losing history</li>
-          <li>Email, Google, and Apple sign-in, and full English/Korean localization</li>
-          <li>Habit-strength score that decays instead of resetting, so one missed day does not erase a month</li>
-          <li>Rest days, up to two a week, that keep the streak intact</li>
-          <li>Monthly report on web and mobile that starts with the days you showed up and gives one suggestion, with cards to share</li>
-          <li>A first-run guide that walks you through your first check-in</li>
-          <li>Daily targets of N taps (three glasses of water) and time-of-day grouping</li>
-          <li>Per-habit reminder times, set on web and delivered by the apps</li>
-          <li>Day-of-week completion chart over the last eight weeks</li>
-          <li>Discovery-tip cards that surface features you have not tried</li>
-          <li>Sign-out ends only the current device or browser</li>
-        </ul>
-
-        <h3>iOS app</h3>
-        <ul>
-          <li>Native app built with Expo and React Native, with light, dark, and system themes</li>
-          <li>Home-screen widget &mdash; a ring and streak, or today's list, with tap-to-check-in straight from the widget</li>
-          <li>Local reminders &mdash; a daily nudge at a time you pick, plus an optional evening streak-at-risk heads-up, both off by default</li>
-          <li>Share your progress as an image, and export every check-in as CSV (Pro)</li>
-          <li>Pro via Apple in-app purchase &mdash; monthly, annual with a 7-day trial, or lifetime</li>
-          <li>Live on the App Store and Google Play</li>
-          <li>Android home-screen widget with tap-to-check-in, matching the iOS one</li>
-          <li>Native Google and Apple sign-in, haptics, and a full accessibility pass on mobile</li>
-          <li>"Don't miss twice" push on iOS and Android, with a toggle</li>
-        </ul>
-
-        <h3>Web app and browser extension</h3>
-        <ul>
-          <li>Daily habit grid with drag-to-reorder, plus a year heatmap you can edit in place &mdash; name, emoji, color, and frequency</li>
-          <li>Free-tier stats cover a 4-week window</li>
-          <li>Installable PWA with a service worker and an offline shell</li>
-          <li>Web push and email reminders, timezone-aware</li>
-          <li>Extension turns every new tab into a check-in board, with a toolbar popup for quick toggles from any page</li>
-          <li>Extension is live on the <a href="https://chromewebstore.google.com/detail/doeveryday-%E2%80%94-build-habits/lfnjhojafagecmadibalpecnfhlobkkp" target="_blank" rel="noopener">Chrome Web Store</a>, <a href="https://microsoftedge.microsoft.com/addons/detail/doeveryday-%E2%80%94-build-habits/gfanlklnofdjgkmgjbjjmhoclekiachh" target="_blank" rel="noopener">Edge Add-ons</a>, and <a href="https://addons.mozilla.org/firefox/addon/doeveryday-habit-tracker/" target="_blank" rel="noopener">Firefox Add-ons</a>, plus a direct download for Safari on Mac</li>
-          <li>Pro via Stripe &mdash; monthly or yearly subscription, plus one-time Lifetime and Early Supporter plans, with a billing portal</li>
-          <li>Extension 1.3.0: new tab adds a search box, up to eight quick links, and first-run tips</li>
-        </ul>
-
-        <h2>Tech stack</h2>
+        <h2>One bad day</h2>
         <p>
-          React 18 and Vite (with React Router v7) for the web app; Expo SDK 57 and React Native 0.86 with Expo Router and Zustand for iOS. Both share one Supabase backend &mdash; Postgres, auth, and edge functions &mdash; where row-level security is the authorization boundary and Pro status is only ever written server-side. The home-screen widget is a WidgetKit extension in Swift, fed by a local Expo module and authorized by a revocable widget token, so it keeps working after the app's access token expires. Payments split by platform: Stripe on the web, RevenueCat for Apple in-app purchases. Resend sends email, Web Push and VAPID drive notifications, and a shared package keeps types and translations in sync across platforms. Deployed on Vercel.
+          A streak forgets everything the first time you miss. So DoEveryday keeps a second number, strength, that goes up slowly and comes down slowly. Miss one day after a good month and it drops a few points, not to zero.
+        </p>
+        <p>
+          Rest days are for the days you meant to skip. You get two in any seven, because with no limit the numbers would stop meaning anything.
+        </p>
+
+        <h2>The 30-day streak that read 7</h2>
+        <p>
+          For a while the web tracker got streaks wrong. It counted check-ins in the days you could see: seven on a phone, 28 on a computer. A 30-day streak read 7 on one and 28 on the other. The Stats page had it right the whole time.
+        </p>
+        <p>
+          The math was fine. I’d only handed it the days on screen. Now the tracker counts the whole history, like Stats does, and a test checks a 30-day streak against a seven-day view.
+        </p>
+
+        <h2>What it does</h2>
+        <ul>
+          <li>Checks off a habit with one tap, from the app, a home screen widget or a new browser tab.</li>
+          <li>Handles daily habits, set weekdays, or a number of times a week.</li>
+          <li>Shows streaks, strength and a monthly report that starts with the days you showed up.</li>
+          <li>Reminds you at a time you pick.</li>
+          <li>Speaks English and Korean.</li>
+        </ul>
+        <p>Three habits are free. Pro removes the limit. The extension is on <a href="https://chromewebstore.google.com/detail/doeveryday-%E2%80%94-build-habits/lfnjhojafagecmadibalpecnfhlobkkp">Chrome</a>, <a href="https://microsoftedge.microsoft.com/addons/detail/doeveryday-%E2%80%94-build-habits/gfanlklnofdjgkmgjbjjmhoclekiachh">Edge</a> and <a href="https://addons.mozilla.org/firefox/addon/doeveryday-habit-tracker/">Firefox</a>.</p>
+
+        <h2>How it’s built</h2>
+        <p>
+          The web app is React and Vite. The phone apps are React Native and Expo, with an iPhone widget in Swift. They share one Supabase backend, so a check-in on your phone shows up everywhere else.
         </p>
       </article>
     </main>

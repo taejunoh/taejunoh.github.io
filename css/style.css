@@ -203,6 +203,7 @@ a:hover { color: var(--rust); }
 .article-related p { margin-block: .55rem; }
 .article-related h2 { margin-top: .6em; }
 .btn svg { width: 16px; height: 16px; }
+.project-links { margin: 1.4rem 0; }
 .writing-archive { padding-top: 2.6rem; }
 .post-teaser {
   display: block;

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Great Whiskey Narrative - Know the Bottle Before You Pour | Taejun Oh</title>
-  <meta name="description" content="A whisky library for identifying bottles, exploring tasting notes, and keeping a personal collection. The web library is live; the iOS app is on TestFlight.">
+  <meta name="description" content="A whiskey library for identifying bottles, exploring tasting notes, and keeping a personal collection. The web library is live; the iOS app is on TestFlight.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sketches.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9998;</text></svg>">
 </head>
 <body>
@@ -31,32 +32,58 @@
       <a href="/projects.html" class="back-link">All projects</a>
 
       <article class="prose" aria-labelledby="page-title">
-        <p class="byline">July 2026</p>
+        <p class="byline">Web, with an iOS app on TestFlight · Astro, React, Expo, TypeScript</p>
         <h1 class="page-title" id="page-title">Great Whiskey Narrative</h1>
 
         <p>
-          Know the bottle before you pour. Look up the distillery, region, tasting notes, and typical price, then keep track of what you&rsquo;ve tried. The web library is live, and the iOS app is on TestFlight.
+          Great Whiskey Narrative looks up a bottle before you pour: where it’s from, what it tastes like and what it usually costs. You can keep track of the ones you’ve tried.
         </p>
 
-        <div class="project-cta" style="justify-content: flex-start; margin: 1.5rem 0;">
-          <a href="https://greatwhiskeynarrative.com" target="_blank" rel="noopener" class="btn btn-primary">
-            Visit greatwhiskeynarrative.com
-          </a>
+        <div class="project-cta project-links">
+          <a href="https://greatwhiskeynarrative.com" class="btn btn-primary">greatwhiskeynarrative.com</a>
         </div>
 
-        <h2>From the label to the shelf</h2>
+        <figure class="sketch sk-still">
+          <div class="nb-project-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 200 128" fill="none" stroke="#8a7e6e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#e4d9c6" d="M8 118C52 114 98 120 142 116 162 115 180 118 193 116 184 122 166 123 148 123 104 125 58 124 20 123Z"/>
+<path fill="#fbf7ee" d="M55 25C56 32 55 37 53 41 45 46 32 47 27 58 24 74 26 95 26 111 27 118 32 120 38 120 60 118 82 121 103 119 109 118 111 114 111 108 110 92 113 74 109 58 105 47 91 46 84 41 81 36 82 31 82 25Z"/>
+<path fill="#cfc3af" d="M30 61C44 58 54 63 68 60 82 58 94 62 106 60 109 76 106 94 107 109 106 114 103 115 99 115 79 117 59 114 39 116 33 116 30 113 30 108 30 92 28 76 30 61Z"/>
+<path fill="#ddd2bf" d="M54 9C62 6 75 6 83 8L82 21C74 24 63 23 55 22Z"/>
+<path fill="#f1e8d7" d="M52 22C61 25 76 25 85 21L85 27C76 31 62 31 53 28Z"/>
+<path d="M61 11l1 8M68 10l0 9M75 10l0 8M60 34C60 39 58 43 54 46M37 53C34 55 33 57 32 60"/>
+<path fill="#fbf7ee" d="M39 69C58 66 79 70 98 67 100 80 97 92 99 105 79 108 60 104 40 107 38 94 41 82 39 69Z"/>
+<path d="M44 73C60 71 78 74 93 72M50 100C62 98 74 102 87 99"/>
+<path d="M49 89C60 90 74 86 89 81"/>
+<path fill="#e4d9c6" d="M58 88C59 82 64 79 69 79 69 84 64 88 58 88ZM68 87C69 81 74 78 79 77 79 82 75 86 68 87ZM60 89C65 88 70 90 72 94 67 96 62 94 60 89ZM71 87C76 86 81 87 83 91 78 93 73 92 71 87ZM80 83C82 78 87 76 92 76 91 81 87 84 80 83Z"/>
+<path fill="#914a34" stroke="#914a34" d="M96 99C101 97 105 101 104 105 103 110 96 111 93 107 91 103 93 100 96 99Z"/>
+<path fill="#fbf7ee" d="M136 50C139 65 128 74 128 88 128 98 138 104 147 105L146 111C140 113 134 114 133 118 143 121 162 121 172 117 171 113 165 112 159 111L158 105C168 103 177 97 177 87 177 74 166 65 169 50 159 53 146 53 136 50Z"/>
+<path fill="#cfc3af" d="M129 83C140 86 150 80 160 82 167 83 172 82 177 83 179 94 170 102 157 102 151 103 146 103 141 100 132 96 128 91 129 83Z"/>
+<path d="M136 50C143 46 161 46 169 50M147 105C151 106 155 106 158 105M136 90C138 94 141 96 145 97M164 63C165 67 167 70 169 73"/>
+</svg></div>
+        </figure>
+
+        <h2>One word on the label</h2>
+
         <p>
-          Scan a label to identify a bottle, or browse the illustrated library by country, region, or flavour. Food pairings and the Whisky 101 guide give newcomers a place to start when a tasting note is unfamiliar.
+          Two bottles can have nearly the same name. Paul John makes a Select Cask, and a Select Cask that’s peated. The only clue on the label is one word.
+        </p>
+        <p>
+          If the scan misses that word, the easy thing is to call it a match anyway. So a word that’s in the bottle’s name but not in your photo now counts against it, and the plain one comes first.
         </p>
 
-        <h2>A collection you keep</h2>
-        <p>
-          On the web, you can mark a bottle as owned, tasted, or wishlisted without an account. The collection stays in your browser. If you change devices, you can take that list with you.
-        </p>
+        <h2>What it does</h2>
 
-        <h2>Testing the shipped app</h2>
+        <ul>
+          <li>Finds a bottle from a photo of its label.</li>
+          <li>Lets you browse by country, region or flavor.</li>
+          <li>Suggests food to go with it, and explains the words in a tasting note.</li>
+          <li>Marks bottles you own, have tried or want, without an account.</li>
+        </ul>
+
+        <h2>How it’s built</h2>
+
         <p>
-          The web library uses Astro and React, and the iOS app uses Expo. Passing unit tests and type checks still left one question about the TypeScript backend: would the compiled server start? A smoke test now starts the built server and checks that it can answer a request.
+          The website is Astro and React, and the phone app is Expo. Both use a TypeScript backend. Its tests once passed without anyone checking that the finished server would start, so now one test starts it and asks it a question.
         </p>
       </article>
     </main>
