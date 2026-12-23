@@ -1,0 +1,154 @@
+#!/Library/Developer/CommandLineTools/usr/bin/python3
+"""Run a heavy build once one of the Mac's 2 shared build slots is free.
+
+usage: build-slot <command> [args...]    wait for a slot, run, return its exit code
+       build-slot --status               show which slots are in use
+install: save as ~/.local/bin/build-slot, then chmod +x ~/.local/bin/build-slot
+         (macOS, needs the Xcode Command Line Tools)
+
+Waiters are served one at a time. A slot is a kernel lock (flock), so it frees
+itself when this process ends, even after a crash. The build does not inherit
+the lock, so a daemon it leaves behind cannot keep the slot.
+"""
+# The interpreter is not /usr/bin/python3: that shim sets SDKROOT and CPATH for the build.
+import fcntl
+import os
+import signal
+import subprocess
+import sys
+import time
+
+SLOTS = 2
+# Claude Code's sandbox lets every session write here, so they all share the locks.
+LOCK_DIR = os.environ.get("BUILD_SLOT_DIR", "/tmp/claude/build-slots")
+POLL_SECONDS = 1
+REPORT_SECONDS = 60
+
+
+def say(text):
+    try:  # os.write, not print: a closed stderr must not stop the build or change its exit code
+        os.write(2, f"build-slot: {text}\n".encode(errors="replace"))
+    except OSError:
+        pass
+
+
+def slot_path(n):
+    return os.path.join(LOCK_DIR, f"slot-{n}")
+
+
+def open_lock(path):
+    os.makedirs(LOCK_DIR, exist_ok=True)  # each time: /tmp may be cleaned while we wait
+    return os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
+
+
+def try_slot(n):
+    """Return a locked fd for slot n, or None if it is taken."""
+    path = slot_path(n)
+    fd = open_lock(path)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # /tmp cleanup can delete the file; a lock on a deleted file guards nothing.
+        if os.path.samestat(os.fstat(fd), os.stat(path)):
+            return fd
+    except (BlockingIOError, FileNotFoundError):
+        pass
+    os.close(fd)
+    return None
+
+
+def holders():
+    """Describe each slot in use: pid, start time, folder, program name."""
+    found = []
+    for n in range(SLOTS):
+        try:
+            fd = os.open(slot_path(n), os.O_RDONLY)
+        except FileNotFoundError:
+            continue
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            text = os.read(fd, 4096).decode(errors="replace").strip()
+            found.append(text or "starting")
+        os.close(fd)
+    return found
+
+
+def acquire():
+    queue = open_lock(os.path.join(LOCK_DIR, "queue"))
+    started = time.monotonic()
+
+    def report(*_):
+        waited = int(time.monotonic() - started)
+        say(f"waiting {waited}s for a slot; running: {' | '.join(holders()) or 'none'}")
+
+    signal.signal(signal.SIGALRM, report)
+    signal.setitimer(signal.ITIMER_REAL, 2, REPORT_SECONDS)
+    try:
+        fcntl.flock(queue, fcntl.LOCK_EX)  # only the front waiter looks for a slot
+        while True:
+            for n in range(SLOTS):
+                fd = try_slot(n)
+                if fd is not None:
+                    return fd
+            time.sleep(POLL_SECONDS)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        os.close(queue)
+
+
+def run(command):
+    child = None
+    pending = []
+
+    def forward(signum, _frame):
+        if child is None:
+            pending.append(signum)
+        else:
+            child.send_signal(signum)
+
+    for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        if signal.getsignal(signum) != signal.SIG_IGN:  # keep nohup working
+            signal.signal(signum, forward)
+    try:
+        # close_fds=False keeps <(...) arguments working; the lock fd is still not inherited.
+        child = subprocess.Popen(command, close_fds=False, env={**os.environ, "BUILD_SLOT_HELD": "1"})
+    except OSError as error:
+        say(f"cannot run {command[0]}: {error.strerror}")
+        return 127 if isinstance(error, FileNotFoundError) else 126
+    for signum in pending:
+        child.send_signal(signum)
+    code = child.wait()
+    return 128 - code if code < 0 else code
+
+
+def main():
+    command = sys.argv[1:]
+    if not command or command[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0 if command else 2
+    if command == ["--status"]:
+        used = holders()
+        print(f"{len(used)}/{SLOTS} slots in use")
+        for line in used:
+            print(f"  {line}")
+        return 0
+    if os.environ.get("BUILD_SLOT_HELD"):  # already inside a slot: do not wait for a second
+        return run(command)
+    try:
+        slot = acquire()
+    except KeyboardInterrupt:
+        return 130
+    except OSError as error:
+        say(f"no lock available ({error}); running without a slot")
+        return run(command)
+    note = f"pid {os.getpid()} since {time.strftime('%H:%M:%S')} in {os.getcwd()} ({os.path.basename(command[0])})"
+    try:
+        os.ftruncate(slot, 0)
+        os.pwrite(slot, note.encode(errors="replace"), 0)
+    except OSError:  # the note is only for --status
+        pass
+    return run(command)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
