@@ -43,6 +43,12 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 
 - Before building or restyling any UI, read `~/.claude/docs/design-defaults.md`.
 
+## Heavy builds
+
+- All sessions on this Mac share 2 build slots, because a third build at once finishes nothing sooner and slows the other two. Prefix every heavy build with `build-slot`: Xcode archives, clean builds and `build-for-testing`, Gradle assemble and bundle, `expo run`, `eas build --local`. Example: `build-slot xcodebuild -scheme App archive`.
+- Run it in the background. Waiting for a slot counts against the Bash timeout, and a waiter that gets killed loses its place. `build-slot --status` shows what is running.
+- Wrap only the part that builds, so the slot frees as soon as the build ends. Run dev servers, Metro, `test-without-building`, and incremental rebuilds under about 30 seconds without it.
+
 ## iOS Simulator
 
 - Start with `xcrun simctl list devices booted` and note what is already running. Use a booted device that fits (platform and OS), by UDID: `-destination 'id=<UDID>'`. A name can boot a second device.
