@@ -3,7 +3,18 @@
   src: url("../assets/fonts/caveat.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
+}
+
+/* Stands in at Caveat's width and height until it loads, so nothing moves or overlaps. */
+@font-face {
+  font-family: "Caveat Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 700;
+  size-adjust: 74%;
+  ascent-override: 130%;
+  descent-override: 40%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -15,7 +26,7 @@
   --rust: #914a34;
   --rule: #cfc4b2;
   --grid: #65523910;
-  --hand: Caveat, "Bradley Hand", Georgia, serif;
+  --hand: Caveat, "Caveat Fallback", Georgia, serif;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Avenir Next", "Trebuchet MS", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
