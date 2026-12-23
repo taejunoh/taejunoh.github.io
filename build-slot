@@ -1,4 +1,4 @@
-#!/Library/Developer/CommandLineTools/usr/bin/python3
+#!/Library/Developer/CommandLineTools/usr/bin/python3 -I
 """Run a heavy build once one of the Mac's 2 shared build slots is free.
 
 usage: build-slot <command> [args...]    wait for a slot, run, return its exit code
@@ -11,11 +11,14 @@ itself when this process ends, even after a crash. The build does not inherit
 the lock, so a daemon it leaves behind cannot keep the slot.
 """
 # The interpreter is not /usr/bin/python3: that shim sets SDKROOT and CPATH for the build.
+# -I: a caller's PYTHONPATH or PYTHONHOME must not break this script.
 import fcntl
 import os
+import select
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 SLOTS = 2
@@ -26,9 +29,12 @@ REPORT_SECONDS = 60
 
 
 def say(text):
-    try:  # os.write, not print: a closed stderr must not stop the build or change its exit code
-        os.write(2, f"build-slot: {text}\n".encode(errors="replace"))
-    except OSError:
+    # os.write, not print: a closed stderr must not stop the build or change its exit code.
+    # Short, and only when it cannot block: a stalled waiter would stop the whole queue.
+    try:
+        if select.select([], [2], [], 0)[1]:
+            os.write(2, f"build-slot: {text}".encode(errors="replace")[:500] + b"\n")
+    except (OSError, ValueError):
         pass
 
 
@@ -76,13 +82,18 @@ def holders():
 def acquire():
     queue = open_lock(os.path.join(LOCK_DIR, "queue"))
     started = time.monotonic()
+    done = threading.Event()
 
-    def report(*_):
-        waited = int(time.monotonic() - started)
-        say(f"waiting {waited}s for a slot; running: {' | '.join(holders()) or 'none'}")
+    def report():
+        delay = 2
+        while not done.wait(delay):
+            waited = int(time.monotonic() - started)
+            say(f"waiting {waited}s for a slot; running: {' | '.join(holders()) or 'none'}")
+            delay = REPORT_SECONDS
 
-    signal.signal(signal.SIGALRM, report)
-    signal.setitimer(signal.ITIMER_REAL, 2, REPORT_SECONDS)
+    # A thread, not SIGALRM: the caller may have set an alarm as its own time limit.
+    reporter = threading.Thread(target=report, daemon=True)
+    reporter.start()
     try:
         fcntl.flock(queue, fcntl.LOCK_EX)  # only the front waiter looks for a slot
         while True:
@@ -92,7 +103,8 @@ def acquire():
                     return fd
             time.sleep(POLL_SECONDS)
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        done.set()
+        reporter.join()
         os.close(queue)
 
 
@@ -106,7 +118,7 @@ def run(command):
         else:
             child.send_signal(signum)
 
-    for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+    for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGALRM):
         if signal.getsignal(signum) != signal.SIG_IGN:  # keep nohup working
             signal.signal(signum, forward)
     try:
@@ -134,10 +146,10 @@ def main():
         return 0
     if os.environ.get("BUILD_SLOT_HELD"):  # already inside a slot: do not wait for a second
         return run(command)
+    if signal.getsignal(signal.SIGINT) == signal.default_int_handler:
+        signal.signal(signal.SIGINT, signal.SIG_DFL)  # Ctrl-C ends the wait at once
     try:
         slot = acquire()
-    except KeyboardInterrupt:
-        return 130
     except OSError as error:
         say(f"no lock available ({error}); running without a slot")
         return run(command)
