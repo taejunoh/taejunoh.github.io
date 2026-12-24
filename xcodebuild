@@ -1,0 +1,42 @@
+#!/bin/bash
+# Stand-in for xcodebuild: sends real builds through build-slot, so at most 2 run
+# at once on this Mac, even when a script or tool starts them. Everything else
+# (-version, -list, -exportArchive, test-without-building, ...) runs at once.
+# Install: put build-slot in ~/.local/bin, save this as ~/.local/bin/xcodebuild, chmod +x both,
+# and keep ~/.local/bin ahead of /usr/bin in PATH.
+# To skip the queue, call /usr/bin/xcodebuild. To uninstall, delete this file.
+shopt -s execfail  # if build-slot cannot start, go on to the real xcodebuild
+real=${XCODEBUILD_REAL:-/usr/bin/xcodebuild}
+slot=${BUILD_SLOT_BIN:-$HOME/.local/bin/build-slot}
+
+needs_slot() {
+  local previous= action= argument
+  for argument in "$@"; do
+    case $previous in
+      # The value of one of these can be any word, such as a scheme called "build".
+      -project|-workspace|-scheme|-target|-configuration|-destination|-sdk|-arch|-architecture|-toolchain|\
+      -xcconfig|-testPlan|-derivedDataPath|-archivePath|-resultBundlePath|-xctestrun|-testProductsPath|\
+      -only-testing|-skip-testing|-clonedSourcePackagesDirPath|-packageCachePath)
+        # WebDriverAgent is a server that runs for hours, so it must not hold a slot.
+        case $argument in *WebDriverAgent*) return 1 ;; esac
+        previous=
+        continue ;;
+    esac
+    previous=$argument
+    case $argument in
+      build|build-for-testing|archive|test|analyze|install|docbuild) action=heavy ;;
+      clean|test-without-building|installsrc) action=${action:-light} ;;
+      -version|-list|-h|-help|--help|-usage|-license|-dry-run|-create-xcframework|\
+      -showBuildSettings*|-showsdks|-showdestinations|-showTestPlans|-showComponent|\
+      -exportArchive|-exportNotarizedApp|-exportLocalizations|-find*|-deleteComponent|\
+      -convert-project|-prepareDeviceSupport|-import*|-download*|-resolvePackageDependencies|\
+      -runFirstLaunch|-checkFirstLaunchStatus|-enumerate-tests) return 1 ;;
+    esac
+  done
+  [ "$action" != light ]  # no action at all means "build"
+}
+
+if [ -z "$BUILD_SLOT_HELD" ] && [ $# -gt 0 ] && [ -x "$slot" ] && needs_slot "$@"; then
+  exec "$slot" "$real" "$@"
+fi
+exec "$real" "$@"
