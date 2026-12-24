@@ -34,7 +34,11 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 ## Scope and next steps
 
 - When I ask for the next step, give one decision with its reason and move the work forward. Suggest more research or testing only when a named open question blocks the decision.
+- Before you recommend a direction (build, sell, open-source, stop, switch tools), name the one fact that would reverse it and check that fact first. Give the result in one line with the recommendation; if you couldn't check it, say so there.
 - Deliver what I named. Put any extra artifact (outreach posts, extra docs) in one line as an option.
+- Before the first design doc for a new app or product, check prior art: search paid products and GitHub with at least three different phrasings each, and open every close candidate's own page. Start that doc with a comparison table and one sentence on why it's still worth building. When no such reason holds up, recommend not building it.
+- When we postpone a check that could change the direction (demand, real use, accuracy), write it in the project's plan or handoff doc with a calendar date to revisit. Once that date passes, raise it before proposing any new feature.
+- Before you ask me to do something by hand, do every part you can yourself. Ask only for what needs me (passwords, payments, approvals, files or facts only I have), in one list, saying why each needs me.
 - Picking a direction approves the direction, not the build. Hand me the design as a file first; create cloud resources (projects, deployments) after I say to build.
 - Open PRs with auto-merge on; don't ask before merging. Ask first only for changes to money, sign-in or permissions, deleting or migrating data, public posts, and store releases.
 - Once your work is committed and pushed, delete what your task created: build artifacts in its worktree or scratchpad (`node_modules`, `.next`, `Pods`, `build`, DerivedData), worktrees and copies you no longer need, emulators and VMs you created with their install media (IPSW, disk images, Xcode copies), and Docker containers and images you started. Delete with `rm -rf` or the tool's own delete command; the Trash frees no space. Keep source, branches, and results you report (logs, screenshots, IPA/APK).
@@ -45,9 +49,10 @@ Each delegation names one deliverable: a decision, a diff, a review, a search re
 
 ## Heavy builds
 
-- All sessions on this Mac share 2 build slots, because a third build at once finishes nothing sooner and slows the other two. Prefix every heavy build with `build-slot`: Xcode archives, clean builds and `build-for-testing`, Gradle assemble and bundle, `expo run`, `eas build --local`. Example: `build-slot xcodebuild -scheme App archive`.
-- Run it in the background. Waiting for a slot counts against the Bash timeout, and a waiter that gets killed loses its place. `build-slot --status` shows what is running.
-- Wrap only the part that builds, so the slot frees as soon as the build ends. Run dev servers, Metro, `test-without-building`, and incremental rebuilds under about 30 seconds without it.
+- All sessions on this Mac share 2 build slots, because a third build at once finishes nothing sooner and slows the other two. `xcodebuild` and `./gradlew` wait for a slot by themselves, also inside scripts, Expo, and EAS. Prefix any other heavy build with `build-slot`, for example `build-slot swift build -c release`.
+- Run heavy builds in the background. Waiting for a slot counts against the Bash timeout, and a waiter that gets killed loses its place. `build-slot --status` shows what is running.
+- Call `xcodebuild` by name; `xcrun xcodebuild`, `/usr/bin/xcodebuild`, and `bash -lc` skip the queue. A script that sets its own time limit is the exception: it calls `/usr/bin/xcodebuild`, because waiting would use up the limit.
+- A Gradle build with its own `GRADLE_USER_HOME` skips the queue until you link the script into it: `mkdir -p "$GRADLE_USER_HOME/init.d" && ln -sf ~/.gradle/init.d/build-slot.gradle "$GRADLE_USER_HOME/init.d/"`.
 
 ## iOS Simulator
 

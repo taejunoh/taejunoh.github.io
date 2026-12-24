@@ -1,0 +1,97 @@
+// Makes Gradle builds share the Mac's 2 build slots (see ~/.local/bin/build-slot).
+// Gradle loads this from <GRADLE_USER_HOME>/init.d, so ./gradlew queues even inside scripts.
+// A small task, :acquireBuildSlot, takes the slot before the first heavy task (compile, dex,
+// minify, lint, bundling, unit tests); the slot frees after the last one, or when the build ends.
+// Light commands (tasks, clean, signingReport) never wait. Any failure here means "run without a slot".
+// Install: put build-slot in ~/.local/bin and save this as ~/.gradle/init.d/build-slot.gradle.
+// To skip it once: BUILD_SLOT_HELD=1 ./gradlew ... To uninstall: delete this file and links to it.
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
+import org.gradle.build.event.BuildEventsListenerRegistry
+import org.gradle.tooling.events.FinishEvent
+import org.gradle.tooling.events.OperationCompletionListener
+import org.gradle.tooling.events.task.TaskFinishEvent
+import javax.inject.Inject
+
+// Holds the slot through a helper, `build-slot /bin/cat`: its echo means the slot is ours,
+// and it ends when this daemon closes the pipe or dies.
+abstract class BuildSlot implements BuildService<Params>, OperationCompletionListener, AutoCloseable {
+    interface Params extends BuildServiceParameters {
+        Property<String> getFolder()
+    }
+    private Process helper
+    private boolean marked
+    private final Set<String> left = new HashSet()
+
+    void acquire(logger, List<String> heavy) {
+        if (System.getenv('BUILD_SLOT_HELD')) return
+        synchronized (this) { left.addAll(heavy) }
+        def bin = System.getenv('BUILD_SLOT_BIN') ?: "${System.getProperty('user.home')}/.local/bin/build-slot"
+        long limit = (System.getenv('BUILD_SLOT_MAX_WAIT') ?: '1800') as long
+        try {
+            helper = new ProcessBuilder(bin, '/bin/cat').directory(new File(parameters.folder.get())).redirectErrorStream(true).start()
+            helper.outputStream.write('ready\n'.bytes)
+            helper.outputStream.flush()
+        } catch (Exception e) {
+            logger.quiet("build-slot: ${e.message}; running without a slot")
+            return
+        }
+        def input = helper.inputStream
+        def got = new java.util.concurrent.CompletableFuture<Boolean>()
+        // On its own thread, so that cancelling the build interrupts the wait below.
+        Thread.startDaemon('build-slot') {
+            try {
+                def r = input.newReader()
+                for (def line = r.readLine(); line != null; line = r.readLine()) {
+                    if (line == 'ready') { got.complete(true); return }
+                    logger.quiet(line)
+                }
+            } catch (IOException ignored) { }
+            got.complete(false)
+        }
+        try {
+            if (got.get(limit, java.util.concurrent.TimeUnit.SECONDS)) { marked = true; markHeld(true) }
+            else logger.quiet('build-slot: did not start; running without a slot')
+        } catch (java.util.concurrent.TimeoutException ignored) {
+            logger.quiet("build-slot: waited ${limit}s; running without a slot")
+            release()
+        } catch (InterruptedException e) {
+            release()
+            throw e
+        }
+    }
+    // Tools this build starts must not queue for a second slot. Internal API: the daemon has no public way.
+    private static void markHeld(boolean held) {
+        try {
+            def env = Class.forName('org.gradle.internal.nativeintegration.services.NativeServices').getInstance()
+                .get(Class.forName('org.gradle.internal.nativeintegration.ProcessEnvironment'))
+            if (held) env.setEnvironmentVariable('BUILD_SLOT_HELD', '1')
+            else env.removeEnvironmentVariable('BUILD_SLOT_HELD')
+        } catch (Throwable ignored) { }
+    }
+    synchronized void onFinish(FinishEvent e) {
+        if (e instanceof TaskFinishEvent && left.remove(e.descriptor.taskPath) && left.empty) release()
+    }
+    synchronized void release() {
+        if (marked) markHeld(false)
+        marked = false
+        helper?.destroy()
+        helper = null
+    }
+    synchronized void close() { release() }
+}
+abstract class BuildSlotPlugin implements Plugin<Gradle> {
+    static final HEAVY = ~/^(compile|ksp|kapt|configureCMake|buildCMake|minify|merge.*Dex|dexBuilder|lint.*Analyze|(create)?[bB]undle.*JsAndAssets|test).*/
+    @Inject abstract BuildEventsListenerRegistry getEvents()
+    void apply(Gradle gradle) {
+        if (gradle.parent != null) return  // included builds and buildSrc run inside the root build
+        def slot = gradle.sharedServices.registerIfAbsent('buildSlot', BuildSlot) { parameters.folder.set(gradle.startParameter.currentDir.path) }
+        def heavy = []
+        events.onTaskCompletion(slot)
+        gradle.rootProject { r -> r.tasks.register('acquireBuildSlot') { t -> t.usesService(slot); t.doLast { slot.get().acquire(logger, heavy) } } }
+        gradle.allprojects { p -> p.tasks.configureEach { t -> if (t.name ==~ HEAVY) t.dependsOn(':acquireBuildSlot') } }
+        gradle.taskGraph.whenReady { g -> heavy.addAll(g.allTasks.findAll { it.project.gradle.is(gradle) && it.name ==~ HEAVY }*.path) }
+    }
+}
+try { apply plugin: BuildSlotPlugin }
+catch (Exception e) { logger.quiet("build-slot: ${e.message}; not queueing") }
