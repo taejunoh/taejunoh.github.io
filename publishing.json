@@ -34,25 +34,11 @@
       "social": "about"
     },
     {
-      "path": "projects/allinsimple-check.html",
-      "title": "AllinSimple Check",
+      "path": "projects/tools-for-running-my-apps.html",
+      "title": "Tools for running my apps",
       "kind": "project",
-      "description": "A local prototype for manually checking a fixed browser flow against its bundled demo site.",
-      "social": "project-allinsimple-check"
-    },
-    {
-      "path": "projects/allinsimple-desk.html",
-      "title": "AllinSimple Desk",
-      "kind": "project",
-      "description": "A personal operations ledger for project links, recurring costs, renewals, and maintenance tasks.",
-      "social": "project-allinsimple-desk"
-    },
-    {
-      "path": "projects/allinsimple-pulse.html",
-      "title": "AllinSimple Pulse",
-      "kind": "project",
-      "description": "A private pilot for monitoring website and API uptime and missed scheduled jobs. Signup is closed.",
-      "social": "project-allinsimple-pulse"
+      "description": "How I built a monitor, a browser test and a cost tracker, and why I retired all three along with HQ, the workspace I used to manage them.",
+      "social": "project-tools-for-running-my-apps"
     },
     {
       "path": "projects/claudebeat.html",
