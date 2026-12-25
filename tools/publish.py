@@ -22,6 +22,8 @@ WRITING_INDEX = "writing.html"
 PUBLIC_ASSETS = (
     "CNAME", "404.html", "claude.md", "design-defaults.md", "model-effort.md", "build-slot", "build-slot.gradle", "xcodebuild", "css/style.css", "css/notebook.css", "css/sketches.css",
     "js/main.js", "js/sketches.js",
+    # Legacy redirects are excluded from the sitemap and social cards.
+    "projects/allinsimple-pulse.html", "projects/allinsimple-check.html", "projects/allinsimple-desk.html",
     "assets/fonts/caveat.woff2", "assets/fonts/Caveat-OFL.txt",
 )
 WRITING_ASSETS = ("js/writing.js",)
