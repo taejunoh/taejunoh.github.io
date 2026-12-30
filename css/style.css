@@ -174,6 +174,15 @@ a:hover { color: var(--rust); }
 .comparison-table thead th { background: var(--paper); color: var(--ink); white-space: nowrap; }
 .comparison-table tbody th { white-space: nowrap; }
 .comparison-table tbody tr:nth-child(even) { background: var(--paper); }
+.needlbar-usage { min-width: 0; table-layout: fixed; }
+.needlbar-usage thead th, .needlbar-usage tbody th { white-space: normal; }
+.needlbar-usage thead th:first-child { width: 23%; }
+.needlbar-usage thead th:nth-child(2) { width: 34%; }
+.needlbar-usage :is(th, td) { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .needlbar-usage :is(th, td) { padding: .5rem .3rem; }
+  .needlbar-usage thead th:first-child { width: 25%; }
+}
 .token-rates td { text-align: right; white-space: nowrap; }
 .token-rates thead th:not(:first-child) { text-align: right; }
 .table-note, .table-scroll-hint { color: var(--muted); font: .875rem/1.55 var(--sans); }

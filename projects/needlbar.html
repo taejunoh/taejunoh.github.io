@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Needlbar - AI Coding Usage Monitor for macOS | Taejun Oh</title>
-  <meta name="description" content="Native macOS menu bar monitor for Claude Code, Codex, and Cursor usage, cost, and quota. Local-first and notarized.">
+  <meta name="description" content="Compare how Needlbar tracks Claude Code, Codex, Cursor and Gemini on macOS. See where token counts come from and which tools report remaining quota.">
   <link rel="preload" href="/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/sketches.css">
@@ -36,7 +36,7 @@
         <h1 class="page-title" id="page-title">Needlbar</h1>
 
         <p>
-          Needlbar sits in the Mac menu bar and shows how much of Claude Code, Codex and Cursor I’ve used, what it would have cost, and when each limit resets.
+          I use Needlbar to see how much Claude Code and Codex quota I have left without leaving the Mac menu bar. It also tracks tokens and estimates costs across <a href="#usage-comparison">four coding tools</a>.
         </p>
 
         <div class="project-cta project-links">
@@ -62,22 +62,66 @@
 </svg></div>
         </figure>
 
-        <h2>Your numbers stay on your Mac</h2>
+        <h2 id="usage-comparison">Where do the numbers come from?</h2>
 
         <p>
-          There’s no account, no server and no tracking. Token counts come from the session files already on your computer, and the cost is worked out there too, from public price lists.
+          I can see today’s Codex tokens even when I’m signed out. The session files are still on my Mac. To see how much quota I have left, I need to sign back in.
+        </p>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table needlbar-usage">
+            <caption>Usage and quota in Needlbar v0.3.20</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">Local usage</th>
+                <th scope="col">Quota check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Claude Code</th>
+                <td>Local project logs and transcripts.</td>
+                <td>Choose <strong>Check now</strong> to run <code>/usage</code> through your signed-in copy of Claude Code.</td>
+              </tr>
+              <tr>
+                <th scope="row">Codex</th>
+                <td>Local sessions, including archived ones.</td>
+                <td>Needlbar checks with OpenAI about every five minutes using your saved Codex sign-in.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cursor (Grok)</th>
+                <td>Tokscale’s local usage CSV. Needlbar can read it but can’t update it.</td>
+                <td>No in-app quota. Choose <strong>Open Grok Spending</strong> to check spending in your browser.</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini</th>
+                <td>Local Antigravity databases, across all models. Excludes Gemini CLI.</td>
+                <td>Usage only. Needlbar doesn’t request a Gemini sign-in or check quota.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          <a href="#usage-comparison">Link to this comparison</a> · Checked <time datetime="2026-12-29">December 29, 2026</time> against the <a href="https://github.com/taejunoh/needlbar/tree/v0.3.20/docs/providers">provider notes</a>.
+        </p>
+
+        <h2>What stays on your Mac</h2>
+
+        <p>
+          Needlbar uses public prices to estimate what those tokens would cost. Your subscription bill can differ. The calculation runs on your Mac, and your usage history stays there. There’s no Needlbar account, server or tracking.
         </p>
         <p>
-          Needlbar doesn’t read your Claude password, tokens or cookies either. It asks the copy of Claude Code you already have for its own usage report, when you press Check now. You can turn on automatic checks. They run when something happens, like opening the dashboard, and never on a timer.
+          Claude Code handles its own sign-in. Needlbar never reads your Claude password, tokens or cookies. Automatic Claude checks are optional. They run on events like opening the dashboard, so check the time beside a reading to see how recent it is.
         </p>
         <p>
-          That means a reading can be old, so each one says when it was checked. If a check fails, it says why.
+          Cursor appears as Grok in Needlbar. If the CSV is missing, usage is unavailable. Needlbar never signs in to Cursor or reads its cookies.
         </p>
 
         <h2>What it does</h2>
 
         <ul>
-          <li>Shows tokens, estimated cost, limits and reset times for each tool.</li>
+          <li>Shows remaining quota and reset times for Claude Code and Codex.</li>
           <li>Warns you before a limit runs out, if you ask it to.</li>
           <li>Puts the numbers you check most in a desktop widget.</li>
           <li>Shows CPU, memory, disk, network and battery in the same place.</li>
