@@ -100,7 +100,7 @@
       "path": "projects/needlbar.html",
       "title": "Needlbar",
       "kind": "project",
-      "description": "Native macOS menu bar monitor for Claude Code, Codex, and Cursor usage, cost, and quota. Local-first and notarized.",
+      "description": "Compare how Needlbar tracks Claude Code, Codex, Cursor and Gemini on macOS. See where token counts come from and which tools report remaining quota.",
       "social": "project-needlbar"
     },
     {
