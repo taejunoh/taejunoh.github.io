@@ -63,9 +63,9 @@
     },
     {
       "path": "projects/golightweight.html",
-      "title": "GoLightWeight — Offline-First Workout Tracker",
+      "title": "GoLightWeight — Workout Tracker with 26 Programs",
       "kind": "project",
-      "description": "Offline-first workout tracker for lifters with PR detection, 26 built-in training programs, a 469-exercise library, and an Apple Watch companion. Built with React Native and Supabase.",
+      "description": "Workout tracker that finds you a program with starting weights after four questions. 26 built-in programs, a 469-exercise library, PR detection, and an Apple Watch companion. Built with React Native and Supabase.",
       "social": "project-golightweight"
     },
     {
