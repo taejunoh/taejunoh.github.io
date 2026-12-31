@@ -24,6 +24,7 @@ PUBLIC_ASSETS = (
     "js/main.js", "js/sketches.js",
     # Legacy redirects are excluded from the sitemap and social cards.
     "projects/allinsimple-pulse.html", "projects/allinsimple-check.html", "projects/allinsimple-desk.html",
+    "assets/needlbar/dashboard.png", "assets/needlbar/layout.png", "assets/needlbar/claude.png",
     "assets/fonts/caveat.woff2", "assets/fonts/Caveat-OFL.txt",
 )
 WRITING_ASSETS = ("js/writing.js",)
